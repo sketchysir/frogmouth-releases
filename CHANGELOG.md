@@ -2,6 +2,12 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.11.1 (23 Dec 2026)
+
+### New
+- **The network sensor updates itself (Linux and macOS).** It runs as admin, so your own Frogmouth can't change it (on purpose). Now it checks for signed releases itself every 6 hours: Antlia's signature and the checksum must match, only its own code is unpacked (no links, nothing outside its folder), the old copy is kept once, and it restarts into the new version. No password.
+- One catch: a sensor from before this version doesn't know how, so reinstall it once (Update the sensor, or `sudo ~/.local/share/frogmouth-app/install-sensor.sh`). From then on it keeps up by itself. Windows sensors still update with Update the sensor for now.
+
 ## 0.11.0 (23 Dec 2026)
 
 ### New
