@@ -192,7 +192,7 @@
     const bar = document.createElement("div");
     bar.className = "fm-demo-bar";
     bar.setAttribute("role", "note");
-    bar.innerHTML = 'DEMO ONLY: made-up sample data for a pretend office with 5 computers. Nothing is installed, recorded or sent. ' +
+    bar.innerHTML = 'DEMO ONLY of Frogmouth v' + (window.FM_DEMO_VERSION || "?") + ' (the same dashboard as the real one): made-up sample data for a pretend office with 5 computers. Nothing is installed, recorded or sent. ' +
       '<a href="https://github.com/sketchysir/frogmouth-releases" rel="noopener">Get Frogmouth</a> to see your own.';
     document.body.prepend(bar);
     const h1 = document.querySelector(".brand h1, .brand .name, .brand b");

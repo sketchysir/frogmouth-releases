@@ -2,6 +2,11 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.15.2 (23 Dec 2026)
+
+### Changed
+- **The online demo always matches the real dashboard.** Every release rebuilds the demo from the same code (same screens, sample data) and checks afterwards that the demo on GitHub is exactly this version and commit; if not, the release isn't finished. A test also fails the release if a screen has no sample data in the demo. The demo's banner shows which version it is.
+
 ## 0.15.1 (23 Dec 2026)
 
 ### Fixed

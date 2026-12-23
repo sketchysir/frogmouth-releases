@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.15.1",
+  "version": "0.15.2",
   "released": "2026-12-23",
-  "file": "frogmouth-0.15.1.tar.gz",
-  "size": 696582,
-  "sha256": "4be75e926de2ffd6bc224582ac2c383536d60b052051198071b509eb29c20398",
-  "notes": "### Fixed\n- **The taskbar said \"up to date\" when it wasn't.** Frogmouth only looked for new versions once a day and showed the old result without saying when it last looked. It now checks every 3 hours, always says when it last checked (\"up to date (checked 20 min ago)\"), and if it hasn't checked lately says so instead of claiming it's current.\n- **A new version now pops up on your desktop** the moment Frogmouth finds it (once per version): \"Frogmouth v0.15.1 is out\", with how to install it, or that it's installing if updates are automatic.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.15.1.tar.gz"
+  "file": "frogmouth-0.15.2.tar.gz",
+  "size": 697395,
+  "sha256": "62b4755e40b4d426125017a3be6f44948d69c1f495b92ee57dd01f247099e6aa",
+  "notes": "### Changed\n- **The online demo always matches the real dashboard.** Every release rebuilds the demo from the same code (same screens, sample data) and checks afterwards that the demo on GitHub is exactly this version and commit; if not, the release isn't finished. A test also fails the release if a screen has no sample data in the demo. The demo's banner shows which version it is.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.15.2.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "6056b49ce677ba69aee2bb4fc59bf746025d8d27a4bf81d93a111f9b39e7433ebb67d6465c1642e260a5f0c3696b676bfc328c5f431da5f9f24ef98a120d9e0f"
+ "sig": "23696c03cbdafd9dc293b1f74ce7f0fbeb124257c0bd12709c7393c309f7d4f4dffe5cf47d4f874975a2156887b1c8396d0472881aecaf273d42086a19322108"
 }
