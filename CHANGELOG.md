@@ -2,6 +2,17 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.17.0 (23 Dec 2026)
+
+### New
+- **Costs in dollars.** Connectors fetch what each company bills, per day and model: Claude (Anthropic's Cost report, which gives cents, shown in dollars), OpenAI (Costs) and Grok (xAI usage measured in USD). Shown in US dollars as billed, and in your own currency too if you pick one (AUD, NZD, GBP, EUR and more). The rate is fetched once a day from frankfurter.dev (central-bank rates) and is a guide only. Connections you already had start fetching cost too.
+- **Clean tables on every list page.** AI activity, the browser tabs list, Conversations, Apps and tools (AI services, MCP tools, local models, extensions, apps), Computers, Connectors, Reports and What's in effect are now tables. Pick your columns with **Columns ▾** (remembered per table), click a heading to sort, click a row for its details, and actions stay pinned to the right edge.
+- **Connectors, redone.** One row per connected service with its 7-day totals (requests, tokens, cost, people), then one Usage and cost table and one Activity table across all of them, with a filter by service.
+- AI activity opens on the new **Table** view; Timeline, By provider, By source, Map and World are still there.
+
+### Fixed
+- In Connectors, the numbers sat one column off from their headings, and the Requests column looked empty for Claude (Anthropic doesn't report requests). Numbers now line up and get thousands separators.
+
 ## 0.16.1 (23 Dec 2026)
 
 ### Fixed

@@ -116,7 +116,7 @@ function renderFullOn(body, st, convs) {
     nodes.push(r);
   }
   if (!convs.length) nodes.push(el("p", "muted", fullQuery ? "Nothing matches." : "Nothing yet. Restart your browser and AI apps, then use one: it shows up here within a few seconds."));
-  for (const c of convs) nodes.push(convCard(c));
+  if (convs.length) nodes.push(convTable(convs));
   body.replaceChildren(...nodes);
 }
 
@@ -130,6 +130,32 @@ function clip(text, n) {
   const wrap = el("div", "");
   wrap.append(box, more);
   return wrap;
+}
+
+// Conversations as one table: who asked what, where, flags and size; click a row to read it all
+function convTable(convs) {
+  const short = (t, n) => !t ? "" : t.length > n ? t.slice(0, n) + "…" : t;
+  return fmTable({ id: "convs", rows: convs, page: 25, rowKey: (c) => c.id, rowClass: (c) => c.flags.length ? "flagged" : "",
+    columns: [
+      { key: "ts", label: "When", fixed: true, sort: (c) => c.ts, render: (c) => fmWhen(c.ts) },
+      { key: "program", label: "Program", get: (c) => (typeof niceName === "function" ? niceName(c.program) : c.program) || "An app",
+        render: (c) => c.program ? exLink("program", c.program, (typeof niceName === "function" ? niceName(c.program) : c.program), "strong") : "An app" },
+      { key: "service", label: "AI service", render: (c) => exLink("service", c.service, c.service, "strong"), get: (c) => c.service },
+      { key: "model", label: "Model", auto: true },
+      { key: "prompt", cls: "fmt-wrap", label: "Asked", get: (c) => short(c.prompt, 140) },
+      { key: "answer", cls: "fmt-wrap", label: "Answer", def: false, get: (c) => short(c.answer, 140) },
+      { key: "files", label: "Files", num: true, auto: true, get: (c) => c.files.length || null },
+      { key: "flags", label: "Flags", auto: true, get: (c) => c.flags,
+        render: (c) => { const b = el("span", "fmt-badges"); for (const x of c.flags) b.appendChild(el("span", "svc rag-red", x)); return b; } },
+      { key: "up", label: "Sent", num: true, def: false, render: (c) => kb(c.up), sort: (c) => c.up },
+      { key: "down", label: "Received", num: true, def: false, render: (c) => kb(c.down), sort: (c) => c.down },
+      { key: "del", label: "", fixed: true, cls: "fmt-sticky", render: (c) => {
+        const d = el("button", "linkbtn", "Delete");
+        d.addEventListener("click", async () => { await api("/api/full", { action: "delete", ids: [c.id] }); loadFull(); });
+        return d;
+      } },
+    ],
+    expand: (c, box) => box.appendChild(convCard(c)) });
 }
 
 function convCard(c) {
@@ -199,20 +225,19 @@ async function loadAddon() {
     list.replaceChildren(p);
     return;
   }
-  list.replaceChildren(...a.sites.slice(0, 20).map((s) => {
-    const row = el("div", "tab-row");
-    const svcs = el("div", "who-to small");
-    for (const [name, n] of Object.entries(s.services)) svcs.appendChild(el("span", "svc rag-amber", name + (n > 1 ? " ×" + n : "")));
-    const extra = [];
-    if (s.sent) extra.push("sent " + kb(s.sent));
-    if (s.pastes) extra.push(s.pastes + (s.pastes === 1 ? " big paste" : " big pastes"));
-    if (s.files.length) extra.push("files: " + s.files.map((f) => f.name).slice(0, 4).join(", "));
-    row.classList.add("clickable");
-    row.addEventListener("click", () => openExplore("tab", s.site));
-    row.append(el("div", "who-name", s.site + (s.title ? " · " + s.title : "")), svcs,
-      el("div", "muted small", extra.join(" · ") || "visited"));
-    return row;
-  }));
+  list.replaceChildren(fmTable({ id: "tabs", rows: a.sites, page: 10, rowKey: (s) => s.site + "|" + (s.title || ""),
+    columns: [
+      { key: "site", label: "Site", fixed: true, render: (s) => { const l = el("button", "linkbtn strong", s.site); l.addEventListener("click", () => openExplore("tab", s.site)); return l; } },
+      { key: "title", label: "Tab", cls: "fmt-wrap", get: (s) => s.title || "" },
+      { key: "services", label: "AI used", get: (s) => Object.keys(s.services).join(", "), render: (s) => {
+        const b = el("span", "fmt-badges");
+        for (const [name, n] of Object.entries(s.services)) b.appendChild(el("span", "svc rag-amber", name + (n > 1 ? " ×" + n : "")));
+        return b;
+      } },
+      { key: "sent", label: "Sent", num: true, get: (s) => s.sent || null, render: (s) => s.sent ? kb(s.sent) : "" },
+      { key: "pastes", label: "Big pastes", num: true, auto: true, get: (s) => s.pastes || null },
+      { key: "files", label: "Files", cls: "fmt-wrap", auto: true, get: (s) => s.files.map((f) => f.name).slice(0, 4).join(", ") },
+    ] }));
 }
 
 async function loadLocks() {

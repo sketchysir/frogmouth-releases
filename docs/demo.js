@@ -146,6 +146,13 @@
     if (path === "/api/events") { const e = REC["/api/events"]; if (e) { e.unseen = 0; e.events.forEach((x) => { x.new = false; }); } return { ok: true }; }
     if (path === "/api/connectors") {
       if (body.action === "remove") { const s = REC["/api/connectors"]; s.connectors = s.connectors.filter((c) => c.id !== body.id); return s; }
+      if (body.action === "currency") {
+        const s = REC["/api/connectors"];
+        const SAMPLE = { USD: 1, AUD: 1.55, NZD: 1.7, GBP: 0.79, EUR: 0.92, CAD: 1.38, SGD: 1.34, JPY: 150, INR: 84, CHF: 0.88 };
+        s.currency = { code: body.code, rate: SAMPLE[body.code] || 1, date: s.currency && s.currency.date, source: "a sample rate (DEMO)" };
+        toast("DEMO: a real hub gets today's rate from frankfurter.dev (central-bank rates), once a day.");
+        return s;
+      }
       toast("DEMO: on a real hub this " + (body.action === "add" ? "connects with your admin key (kept only on the hub) and fetches usage straight away." : "fetches the latest from the company's admin API.") + " No keys are used in the demo.");
       return REC["/api/connectors"];
     }

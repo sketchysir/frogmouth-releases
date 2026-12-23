@@ -22,6 +22,7 @@
 <script src="policies.js" defer></script>
 <script src="mfa.js" defer></script>
 <script src="reports.js" defer></script>
+<script src="table.js" defer></script>
 <script src="connectors.js" defer></script>
 <script src="topnews.js" defer></script>
 </head>
@@ -116,7 +117,8 @@
     <div class="row live-bar">
       <button type="button" class="btn primary" id="live-toggle">Watch live</button>
       <div class="seg" role="group" aria-label="View">
-        <button type="button" data-live-view="timeline" aria-pressed="true">Timeline</button>
+        <button type="button" data-live-view="table" aria-pressed="true">Table</button>
+        <button type="button" data-live-view="timeline" aria-pressed="false">Timeline</button>
         <button type="button" data-live-view="provider">By provider</button>
         <button type="button" data-live-view="source">By source</button>
         <button type="button" data-live-view="map">Map</button>
@@ -317,8 +319,8 @@
 
   <section aria-labelledby="h-con" id="sec-connectors" class="card">
     <h2 id="h-con">Connectors</h2>
-    <p class="muted small lead">Link this hub to AI companies' own admin consoles to see what happens on their side: every key, every person, every model, not only what these computers saw. Pick what to see for each: <b>Usage</b> (tokens, requests, cost), <b>Activity</b> (who did what) or <b>Chats</b> (only where a company's enterprise compliance API allows, not built yet). Read-only: Frogmouth never changes anything at the company.</p>
-    <h3 class="upd-h">Connected</h3>
+    <p class="muted small lead">Link this hub to AI companies' own admin consoles to see what happens on their side: every key, every person, every model, not only what these computers saw. Pick what to see for each: <b>Usage</b> (tokens, requests), <b>Cost</b> (in US dollars, and your own currency if you pick one), <b>Activity</b> (who did what) or <b>Chats</b> (only where a company's enterprise compliance API allows, not built yet). Read-only: Frogmouth never changes anything at the company.</p>
+    <div id="con-cur" class="con-cur"></div>
     <div id="con-list"><p class="muted">Looking…</p></div>
     <h3 class="upd-h">Add a connection</h3>
     <div id="con-add" class="con-grid"></div>

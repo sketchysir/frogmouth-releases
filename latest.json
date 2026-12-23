@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.16.1",
+  "version": "0.17.0",
   "released": "2026-12-23",
-  "file": "frogmouth-0.16.1.tar.gz",
-  "size": 705113,
-  "sha256": "4dbf8ecd3e58ce2bb0c9229f012d71c899bcf53a4352a60324fc910b60580716",
-  "notes": "### Fixed\n- **\"Update not installed: HTTP Error 404\".** Each release removed the previous package from GitHub, but GitHub caches the version list for a few minutes, so a computer could be told about a version whose file had just gone. Now the last few versions stay available, Frogmouth reads the version list fresh (skipping GitHub's cache), and if a download ever comes back missing it looks again and installs the newest signed version instead of failing. The same goes for every way of updating: the dashboard, the taskbar on Linux, Mac and Windows, `frogmouth update`, the hub, the one-line installer and the sensor's self-update.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.16.1.tar.gz"
+  "file": "frogmouth-0.17.0.tar.gz",
+  "size": 716737,
+  "sha256": "e7cfd0745e3b8915daf8c0bf5d6e6becce05092dc38eb76de46c772a8aa93f66",
+  "notes": "### New\n- **Costs in dollars.** Connectors fetch what each company bills, per day and model: Claude (Anthropic's Cost report, which gives cents, shown in dollars), OpenAI (Costs) and Grok (xAI usage measured in USD). Shown in US dollars as billed, and in your own currency too if you pick one (AUD, NZD, GBP, EUR and more). The rate is fetched once a day from frankfurter.dev (central-bank rates) and is a guide only. Connections you already had start fetching cost too.\n- **Clean tables on every list page.** AI activity, the browser tabs list, Conversations, Apps and tools (AI services, MCP tools, local models, extensions, apps), Computers, Connectors, Reports and What's in effect are now tables. Pick your columns with **Columns \u25be** (remembered per table), click a heading to sort, click a row for its details, and actions stay pinned to the right edge.\n- **Connectors, redone.** One row per connected service with its 7-day totals (requests, tokens, cost, people), then one Usage and cost table and one Activity table across all of them, with a filter by service.\n- AI activity opens on the new **Table** view; Timeline, By provider, By source, Map and World are still there.\n\n### Fixed\n- In Connectors, the numbers sat one column off from their headings, and the Requests column looked empty for Claude (Anthropic doesn't report requests). Numbers now line up and get thousands separators.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.17.0.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "3bce437e84267ca8ecded5e40d06600d48620e87a3ca9dcab034f646d3320bd1874181b114f482faa38d7a3939c8a279faa7ff9c5f78a1ba9b5ba28ad126640f"
+ "sig": "f9f3fee530f6c61985c0dd38895db16bc1ea3cc6acbed89a27248ebfa0f1275d5f02de95a541dd0f29c7dad2adca65e8c2e26e76636baff2c434626af4df9b0e"
 }

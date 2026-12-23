@@ -223,9 +223,9 @@ function choiceControl(f) {
     b.addEventListener("click", async () => {
       await api("/api/choice", { kind: f.kind, key: f.key, choice: c });
       f.choice = c;
-      const note = wrap.parentElement && wrap.parentElement.querySelector(".choice-note");
+      const row = f._host ? f._host() : wrap.parentElement;
+      const note = row && row.querySelector(".choice-note");
       if (note) note.remove();
-      const row = wrap.parentElement;
       if (row && c !== "block") row.querySelector(".blockpanel")?.remove();
       if (row && c === "warn") {
         const n = el("div", "choice-note small", f.kind === "service"
@@ -280,6 +280,49 @@ function item(f, extraDetail) {
   if (openMore.has(id)) loadMore(f, row);
   if (f.choice === "block" || (f.detail && f.detail.disabled)) loadBlock(f, row);
   return row;
+}
+
+// A list of found items (AI services, MCP tools, local models, extensions, apps) as one table
+const SEV_LABEL = { high: "Check this", medium: "Worth knowing", low: "" };
+function findingTable(listId, findings, act, emptyText, extraCols) {
+  const list = $(listId);
+  if (!findings.length) { list.replaceChildren(...(emptyText ? [el("div", "empty", emptyText)] : [])); return; }
+  const kinds = new Set(findings.map((f) => f.kind));
+  const badges = (f) => {
+    const b = el("span", "fmt-badges");
+    const d = f.detail || {};
+    if (f.severity === "high") b.appendChild(el("span", "badge high", "Check this"));
+    else if (f.severity === "medium") b.appendChild(el("span", "badge medium", "Worth knowing"));
+    if (d.meaning && d.meaning.startsWith("A middleman")) b.appendChild(el("span", "badge", "middleman"));
+    if (d.middleman) b.appendChild(el("span", "badge high", "middleman: " + d.middleman));
+    if (d.connects_to) b.appendChild(el("span", "badge", "→ " + d.connects_to));
+    if (d.confidence === "possible" && !d.guessed) b.appendChild(el("span", "badge", "possible"));
+    if (d.guessed) b.appendChild(el("span", "badge", "not in the list yet"));
+    return b;
+  };
+  const a = (f) => act[f.key] || {};
+  const cols = [
+    { key: "title", label: "Name", fixed: true, get: (f) => f.title, render: (f) => el("b", "", f.title) },
+    { key: "flags", label: "Flags", render: badges, sort: (f) => ({ high: 3, medium: 2 }[f.severity] || 0) },
+    { key: "kind", label: "Kind", def: kinds.size > 1, get: (f) => ({ service: "AI service", mcp: "MCP tool", local_model: "Local model", extension: "Browser extension", app: "App or tool" }[f.kind] || f.kind) },
+    { key: "meaning", cls: "fmt-wrap", label: "What it is", get: (f) => (f.detail || {}).meaning || "" },
+    { key: "details", cls: "fmt-wrap", label: "Details", def: !extraCols, get: (f) => details(f, act).filter(Boolean).join(" · ") },
+    { key: "warning", cls: "fmt-wrap", label: "Warning", auto: true, get: (f) => (f.detail || {}).warning || "" },
+    ...(extraCols || []),
+    { key: "last", label: "Last seen", def: false, sort: (f) => a(f).last_seen || f.last_seen || 0, render: (f) => (a(f).last_seen || f.last_seen) ? ago(a(f).last_seen || f.last_seen) : "" },
+    { key: "choice", label: "Setting", fixed: true, cls: "fmt-sticky", sort: (f) => f.choice, render: (f) => {
+      const wrap = choiceControl(f);
+      f._host = () => {
+        const tr = wrap.closest("tr");
+        if (tr && !tr.classList.contains("open")) tr.querySelector(".fmt-xb").click();
+        return tr && tr.nextElementSibling ? tr.nextElementSibling.firstChild : wrap.parentElement;
+      };
+      return wrap;
+    } },
+  ];
+  list.replaceChildren(fmTable({ id: "find:" + listId, rows: findings, page: 25, columns: cols,
+    rowKey: (f) => current + "|" + f.kind + "|" + f.key, rowClass: (f) => "sev-" + (f.severity || "low"),
+    expand: (f, box) => { loadMore(f, box); if (f.choice === "block" || (f.detail && f.detail.disabled)) loadBlock(f, box); } }));
 }
 
 function fill(listId, rows, emptyText) {
@@ -511,55 +554,18 @@ function renderHousehold(h) {
     btn("None", "small-btn", () => pickWhere(() => false)), count,
     bulk("restart", "Restart selected"), bulk("update_sensor", "Update sensors"), upd);
   const list = el("div", "pcs");
-  for (const c of h.computers) {
-    const row = el("div", "pc" + (c.id === current ? " sel" : ""));
-    const pick = el("input", "pick");
-    pick.type = "checkbox"; pick.value = c.id; pick.checked = picked.has(c.id);
-    pick.setAttribute("aria-label", "Select " + c.name);
-    pick.addEventListener("change", () => { pick.checked ? picked.add(c.id) : picked.delete(c.id); sync(); });
-    row.appendChild(pick);
-    const dot = el("span", "dot rag-" + (c.rag || (c.online ? "green" : "red")));
-    dot.title = (c.reasons && c.reasons.length) ? c.reasons.join(", ") : "All good";
-    row.appendChild(dot);
-    const nm = el("div");
-    nm.appendChild(el("div", "name", c.name));
-    if (c.reasons && c.reasons.length) nm.appendChild(el("div", "small rag-why rag-" + c.rag, c.reasons.join(" · ")));
-    const a = c.agent || {};
-    const vline = el("div", "muted small");
-    const vtag = el("span", "vtag" + (c.behind ? " behind" : " ok"), "v" + (c.version || "?") + (c.behind ? " · behind (v" + c.newest + ")" : " · current"));
-    vline.append(vtag, document.createTextNode(" · " + (a.level === "enhanced" ? "Medium" : "Basic") +
-      (a.os ? " · " + a.os : "") + " · " + (c.id === "this" ? "here" : "last seen " + ago(c.last_seen))));
-    nm.appendChild(vline);
-    // Everything installed on it, in one place: the app, the sensor and the browser add-on
-    const parts = el("div", "pc-parts small");
-    const part = (name, value, bad) => { const p = el("span", "part" + (bad ? " bad" : "")); p.append(el("b", "", name + " "), document.createTextNode(value)); parts.appendChild(p); };
-    part("Frogmouth", "v" + (c.version || "?") + (a.updates ? " · updates: " + ({ auto: "automatic", notify: "tells you", off: "off" }[a.updates] || a.updates) : ""), c.behind);
-    if (a.sensor_version || a.sensor_files) {
-      part("Sensor", "v" + (a.sensor_version || "?") + (a.sensor_running === false ? " · not running" : " · running") +
-        (a.sensor_files && a.sensor_files !== a.sensor_version ? " · v" + a.sensor_files + " installed" : "") +
-        (a.sensor_self_update ? " · self-update: " + (String(a.sensor_self_update).includes("failed") ? "failing" : "on") : " · self-update: not yet") +
-        (a.sensor_waiting ? " · waiting for the password there" : ""), c.sensor_behind);
-    } else part("Sensor", "not installed (Basic)");
-    if (a.addon) part("Browser add-on", a.addon, a.addon !== "working" && a.addon !== "not set up");
-    if (a.allow_remote === false) part("Hub jobs", "switched off on that computer", true);
-    nm.appendChild(parts);
-    if (c.behind && c.update_how) nm.appendChild(el("div", "small vhow", c.update_how));
-    if (c.sensor_behind) nm.appendChild(el("div", "small vhow", (a.sensor_note || "Sensor out of date.") +
-      (c.id === "this" ? "" : " The sensor needs a password, so do this at that computer: Home › Update the sensor.")));
-    const job = (c.commands || []).slice().reverse().find((j) => j.action === "update");
-    if (job && Date.now() / 1000 - job.created < 3 * 86400) nm.appendChild(el("div", "small muted",
-      "Update " + ({ waiting: "waiting to be sent", sent: "sent, installing on next sync", done: "done", refused: "refused: that computer doesn't let the hub run jobs" }[job.status] || job.status) + " · " + ago(job.created)));
-    row.appendChild(nm);
-    row.appendChild(el("div", "stat" + (c.high ? " warn" : ""), c.high + " to check"));
-    row.appendChild(el("div", "stat", c.services_today + " AI services today"));
-    row.appendChild(el("div", "stat", c.mcp + " MCP tools"));
-    const btns = el("div", "btns");
-    btns.appendChild(btn(c.id === current ? "Showing" : "View", "", () => { current = c.id; refresh(); }));
-    const sendJob = async (command, done) => {
-      await api("/api/household", { action: "remote", id: c.id, command });
-      msg.className = "msg"; msg.textContent = done;
-      setTimeout(() => api("/api/household").then(renderHousehold).catch(() => {}), 1500);
-    };
+  const sendJob = async (c, command, done) => {
+    await api("/api/household", { action: "remote", id: c.id, command });
+    msg.className = "msg"; msg.textContent = done;
+    setTimeout(() => api("/api/household").then(renderHousehold).catch(() => {}), 1500);
+  };
+  const UPD = { auto: "automatic", notify: "tells you", off: "off" };
+  const sensorText = (a) => !(a.sensor_version || a.sensor_files) ? "not installed" :
+    "v" + (a.sensor_version || "?") + (a.sensor_running === false ? " · not running" : "") +
+    (a.sensor_waiting ? " · waiting for password" : "");
+  const pcActions = (c) => {
+    const box = el("div", "fmt-acts");
+    box.appendChild(btn(c.id === current ? "Showing" : "View", "small-btn", () => { current = c.id; refresh(); }));
     const acts = el("select", "pc-acts");
     acts.setAttribute("aria-label", "Actions for " + c.name);
     for (const [v, t] of [["", "Actions…"], ["update", "Update Frogmouth"], ["restart", "Restart Frogmouth"],
@@ -574,20 +580,76 @@ function renderHousehold(h) {
         const typed = prompt("Uninstall Frogmouth from " + c.name + "? It stops watching and removes the program there (its own records stay on that computer). The network sensor, if any, needs an admin there to remove.\n\nType the computer's name to confirm:");
         if (typed !== c.name) { if (typed !== null) alert("The name didn't match, so nothing was sent."); return; }
       }
-      sendJob(v, { update: "Update sent: it installs the signed update on its next sync.", restart: "Restart sent: Frogmouth restarts there on its next sync.",
+      sendJob(c, v, { update: "Update sent: it installs the signed update on its next sync.", restart: "Restart sent: Frogmouth restarts there on its next sync.",
         update_sensor: "Asked: the password box pops up for whoever is at " + c.name + ".", scan: "Scan sent.",
         uninstall: "Uninstall sent: " + c.name + " removes Frogmouth on its next sync." }[v]);
     });
-    btns.appendChild(acts);
-    if (c.uninstalled) nm.appendChild(el("div", "small warn-text", "Frogmouth was uninstalled here " + ago(c.uninstalled) + ". Remove it from the list when you're ready."));
+    box.appendChild(acts);
+    return box;
+  };
+  const pcDetail = (c, box) => {
+    const a = c.agent || {};
+    if (c.reasons && c.reasons.length) box.appendChild(el("p", "small rag-why rag-" + c.rag, "Why it's " + (c.rag || "this colour") + ": " + c.reasons.join(" · ")));
+    const parts = el("div", "pc-parts small");
+    const part = (name, value, bad) => { const p = el("span", "part" + (bad ? " bad" : "")); p.append(el("b", "", name + " "), document.createTextNode(value)); parts.appendChild(p); };
+    part("Frogmouth", "v" + (c.version || "?") + (a.updates ? " · updates: " + (UPD[a.updates] || a.updates) : ""), c.behind);
+    if (a.sensor_version || a.sensor_files) {
+      part("Sensor", "v" + (a.sensor_version || "?") + (a.sensor_running === false ? " · not running" : " · running") +
+        (a.sensor_files && a.sensor_files !== a.sensor_version ? " · v" + a.sensor_files + " installed" : "") +
+        (a.sensor_self_update ? " · self-update: " + (String(a.sensor_self_update).includes("failed") ? "failing" : "on") : " · self-update: not yet") +
+        (a.sensor_waiting ? " · waiting for the password there" : ""), c.sensor_behind);
+    } else part("Sensor", "not installed (Basic)");
+    if (a.addon) part("Browser add-on", a.addon, a.addon !== "working" && a.addon !== "not set up");
+    if (a.allow_remote === false) part("Hub jobs", "switched off on that computer", true);
+    box.appendChild(parts);
+    if (c.behind && c.update_how) box.appendChild(el("p", "small vhow", c.update_how));
+    if (c.sensor_behind) box.appendChild(el("p", "small vhow", (a.sensor_note || "Sensor out of date.") +
+      (c.id === "this" ? "" : " The sensor needs a password, so do this at that computer: Home › Update the sensor.")));
+    const job = (c.commands || []).slice().reverse().find((j) => j.action === "update");
+    if (job && Date.now() / 1000 - job.created < 3 * 86400) box.appendChild(el("p", "small muted",
+      "Update " + ({ waiting: "waiting to be sent", sent: "sent, installing on next sync", done: "done", refused: "refused: that computer doesn't let the hub run jobs" }[job.status] || job.status) + " · " + ago(job.created)));
+    if (c.uninstalled) box.appendChild(el("p", "small warn-text", "Frogmouth was uninstalled here " + ago(c.uninstalled) + ". Remove it from the list when you're ready."));
     if (c.id !== "this") {
-      btns.appendChild(btn("Remove from household…", "quiet danger", () => {
+      box.appendChild(btn("Remove from household…", "quiet danger", () => {
         if (confirm("Remove " + c.name + " from the household? It stops syncing straight away. To add it back you'll need a new code.")) hhAction({ action: "remove", id: c.id }, msg);
       }));
     }
-    row.appendChild(btns);
-    list.appendChild(row);
-  }
+  };
+  list.appendChild(fmTable({ id: "computers", rows: h.computers, page: 50, rowKey: (c) => c.id,
+    rowClass: (c) => c.id === current ? "sel" : "",
+    columns: [
+      { key: "pick", label: "", fixed: true, render: (c) => {
+        const pick = el("input", "pick");
+        pick.type = "checkbox"; pick.value = c.id; pick.checked = picked.has(c.id);
+        pick.setAttribute("aria-label", "Select " + c.name);
+        pick.addEventListener("change", () => { pick.checked ? picked.add(c.id) : picked.delete(c.id); sync(); });
+        return pick;
+      } },
+      { key: "rag", label: "Status", sort: (c) => ({ red: 0, amber: 1, green: 2 }[c.rag || (c.online ? "green" : "red")]), render: (c) => {
+        const rag = c.rag || (c.online ? "green" : "red");
+        const w = el("span", "");
+        const dot = el("span", "dot rag-" + rag);
+        dot.title = (c.reasons && c.reasons.length) ? c.reasons.join(", ") : "All good";
+        w.append(dot, document.createTextNode(" " + ((c.reasons && c.reasons[0]) || "All good")));
+        return w;
+      } },
+      { key: "name", label: "Computer", fixed: true, render: (c) => el("b", "", c.name) },
+      { key: "version", label: "Frogmouth", sort: (c) => c.version, render: (c) =>
+        el("span", "vtag" + (c.behind ? " behind" : " ok"), "v" + (c.version || "?") + (c.behind ? " · behind" : "")) },
+      { key: "sensor", label: "Sensor", get: (c) => sensorText(c.agent || {}), render: (c) =>
+        el("span", c.sensor_behind ? "vtag behind" : "", sensorText(c.agent || {})) },
+      { key: "addon", label: "Browser add-on", def: false, get: (c) => (c.agent || {}).addon || "" },
+      { key: "level", label: "Level", get: (c) => (c.agent || {}).level === "enhanced" ? "Medium" : "Basic" },
+      { key: "os", label: "System", auto: true, get: (c) => (c.agent || {}).os || "" },
+      { key: "updates", label: "Updates", def: false, get: (c) => UPD[(c.agent || {}).updates] || (c.agent || {}).updates || "" },
+      { key: "seen", label: "Last seen", sort: (c) => c.id === "this" ? Infinity : c.last_seen, get: (c) => c.id === "this" ? "here" : ago(c.last_seen) },
+      { key: "high", label: "To check", num: true, def: false, render: (c) => el("span", c.high ? "warn-text" : "", String(c.high || 0)), sort: (c) => c.high || 0 },
+      { key: "services_today", label: "AI services today", num: true },
+      { key: "mcp", label: "MCP tools", num: true, def: false },
+      { key: "jobs", label: "Hub jobs", def: false, get: (c) => (c.agent || {}).allow_remote === false ? "off" : "on" },
+      { key: "do", label: "", fixed: true, cls: "fmt-sticky", render: pcActions },
+    ],
+    expand: pcDetail }));
   body.append(bar, list);
   sync();
   // Each action says what it does, right under it
@@ -652,7 +714,7 @@ function renderHousehold(h) {
 }
 
 // ---- AI activity (Live): timeline, by provider, by source
-let liveOn = false, liveTimer = null, liveData = null, liveView = "timeline", liveHours = 24;
+let liveOn = false, liveTimer = null, liveData = null, liveView = "table", liveHours = 24;
 const liveCats = new Set();
 const openCalls = new Set(), openGroups = new Set();
 const CAT_LABEL = { chat: "Chat", api: "API", coding: "Coding", cloud: "Cloud AI", "self-hosted": "Self-hosted",
@@ -708,7 +770,18 @@ function callRow(c, isOpen) {
   const id = kind + "|" + (c.pid || c.process || c.source) + "|" + (c.remote || c.name) + "|" + (c.first_seen || c.ts);
   const more = el("button", "linkish", openCalls.has(id) ? "Less ▴" : "More ▾");
   more.type = "button";
-  const panel = () => {
+  const panel = () => callDetail(c, isOpen);
+  more.addEventListener("click", () => {
+    if (openCalls.has(id)) { openCalls.delete(id); row.querySelector(".more")?.remove(); more.textContent = "More ▾"; }
+    else { openCalls.add(id); row.appendChild(panel()); more.textContent = "Less ▴"; }
+  });
+  row.appendChild(more);
+  if (openCalls.has(id)) row.appendChild(panel());
+  return row;
+}
+
+function callDetail(c, isOpen) {
+  {
     const box = el("div", "more");
     box.appendChild(kv([["Kind", CAT_LABEL[catOf(c)] || catOf(c)], ["From", c.source && c.source !== "this computer" ? c.source : null],
       ["Command", c.cmdline, true], ["Program file", c.exe, true], ["Process ID", c.pid], ["User", c.user],
@@ -724,14 +797,45 @@ function callRow(c, isOpen) {
     for (const [k, v] of whyHappened(c)) { const p = el("p", "small"); p.append(el("b", null, k + ": "), document.createTextNode(v)); why.appendChild(p); }
     box.appendChild(why);
     return box;
+  }
+}
+
+// Every call as one row: pick the columns you want, sort by any of them, click a row for the details
+function callTable(rows) {
+  const about = (liveData && liveData.context && liveData.context.about) || {};
+  const ctx = (liveData && liveData.context) || {};
+  const flags = (c) => {
+    const b = el("span", "fmt-badges");
+    if (c.middleman || c.category === "middleman") b.appendChild(el("span", "badge high", "middleman"));
+    if (isNewService(c)) b.appendChild(el("span", "badge new", "new"));
+    if (ctx.read_history && c.browser && !(ctx.visits || {})[c.service]) b.appendChild(el("span", "badge", "not in your history"));
+    if (c.confidence === "possible") b.appendChild(el("span", "badge", "possible"));
+    return b;
   };
-  more.addEventListener("click", () => {
-    if (openCalls.has(id)) { openCalls.delete(id); row.querySelector(".more")?.remove(); more.textContent = "More ▾"; }
-    else { openCalls.add(id); row.appendChild(panel()); more.textContent = "Less ▴"; }
-  });
-  row.appendChild(more);
-  if (openCalls.has(id)) row.appendChild(panel());
-  return row;
+  const link = (type, v) => v && typeof exLink === "function" ? exLink(type, v, v, "strong") : (v || "");
+  return [fmTable({ id: "calls", rows, page: 50, empty: "Nothing matches.",
+    rowKey: (c) => (c.kind || "call") + "|" + (c.pid || c.process || c.source) + "|" + (c.remote || c.name) + "|" + c.ts,
+    columns: [
+      { key: "ts", label: "When", fixed: true, sort: (c) => c.ts, render: (c) => fmtTime(c.ts) },
+      { key: "source", label: "Computer, VM or container", auto: true, get: (c) => c.source && c.source !== "this computer" ? c.source : "" },
+      { key: "program", label: "Program", get: whoOf, render: (c) => link("program", whoOf(c)) },
+      { key: "browser", label: "Browser", def: false, get: (c) => c.browser || "" },
+      { key: "kind", label: "Kind", get: (c) => CAT_LABEL[catOf(c)] || catOf(c) },
+      { key: "service", label: "AI service", render: (c) => link("service", c.service) , get: (c) => c.service },
+      { key: "country", label: "Country", get: (c) => (about[c.service] || {}).country || "" },
+      { key: "hosts", label: "Address", get: (c) => (c.hosts && c.hosts.length ? c.hosts.join(", ") : c.name || c.host || "") },
+      { key: "purpose", cls: "fmt-wrap", label: "What it's for", get: (c) => c.purpose || "" },
+      { key: "model", label: "Model", auto: true, get: (c) => c.model || (c.models || []).slice(0, 3).join(", ") },
+      { key: "sent", label: "Sent", num: true, auto: true, get: (c) => c.bytes_sent || null, render: (c) => c.bytes_sent ? bytes(c.bytes_sent) : "" },
+      { key: "flags", label: "Flags", render: flags, sort: (c) => (c.middleman ? 2 : 0) + (isNewService(c) ? 1 : 0) },
+      { key: "evidence", label: "How Frogmouth knows", def: false, get: (c) => c.evidence || "" },
+      { key: "remote", label: "IP address", def: false, get: (c) => c.remote || "" },
+      { key: "pid", label: "Process ID", def: false, num: true, get: (c) => c.pid || null },
+      { key: "user", label: "User", def: false, get: (c) => c.user || "" },
+      { key: "cmdline", cls: "fmt-wrap", label: "Command", def: false, get: (c) => c.cmdline || "" },
+      { key: "exe", label: "Program file", def: false, get: (c) => c.exe || "" },
+    ],
+    expand: (c, box) => box.appendChild(callDetail(c, false)) })];
 }
 
 function matches(c, q) {
@@ -811,11 +915,20 @@ function renderLive() {
     grouped[k].remote = grouped[k].remotes.join(", ");
   }
   const open = Object.values(grouped).sort((a, b) => b.first_seen - a.first_seen);
-  $("live-open-h").hidden = !open.length || liveView !== "timeline";
-  $("live-open").replaceChildren(...(liveView === "timeline" ? open.map((c) => callRow(c, true)) : []));
+  $("live-open-h").hidden = !open.length || !["timeline", "table"].includes(liveView);
+  $("live-open").replaceChildren(...(liveView === "timeline" ? open.map((c) => callRow(c, true))
+    : liveView === "table" && open.length ? [fmTable({ id: "calls-open", rows: open, page: 10,
+      rowKey: (c) => (c.pid || c.process) + "|" + c.service + "|" + c.remote,
+      columns: [{ key: "since", label: "Open since", fixed: true, sort: (c) => c.first_seen, render: (c) => ago(c.first_seen) },
+        { key: "program", label: "Program", get: whoOf }, { key: "service", label: "AI service" },
+        { key: "count", label: "Connections", num: true }, { key: "hosts", label: "Address", get: (c) => (c.hosts || []).join(", ") },
+        { key: "remote", label: "IP address", def: false }],
+      expand: (c, box) => box.appendChild(callDetail(c, true)) })] : []));
   // Main list
   let nodes;
-  if (liveView === "provider") {
+  if (liveView === "table") {
+    nodes = callTable(rows);
+  } else if (liveView === "provider") {
     const by = {};
     for (const r of rows) (by[r.service] ||= []).push(r);
     nodes = Object.entries(by).sort((a, b) => b[1].length - a[1].length).map(([svc, items]) =>
@@ -842,7 +955,7 @@ function renderLive() {
   } else {
     nodes = dayTimeline(rows);
   }
-  $("live-recent-h").textContent = { timeline: "Timeline by day (" + tzName() + ")", provider: "By provider", source: "By program, VM or container", map: "Map: what touches what, and where your data goes", world: "World: where your AI data goes" }[liveView];
+  $("live-recent-h").textContent = { table: "Every call (" + tzName() + ")", timeline: "Timeline by day (" + tzName() + ")", provider: "By provider", source: "By program, VM or container", map: "Map: what touches what, and where your data goes", world: "World: where your AI data goes" }[liveView];
   if (typeof fmCountry !== "undefined" && fmCountry) {
     const chip = el("button", "chip", "Only: " + fmCountry + " ✕");
     chip.type = "button";
@@ -1082,22 +1195,25 @@ async function refresh() {
     setTabCount("overview", high.length || "", high.length > 0);
     setTabCount("apps", byKind("mcp").length + byKind("local_model").length + byKind("extension").length + byKind("app").length + svc.length);
   }
-  fill("list-check", high.map((f) => item(f, details(f, act))), "");
-  fill("list-svc", svc.map((f) => item(f, details(f, act))), "No AI services seen in the last 24 hours.");
+  findingTable("list-check", high, act, "");
+  findingTable("list-svc", svc, act, "No AI services seen in the last 24 hours.", [
+    { key: "browsers", label: "Browsers", auto: true, get: (f) => ((act[f.key] || {}).browsers || []).join(", ") },
+    { key: "minutes", label: "Minutes today", num: true, auto: true, get: (f) => (act[f.key] || {}).minutes_active || null },
+    { key: "visits", label: "Visits", num: true, auto: true, get: (f) => (act[f.key] || {}).visits || null },
+    { key: "upload", label: "Largest send", num: true, auto: true, sort: (f) => (act[f.key] || {}).largest_upload_bytes || 0,
+      get: (f) => (act[f.key] || {}).largest_upload_bytes || null, render: (f) => bytes((act[f.key] || {}).largest_upload_bytes) || "" }]);
   // MCP tools grouped by the app they're set up in
-  const mcpRows = [];
-  const groups = {};
-  for (const f of byKind("mcp")) (groups[f.detail.app || "Running, not in any config"] ||= []).push(f);
-  for (const [app, list] of Object.entries(groups).sort()) {
-    const remote = list.filter((f) => (f.detail.transport || "").startsWith("remote")).length;
-    mcpRows.push(el("div", "group-head", app + " · " + list.length + " tool" + (list.length === 1 ? "" : "s") +
-      (remote ? " (" + remote + " on the internet)" : "")));
-    for (const f of list) mcpRows.push(item(f, details(f, act)));
-  }
-  fill("list-mcp", mcpRows, "No MCP tools found in any app's settings.");
-  fill("list-local", byKind("local_model").map((f) => item(f, details(f, act))), "No local AI models found.");
-  fill("list-ext", byKind("extension").map((f) => item(f, details(f, act))), "No AI browser extensions found.");
-  fill("list-app", byKind("app").map((f) => item(f, details(f, act))), "No AI apps or command-line tools found.");
+  // MCP tools: one table, with the app each one is set up in as a column you can sort by
+  findingTable("list-mcp", byKind("mcp"), act, "No MCP tools found in any app's settings.", [
+    { key: "app", label: "Set up in", get: (f) => f.detail.app || "Running, not in any config" },
+    { key: "transport", label: "Runs", get: (f) => (f.detail.transport || "").startsWith("remote") ? "on the internet" : (f.detail.transport || "") },
+    { key: "powers", cls: "fmt-wrap", label: "Can use", auto: true, get: (f) => (f.detail.powers || []).join(", ") },
+    { key: "project", label: "Project", auto: true, get: (f) => f.detail.project || "" },
+    { key: "config", label: "Settings file", def: false, get: (f) => f.detail.config_file || "" },
+    { key: "command", label: "Command", def: false, get: (f) => f.detail.command || f.detail.cmdline || "" }]);
+  findingTable("list-local", byKind("local_model"), act, "No local AI models found.");
+  findingTable("list-ext", byKind("extension"), act, "No AI browser extensions found.");
+  findingTable("list-app", byKind("app"), act, "No AI apps or command-line tools found.");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
