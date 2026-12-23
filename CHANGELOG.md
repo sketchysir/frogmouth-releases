@@ -2,6 +2,13 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.6.4 (23 Dec 2026)
+
+### New
+- **Scenes.** A moonlit bush night in Dark mode and a gum-tree dawn in Light mode, across the top of the dashboard, drawn so they stay sharp at any size.
+- **Random mode.** The theme button now goes Auto › Light › Dark › Random. Random picks a scene (night, dawn, dusk or summer storm), light or dark, and an accent colour each time you open it.
+- **Check for updates from the tray.** Right-click the frogmouth (menu bar on a Mac) › **Check for updates…** looks at Frogmouth's releases page, shows what's new and installs a signed release when you say yes. `frogmouth update` does the same in a terminal. A downloaded file still works too.
+
 ## 0.6.3 (23 Dec 2026)
 
 ### New
