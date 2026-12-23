@@ -258,6 +258,29 @@ def main(argv=None, fetch=https_fetch):
         tier = argv[i + 1] if i + 1 < len(argv) else ""
         if tier not in ("standard", "enhanced"):
             raise SystemExit("--tier must be standard or enhanced")
+    if os.name != "nt" and os.geteuid() == 0:
+        raise SystemExit("Please run this without sudo. Frogmouth installs for your own account and asks for "
+                         "your password itself only if you choose Medium.")
+    if os.name != "nt":   # files left behind by an earlier install run with sudo can't be replaced
+        home = os.path.expanduser("~")
+        bad = []
+        for d in (".local/share/frogmouth-app", ".local/share/frogmouth", ".local/bin/frogmouth", "Library/Logs/Frogmouth"):
+            p = os.path.join(home, d)
+            for root, dirs, files in os.walk(p) if os.path.isdir(p) else [(os.path.dirname(p), [], [os.path.basename(p)])]:
+                for n in dirs + files:
+                    try:
+                        if os.lstat(os.path.join(root, n)).st_uid != os.getuid():
+                            bad.append(d)
+                            break
+                    except OSError:
+                        pass
+                if d in bad:
+                    break
+        if bad:
+            fix = 'sudo chown -R "$(whoami)" ' + " ".join("~/" + d for d in sorted(set(bad)))
+            raise SystemExit("Some of Frogmouth's files belong to the admin account (an earlier install was probably "
+                             "run with sudo), so they can't be updated.\nFix it with this, then run the install again:\n\n  "
+                             + fix + "\n")
     print("Frogmouth: checking Antlia's releases page…")
     m, data = fetch_release(fetch)
     print(f"Found v{m['version']}. Signature and fingerprint check out.")

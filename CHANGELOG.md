@@ -2,6 +2,11 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.7.4 (23 Dec 2026)
+
+### Fixed
+- **"Permission denied" during install or update.** If an earlier install was run with sudo, some files belong to the admin account and can't be replaced. The installer now spots that before changing anything and gives you the one command that fixes it, instead of a wall of errors. It also refuses to run under sudo.
+
 ## 0.7.3 (23 Dec 2026)
 
 ### Fixed

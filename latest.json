@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.7.3",
+  "version": "0.7.4",
   "released": "2026-12-23",
-  "file": "frogmouth-0.7.3.tar.gz",
-  "size": 553784,
-  "sha256": "ddbf27a02d42595347906603e42b1f29a6cd15a97100dd2a82f755624fc3915c",
-  "notes": "### Fixed\n- **Macs with Python from python.org** couldn't install or check for updates (\"CERTIFICATE_VERIFY_FAILED\"), because that Python has no certificates until you run its \"Install Certificates\" step. Frogmouth now uses the Mac's own built-in certificates instead, with the same full checks. Full uses them too.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.7.3.tar.gz"
+  "file": "frogmouth-0.7.4.tar.gz",
+  "size": 554374,
+  "sha256": "609a3f308a8a6762fb0ab34d8f2bf115ef7e984f9895b318b4a53c4df245c1bf",
+  "notes": "### Fixed\n- **\"Permission denied\" during install or update.** If an earlier install was run with sudo, some files belong to the admin account and can't be replaced. The installer now spots that before changing anything and gives you the one command that fixes it, instead of a wall of errors. It also refuses to run under sudo.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.7.4.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "7df7b57abd2d2e12a3a51304bc3e7f588685934948146e2a153f4fb0594b13eaf36355a8f87bd264593e1756b2a75b59d1f1f0cb90f29365bdd884adb713cb0f"
+ "sig": "629e6946eac2abd71acbf808f2d64b2c4ef170f587655b1ef3c6f6ce6b6cdff1297e657414f6c7528bff21f7ddc4cf438aecfc1c762cfef5473c482b8edcdc02"
 }
