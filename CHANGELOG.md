@@ -2,6 +2,16 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.6.2 (23 Dec 2026)
+
+### Fixed
+- **No more mystery lookups.** Frogmouth checks AI services' addresses every 10 minutes so it can recognise them, and the network sensor was reporting those checks as "unknown program looked up mistral.ai, kimi.moonshot.cn…". They're now ignored, and the ones already recorded are cleaned up once on start.
+- **Readable names when apps hide their connections:** "Brave or Discord (can't tell which)" instead of a long list including system helpers.
+
+### New
+- **Who is this?** Every AI service now says who runs it and where the company is based (for example Mistral: Mistral AI, France; Kimi: Moonshot AI, China), next to the call and in Why did this happen.
+- **Versions everywhere.** The dashboard shows this computer's version and whether an update is waiting; the tray menu says "up to date" or "vX available". A hub lists every computer's version, level and sensor version, flags any that are behind, and says how each will catch up.
+
 ## 0.6.1 (23 Dec 2026)
 
 ### New
