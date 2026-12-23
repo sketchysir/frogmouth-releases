@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.7.4",
+  "version": "0.7.5",
   "released": "2026-12-23",
-  "file": "frogmouth-0.7.4.tar.gz",
-  "size": 554374,
-  "sha256": "609a3f308a8a6762fb0ab34d8f2bf115ef7e984f9895b318b4a53c4df245c1bf",
-  "notes": "### Fixed\n- **\"Permission denied\" during install or update.** If an earlier install was run with sudo, some files belong to the admin account and can't be replaced. The installer now spots that before changing anything and gives you the one command that fixes it, instead of a wall of errors. It also refuses to run under sudo.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.7.4.tar.gz"
+  "file": "frogmouth-0.7.5.tar.gz",
+  "size": 554842,
+  "sha256": "44401dc1c984621cca21ef4da5c45038b6aa4012562e0f6bdd7dc5ad925373c9",
+  "notes": "### New\n- **Fresh install in one command:** add `--fresh` to the one-line installer. It switches Full off, removes Frogmouth with its settings and history, and installs the latest version.\n\n### Changed\n- **No sudo, ever, for installing or updating.** If an earlier install run with sudo left admin-owned files, Frogmouth now moves them out of the way (which needs no password) and carries on, instead of stopping. Only Medium asks for an admin password, once, because it watches every account on the computer.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.7.5.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "629e6946eac2abd71acbf808f2d64b2c4ef170f587655b1ef3c6f6ce6b6cdff1297e657414f6c7528bff21f7ddc4cf438aecfc1c762cfef5473c482b8edcdc02"
+ "sig": "43a2d85efe32a4990a44cfc38b780c0d64c69840357fbac1c721c4255eb0a4c86afe5a02ebaaf609da02caac6d7e2fbfeb7f265068355718422ac0e179443304"
 }

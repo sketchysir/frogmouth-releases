@@ -10,7 +10,9 @@ What it does, in order (read it first if you like; it's short):
   3. Downloads the package it names and checks its size and SHA-256 fingerprint match the signed note.
   4. Unpacks it into a temporary folder and runs the normal installer (install.sh, install-mac.sh
      or install.ps1), which asks you which level you want. Nothing else is downloaded or run.
-It sends nothing about you or this computer. Options: --tier standard|enhanced, --version-only.
+It sends nothing about you or this computer. Options: --tier standard|enhanced, --version-only, and
+--fresh, which first removes Frogmouth completely (settings and history included) and then installs
+the latest version:  curl -fsSL …/get-frogmouth.py | python3 - --fresh
 """
 import hashlib
 import json
@@ -21,6 +23,7 @@ import ssl
 import subprocess
 import sys
 import tarfile
+import time
 import tempfile
 import urllib.error
 import urllib.request
@@ -250,6 +253,64 @@ def installer_command(src, tier):
     return ["bash", os.path.join(src, script)] + (["--tier", tier] if tier else [])
 
 
+def _quiet(cmd):
+    try:
+        subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        pass
+
+
+def remove_everything():
+    """--fresh: take the current Frogmouth off this computer, settings and history included.
+    The Medium network sensor (if installed) is a system part and is left alone."""
+    print("Fresh install: removing the current Frogmouth, its settings and history…")
+    home = os.path.expanduser("~")
+    system = platform.system()
+    if system == "Windows":
+        root = os.path.join(os.environ.get("LOCALAPPDATA", home), "Frogmouth")
+        cli = os.path.join(root, "bin", "frogmouth.cmd")
+        if os.path.exists(cli):
+            _quiet([cli, "full", "off", "--delete-data"])
+        un = os.path.join(root, "app", "uninstall.ps1")
+        if os.path.exists(un):
+            _quiet(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", un])
+        shutil.rmtree(root, ignore_errors=True)
+    else:
+        cli = os.path.join(home, ".local", "bin", "frogmouth")
+        if os.path.exists(cli):
+            _quiet([cli, "full", "off", "--delete-data"])   # certificate and proxy setting first
+        un = os.path.join(home, ".local", "share", "frogmouth-app", "uninstall.sh")
+        if os.path.exists(un):
+            _quiet(["bash", un, "--purge"])
+        if system == "Darwin":
+            uid = str(os.getuid())
+            for label in ("com.antlia.frogmouth", "com.antlia.frogmouth.bar"):
+                _quiet(["launchctl", "bootout", f"gui/{uid}/{label}"])
+                try:
+                    os.remove(os.path.join(home, "Library", "LaunchAgents", label + ".plist"))
+                except OSError:
+                    pass
+            for p in ("Applications/Frogmouth.app", "Library/Logs/Frogmouth"):
+                shutil.rmtree(os.path.join(home, p), ignore_errors=True)
+        else:
+            _quiet(["systemctl", "--user", "disable", "--now", "frogmouth.service"])
+            _quiet(["pkill", "-f", "frogmouth tray"])
+            for p in (".config/systemd/user/frogmouth.service", ".config/autostart/frogmouth-tray.desktop",
+                      ".local/share/applications/frogmouth.desktop"):
+                try:
+                    os.remove(os.path.join(home, p))
+                except OSError:
+                    pass
+            _quiet(["systemctl", "--user", "daemon-reload"])
+        for p in (".local/share/frogmouth-app", ".local/share/frogmouth"):
+            shutil.rmtree(os.path.join(home, p), ignore_errors=True)
+        try:
+            os.remove(cli)
+        except OSError:
+            pass
+    print("Removed. Installing the latest version…")
+
+
 def main(argv=None, fetch=https_fetch):
     argv = sys.argv[1:] if argv is None else argv
     tier = ""
@@ -277,15 +338,24 @@ def main(argv=None, fetch=https_fetch):
                 if d in bad:
                     break
         if bad:
-            fix = 'sudo chown -R "$(whoami)" ' + " ".join("~/" + d for d in sorted(set(bad)))
-            raise SystemExit("Some of Frogmouth's files belong to the admin account (an earlier install was probably "
-                             "run with sudo), so they can't be updated.\nFix it with this, then run the install again:\n\n  "
-                             + fix + "\n")
+            # No sudo needed: you can't change admin-owned files, but you can move them out of the way
+            stamp = str(int(time.time()))
+            for d in sorted(set(bad)):
+                p = os.path.join(home, d)
+                aside = os.path.join(os.path.dirname(p), "." + os.path.basename(p) + "-admin-owned-" + stamp)
+                try:
+                    os.rename(p, aside)
+                    print("Moved an old copy that an earlier sudo install left behind out of the way: " + aside)
+                except OSError as e:
+                    raise SystemExit("Couldn't move aside " + p + " (" + str(e) + "). Ask whoever set up this computer "
+                                     "to remove it, then run this again.")
     print("Frogmouth: checking Antlia's releases page…")
     m, data = fetch_release(fetch)
     print(f"Found v{m['version']}. Signature and fingerprint check out.")
     if "--version-only" in argv:
         return 0
+    if "--fresh" in argv:
+        remove_everything()
     work = tempfile.mkdtemp(prefix="get-frogmouth-")
     try:
         src = unpack(data, work)

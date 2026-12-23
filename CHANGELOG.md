@@ -2,6 +2,14 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.7.5 (23 Dec 2026)
+
+### New
+- **Fresh install in one command:** add `--fresh` to the one-line installer. It switches Full off, removes Frogmouth with its settings and history, and installs the latest version.
+
+### Changed
+- **No sudo, ever, for installing or updating.** If an earlier install run with sudo left admin-owned files, Frogmouth now moves them out of the way (which needs no password) and carries on, instead of stopping. Only Medium asks for an admin password, once, because it watches every account on the computer.
+
 ## 0.7.4 (23 Dec 2026)
 
 ### Fixed
