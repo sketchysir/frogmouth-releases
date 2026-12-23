@@ -2,6 +2,15 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.6.7 (23 Dec 2026)
+
+### Changed
+- **Easier to find things.** The dashboard is now split into tabs (Overview, AI activity, Apps and tools, Blocks, Your data, Household, Settings) instead of one long scroll. Each tab shows a count.
+- **New home page.** One line tells you if anything needs a look. Below it: Updates, Sharing and what Frogmouth can see, each with its switch or Change button right there. Then today in three numbers and a plain list of what used AI ("VS Code talked to DeepSeek, GitHub Copilot · 26 calls"). Tap any of it to see the detail.
+
+### New
+- **Update automatically, from the right-click menu.** A tick-box in the tray (Linux and Windows) and the menu bar (Mac). Ticked: signed updates install by themselves. Unticked: Frogmouth tells you and you choose. Also a switch on the home page, and `frogmouth updates auto|notify|off`.
+
 ## 0.6.6 (23 Dec 2026)
 
 ### Fixed
