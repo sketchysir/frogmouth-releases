@@ -202,6 +202,22 @@ function exPrograms(evs) {
   return list;
 }
 
+// Which people (login accounts) did this, most active first
+function exPeople(evs) {
+  const by = {};
+  for (const c of evs) { const k = personKey(c); (by[k] ||= []).push(c); }
+  if (Object.keys(by).length <= 1 && evs.every((c) => !c.user)) return null;
+  const list = el("div", "ex-list");
+  for (const [k, items] of Object.entries(by).sort((a, b) => b[1].length - a[1].length)) {
+    const svcs = new Set(items.map((i) => i.service));
+    const row = el("div", "ex-row");
+    row.append(exLink("person", k, personLabel(k), "strong"),
+      el("span", "muted small", items.length + (items.length === 1 ? " call" : " calls") + " · " + svcs.size + " service" + (svcs.size === 1 ? "" : "s") + " · last " + exTime(Math.max(...items.map((i) => i.ts)))));
+    list.appendChild(row);
+  }
+  return list;
+}
+
 function exServices(evs, d) {
   const by = {};
   for (const c of evs) (by[c.service] ||= []).push(c);
@@ -316,7 +332,9 @@ async function renderExplore() {
     nodes.push(story);
     nodes.push(exBlast(mine, d.convs.filter((c) => c.service === top.key), d.sites.filter((s) => s.services[top.key]), []));
     nodes.push(exSection("Make a rule for " + top.key, exRule(top.key, mine, d)));
-    nodes.push(exSection("Who used it", exPrograms(mine)));
+    const svcPeople = exPeople(mine);
+    if (svcPeople) nodes.push(exSection("Which people used it", svcPeople));
+    nodes.push(exSection("Which programs used it", exPrograms(mine)));
     nodes.push(exSection("When, today", exHours(mine)));
     const tabs = exTabs(d.sites, top.key);
     if (tabs) nodes.push(exSection("Browser tabs that used it", tabs));
@@ -332,7 +350,35 @@ async function renderExplore() {
     nodes.push(exSection("AI lockdown", exLock("country", top.key, "Lock down AI companies based in " + top.key, d),
       el("p", "small muted", "Only AI companies based in " + top.key + " are blocked.")));
     nodes.push(exSection("AI companies", exServices(mine, d)));
+    const ctPeople = exPeople(mine);
+    if (ctPeople) nodes.push(exSection("Which people sent data there", ctPeople));
     nodes.push(exSection("Programs and browsers", exPrograms(mine)));
+  } else if (top.type === "person") {
+    const mine = evs.filter((c) => personKey(c) === top.key);
+    kind.textContent = "Person (login account)";
+    title.textContent = personLabel(top.key);
+    const svcs = new Set(mine.map((c) => c.service));
+    const progs = new Set(mine.map(whoOf));
+    const countries = new Set(mine.map((c) => exAbout(c.service).country).filter(Boolean));
+    const sent = mine.reduce((n, c) => n + (c.bytes_sent || 0), 0);
+    nodes.push(el("p", "ex-story", personLabel(top.key) + " used " + svcs.size + (svcs.size === 1 ? " AI service " : " AI services ") +
+      "across " + progs.size + (progs.size === 1 ? " program " : " programs ") + mine.length + (mine.length === 1 ? " time" : " times") + " today" +
+      (sent ? ", sending " + exKb(sent) : "") + (countries.size ? ". Their data went to " + [...countries].join(", ") + "." : ".")));
+    nodes.push(exName(top.key));
+    const flagged = mine.filter((c) => c.middleman || c.category === "middleman" || isNewService(c));
+    if (flagged.length) nodes.push(el("p", "ex-flag small", "⚠ Worth a look: used " +
+      [...new Set(flagged.map((c) => c.service))].join(", ") + " (new or middleman service)."));
+    const myConvs = d.convs.filter((c) => progs.has(exNice(c.program || "")) || [...progs].some((p) => String(c.program || "").toLowerCase().includes(String(p).toLowerCase())));
+    nodes.push(exBlast(mine, myConvs, [], []));
+    nodes.push(exSection("AI services they used", exServices(mine, d)));
+    nodes.push(exSection("Programs they used", exPrograms(mine)));
+    if (countries.size) nodes.push(exSection("Where their data went", exServices(mine, d) && (() => {
+      const list = el("div", "ex-list");
+      for (const ct of countries) { const row = el("div", "ex-row"); row.append(exLink("country", ct, ct, "strong")); list.appendChild(row); }
+      return list;
+    })()));
+    nodes.push(exSection("When, today", exHours(mine)));
+    nodes.push(exSection("What was said", d.fullOn ? exConvs(myConvs) || el("p", "muted small", "Nothing recorded for this account today.") : fullHint()));
   } else if (top.type === "tab") {
     const s = d.sites.find((x) => x.site === top.key) || { services: {}, files: [], sent: 0, pastes: 0 };
     kind.textContent = "Browser tab";
@@ -408,6 +454,33 @@ function exLock(scope, target, label, d, service) {
     box.appendChild(b);
   }
   box.appendChild(msg);
+  return box;
+}
+
+// Give an account a friendly name (jake on reception-pc -> "Jake"). Just a label on what Frogmouth already sees.
+function exName(key) {
+  const labels = (liveData && liveData.context && liveData.context.labels) || {};
+  const box = el("div", "ex-name");
+  const cur = labels[key] || "";
+  const input = el("input");
+  input.type = "text"; input.placeholder = "Name this account (e.g. Jake)"; input.value = cur; input.maxLength = 60;
+  input.setAttribute("aria-label", "Friendly name for this account");
+  const save = btn(cur ? "Rename" : "Name this person", "primary", async () => {
+    const r = await api("/api/identity", { key, name: input.value.trim() });
+    if (liveData && liveData.context) liveData.context.labels = r.labels || {};
+    exCache.t = 0;
+    if (typeof renderLive === "function") renderLive();
+    renderExplore();
+  });
+  const raw = key.includes("::") ? key.split("::")[1] + " on " + key.split("::")[0] : key;
+  box.append(el("div", "small muted", "Account: " + raw), input, save);
+  if (cur) {
+    box.appendChild(btn("Clear name", "quiet", async () => {
+      const r = await api("/api/identity", { remove: key });
+      if (liveData && liveData.context) liveData.context.labels = r.labels || {};
+      exCache.t = 0; if (typeof renderLive === "function") renderLive(); renderExplore();
+    }));
+  }
   return box;
 }
 

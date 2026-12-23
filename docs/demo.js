@@ -143,6 +143,15 @@
       return { ok: true };
     }
     if (path === "/api/settings") return { ok: true };
+    if (path === "/api/identity") {
+      const live = REC["/api/live"];
+      const labels = (live && live.context && live.context.labels) || {};
+      if (body.remove) delete labels[body.remove];
+      else if (body.key) { if ((body.name || "").trim()) labels[body.key] = body.name.trim(); else delete labels[body.key]; }
+      if (live && live.context) live.context.labels = labels;
+      toast("DEMO: a real hub saves this name on the hub so reports and alerts use it.");
+      return { ok: true, labels };
+    }
     if (path === "/api/events") { const e = REC["/api/events"]; if (e) { e.unseen = 0; e.events.forEach((x) => { x.new = false; }); } return { ok: true }; }
     if (path === "/api/connectors") {
       if (body.action === "remove") { const s = REC["/api/connectors"]; s.connectors = s.connectors.filter((c) => c.id !== body.id); return s; }

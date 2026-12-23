@@ -726,6 +726,17 @@ const whoOf = (c) => {
   const name = c.browser || c.process || "unknown program";
   return name + (c.browser && c.process && !c.browser.toLowerCase().startsWith(String(c.process).toLowerCase()) ? " (" + c.process + ")" : "");
 };
+// A person is a login account, on a computer. "jake" on reception-pc is a different person from "jake" on his own laptop.
+const deviceOf = (c) => (c.source && c.source !== "this computer") ? c.source : "";
+const personKey = (c) => (deviceOf(c) ? deviceOf(c) + "::" : "") + (c.user || "unknown");
+function personLabel(c) {
+  const labels = (liveData && liveData.context && liveData.context.labels) || {};
+  const key = typeof c === "string" ? c : personKey(c);
+  if (labels[key]) return labels[key];
+  const dev = key.includes("::") ? key.split("::")[0] : "";
+  const acct = key.includes("::") ? key.split("::")[1] : key;
+  return (acct === "unknown" ? "Unknown account" : acct) + (dev ? " on " + dev : "");
+}
 
 function evBadge(c) {
   const map = { "TLS name": "name from the connection", "DNS answer": "name from DNS", "known address": "known address",
@@ -818,6 +829,7 @@ function callTable(rows) {
     columns: [
       { key: "ts", label: "When", fixed: true, sort: (c) => c.ts, render: (c) => fmtTime(c.ts) },
       { key: "source", label: "Computer, VM or container", auto: true, get: (c) => c.source && c.source !== "this computer" ? c.source : "" },
+      { key: "person", label: "Person (account)", get: (c) => personLabel(c), render: (c) => typeof exLink === "function" ? exLink("person", personKey(c), personLabel(c), "strong") : personLabel(c) },
       { key: "program", label: "Program", get: whoOf, render: (c) => link("program", whoOf(c)) },
       { key: "browser", label: "Browser", def: false, get: (c) => c.browser || "" },
       { key: "kind", label: "Kind", get: (c) => CAT_LABEL[catOf(c)] || catOf(c) },
@@ -849,8 +861,9 @@ function groupCard(key, title, items, kindLine) {
   const box = el("div", "group");
   const top = el("div", "group-top");
   const name = el("div");
-  const typ = key.startsWith("p|") ? "service" : key.startsWith("s|") ? "program" : null;
-  name.appendChild(typ && typeof exLink === "function" ? exLink(typ, title, title, "gname") : el("span", "gname", title));
+  const typ = key.startsWith("p|") ? "service" : key.startsWith("s|") ? "program" : key.startsWith("u|") ? "person" : null;
+  const exKey = typ === "person" ? key.slice(2) : title;
+  name.appendChild(typ && typeof exLink === "function" ? exLink(typ, exKey, title, "gname") : el("span", "gname", title));
   const cats = [...new Set(items.map(catOf))];
   for (const c of cats) name.appendChild(el("span", "badge" + (c === "middleman" ? " high" : ""), " " + (CAT_LABEL[c] || c)));
   top.appendChild(name);
@@ -948,6 +961,16 @@ function renderLive() {
         list("Models", tally((i) => i.model || i.models));
         list("Program file", tally((i) => i.exe));
       }));
+  } else if (liveView === "person") {
+    const by = {};
+    for (const r of rows) (by[personKey(r)] ||= []).push(r);
+    nodes = Object.entries(by).sort((a, b) => b[1].length - a[1].length).map(([key, items]) =>
+      groupCard("u|" + key, personLabel(key), items, (list, tally) => {
+        list("AI services", tally((i) => i.service));
+        list("Programs", tally(whoOf));
+        list("Countries their data went to", tally((i) => (((liveData && liveData.context && liveData.context.about) || {})[i.service] || {}).country));
+        list("Models", tally((i) => i.model || i.models));
+      }));
   } else if (liveView === "map") {
     nodes = mapView(rows);
   } else if (liveView === "world") {
@@ -955,7 +978,7 @@ function renderLive() {
   } else {
     nodes = dayTimeline(rows);
   }
-  $("live-recent-h").textContent = { table: "Every call (" + tzName() + ")", timeline: "Timeline by day (" + tzName() + ")", provider: "By provider", source: "By program, VM or container", map: "Map: what touches what, and where your data goes", world: "World: where your AI data goes" }[liveView];
+  $("live-recent-h").textContent = { table: "Every call (" + tzName() + ")", timeline: "Timeline by day (" + tzName() + ")", provider: "By provider", source: "By program, VM or container", person: "By person (login account)", map: "Map: what touches what, and where your data goes", world: "World: where your AI data goes" }[liveView];
   if (typeof fmCountry !== "undefined" && fmCountry) {
     const chip = el("button", "chip", "Only: " + fmCountry + " ✕");
     chip.type = "button";
@@ -1135,6 +1158,15 @@ async function refresh() {
       ". Allow, Warn and Block for that computer are changed on that computer for now.";
   }
   $("host").textContent = sum.hostname;
+  if (!viewingRemote && $("name-input")) {
+    const ni = $("name-input");
+    if (document.activeElement !== ni) ni.value = sum.display_name || "";
+    ni.placeholder = sum.real_hostname || "e.g. Study PC";
+    $("name-clear").hidden = !sum.display_name;
+    if ($("names-lead")) $("names-lead").textContent = sum.is_hub
+      ? "Give this hub a friendly name instead of its system one (" + (sum.real_hostname || "system name") + "). The other computers see this as the hub's name, and it shows in reports."
+      : "Give this computer a friendly name instead of its system one (" + (sum.real_hostname || "system name") + "). It shows here, in reports, and to the other computers in your household.";
+  }
   $("ver").textContent = "v" + sum.version;
   const vp = $("ver-pill");
   vp.textContent = sum.remote ? "v" + sum.version + " on that computer" : "v" + sum.version + (sum.update_line ? " · " + sum.update_line : "");
@@ -1276,6 +1308,16 @@ document.addEventListener("DOMContentLoaded", () => {
       }, 5000);
     });
   }
+  // Name this computer / hub
+  const saveName = async (value) => {
+    await api("/api/settings", { display_name: value });
+    $("name-msg").textContent = value ? "Saved. Showing as “" + value + "” everywhere." : "Back to the system name.";
+    await refresh();
+    setTimeout(() => { $("name-msg").textContent = ""; }, 4000);
+  };
+  if ($("name-save")) $("name-save").addEventListener("click", () => saveName($("name-input").value.trim()));
+  if ($("name-input")) $("name-input").addEventListener("keydown", (e) => { if (e.key === "Enter") saveName($("name-input").value.trim()); });
+  if ($("name-clear")) $("name-clear").addEventListener("click", () => { $("name-input").value = ""; saveName(""); });
   // #pc=<id> opens straight onto one computer (hub only)
   const m = location.hash.match(/^#pc=([0-9a-f]+)$/);
   if (m) current = m[1];

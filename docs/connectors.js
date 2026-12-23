@@ -94,6 +94,116 @@ function conPickService(list, redraw) {
 }
 
 // Everything every service reported, in two tables you can filter and pick columns for
+// The wheel: a donut you can flip between cost, tokens or requests, broken down by service, model or
+// person. Click a slice (or a legend row) to drill the tables below down to just that.
+const conView = { metric: "cost", dim: "service", pct: false, sel: null };
+const WHEEL_COLORS = ["#0F766E", "#2563EB", "#D97706", "#DB2777", "#7C3AED", "#0891B2", "#65A30D", "#DC2626", "#4F46E5", "#CA8A04", "#9333EA", "#15803D"];
+
+function conAgg(usage, activity, dim, metric) {
+  const by = {};
+  if (dim === "person") {
+    for (const r of activity) { const k = r.who || "—"; by[k] = (by[k] || 0) + ((r.sessions || 0) || 1); }
+  } else {
+    const val = (r) => metric === "cost" ? (r.cost || 0) : metric === "tokens" ? ((r.tokens_in || 0) + (r.tokens_out || 0)) : (r.requests || 0);
+    for (const r of usage) { const k = r[dim] || "—"; by[k] = (by[k] || 0) + val(r); }
+  }
+  return Object.entries(by).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+}
+
+function conMetricVal(dim, metric, v) {
+  if (dim === "person") return v.toLocaleString() + (v === 1 ? " session" : " sessions");
+  return metric === "cost" ? usd(v) : v.toLocaleString() + (metric === "tokens" ? " tokens" : " requests");
+}
+
+function conDonut(slices, onPick, sel) {
+  const total = slices.reduce((t, [, v]) => t + v, 0) || 1;
+  const NS = "http://www.w3.org/2000/svg";
+  const r = 66, cx = 90, cy = 90, C = 2 * Math.PI * r, sw = 26;
+  const wrap = el("div", "con-donut-wrap");
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 180 180"); svg.setAttribute("class", "con-donut");
+  const bg = document.createElementNS(NS, "circle");
+  for (const [a, b] of [["cx", cx], ["cy", cy], ["r", r]]) bg.setAttribute(a, b);
+  bg.setAttribute("fill", "none"); bg.setAttribute("stroke", "var(--border)"); bg.setAttribute("stroke-width", sw);
+  svg.appendChild(bg);
+  let off = 0;
+  slices.forEach(([k, v], i) => {
+    const len = (v / total) * C;
+    const c = document.createElementNS(NS, "circle");
+    for (const [a, b] of [["cx", cx], ["cy", cy], ["r", r]]) c.setAttribute(a, b);
+    c.setAttribute("fill", "none");
+    c.setAttribute("stroke", WHEEL_COLORS[i % WHEEL_COLORS.length]);
+    c.setAttribute("stroke-width", sel === k ? sw + 7 : sw);
+    c.setAttribute("stroke-dasharray", (len - 1) + " " + (C - len + 1));
+    c.setAttribute("stroke-dashoffset", String(-off));
+    c.setAttribute("transform", "rotate(-90 " + cx + " " + cy + ")");
+    c.style.cursor = "pointer";
+    c.style.opacity = sel && sel !== k ? "0.35" : "1";
+    c.addEventListener("click", () => onPick(k));
+    const t = document.createElementNS(NS, "title"); t.textContent = k + ": " + Math.round(100 * v / total) + "%";
+    c.appendChild(t);
+    svg.appendChild(c);
+    off += len;
+  });
+  const mid = el("div", "con-donut-mid");
+  mid.append(el("b", "", slices.length + ""), el("span", "small muted", slices.length === 1 ? "slice" : "slices"));
+  wrap.append(svg, mid);
+  return wrap;
+}
+
+function conWheel(usage, activity, redraw) {
+  const hasCost = usage.some((r) => r.cost != null);
+  const hasReq = usage.some((r) => r.requests != null);
+  if (conView.metric === "cost" && !hasCost) conView.metric = "tokens";
+  if (conView.metric === "requests" && !hasReq) conView.metric = "tokens";
+  const box = el("div", "con-wheel");
+  const seg = (label, opts, cur, set) => {
+    const s = el("div", "wheel-seg");
+    s.append(el("span", "small muted wheel-lab", label));
+    const g = el("div", "seg");
+    for (const [v, t] of opts) {
+      const b = el("button", "", t); b.type = "button"; b.setAttribute("aria-pressed", String(cur === v));
+      b.addEventListener("click", () => { set(v); redraw(); });
+      g.appendChild(b);
+    }
+    s.appendChild(g); return s;
+  };
+  const metricOpts = [["cost", "Cost ($)"], ["tokens", "Tokens"], ["requests", "Requests"]]
+    .filter(([v]) => (v !== "cost" || hasCost) && (v !== "requests" || hasReq));
+  const bar = el("div", "wheel-bar");
+  if (conView.dim !== "person") bar.appendChild(seg("Measure", metricOpts, conView.metric, (v) => conView.metric = v));
+  bar.appendChild(seg("Break down by", [["service", "Service"], ["model", "Model"], ["person", "Person"]], conView.dim, (v) => { conView.dim = v; conView.sel = null; }));
+  bar.appendChild(seg("Show", [["value", "Value"], ["pct", "%"]], conView.pct ? "pct" : "value", (v) => conView.pct = v === "pct"));
+  box.appendChild(bar);
+  const slices = conAgg(usage, activity, conView.dim, conView.metric);
+  if (!slices.length) { box.appendChild(el("p", "muted small", "Nothing to chart yet for that choice.")); return box; }
+  const total = slices.reduce((t, [, v]) => t + v, 0) || 1;
+  const pick = (k) => { conView.sel = conView.sel === k ? null : k; redraw(); };
+  const row = el("div", "wheel-row");
+  row.appendChild(conDonut(slices, pick, conView.sel));
+  const legend = el("div", "wheel-legend");
+  slices.forEach(([k, v], i) => {
+    const li = el("button", "wheel-leg" + (conView.sel === k ? " on" : ""));
+    li.type = "button";
+    li.append(el("span", "wheel-dot"), el("span", "wheel-name", conView.dim === "person" ? personLabelMaybe(k) : k),
+      el("span", "wheel-val", conView.pct ? Math.round(100 * v / total) + "%" : conMetricVal(conView.dim, conView.metric, v)));
+    li.querySelector(".wheel-dot").style.background = WHEEL_COLORS[i % WHEEL_COLORS.length];
+    li.addEventListener("click", () => pick(k));
+    legend.appendChild(li);
+  });
+  row.appendChild(legend);
+  box.appendChild(row);
+  if (conView.sel) {
+    const chip = el("div", "wheel-chip small");
+    chip.append(document.createTextNode("Drilled into " + (conView.dim === "person" ? personLabelMaybe(conView.sel) : conView.sel) + " "),
+      btn("Clear ✕", "small-btn", () => { conView.sel = null; redraw(); }));
+    box.appendChild(chip);
+  }
+  return box;
+}
+
+function personLabelMaybe(who) { return who; }
+
 function conData(list, box) {
   const draw = () => {
     const use = list.filter((c) => !conFilter.svc || c.id === conFilter.svc);
@@ -110,10 +220,17 @@ function conData(list, box) {
       for (const r of d.activity || []) activity.push({ ...r, service: c.name });
     }
     const nodes = [];
-    usage.sort((a, b) => String(b.day).localeCompare(String(a.day)));
-    const spent = usage.reduce((t, r) => t + (r.cost || 0), 0);
+    nodes.push(conWheel(usage, activity, draw));
+    // The wheel's drill selection filters the tables below
+    let uShow = usage, aShow = activity;
+    if (conView.sel) {
+      if (conView.dim === "person") aShow = activity.filter((r) => (r.who || "—") === conView.sel);
+      else uShow = usage.filter((r) => (r[conView.dim] || "—") === conView.sel);
+    }
+    uShow.sort((a, b) => String(b.day).localeCompare(String(a.day)));
+    const spent = uShow.reduce((t, r) => t + (r.cost || 0), 0);
     const title = usage.some((r) => r.cost != null) ? "Usage and cost · " + usd(spent) + (conCur.code !== "USD" ? " (" + local(spent) + ")" : "") + " in total" : "Usage";
-    nodes.push(fmTable({ id: "con-usage", title, rows: usage, page: 15, tools: [conPickService(list, draw)],
+    nodes.push(fmTable({ id: "con-usage", title, rows: uShow, page: 15, tools: [conPickService(list, draw)],
       empty: "No usage fetched yet.", rowKey: (r) => [r.service, r.day, r.model, r.note].join("|"),
       columns: [
         { key: "day", label: "Day", fixed: true },
@@ -126,7 +243,7 @@ function conData(list, box) {
         { key: "cost_local", label: localLabel(), num: true, def: conCur.code !== "USD", get: (r) => r.cost, render: (r) => local(r.cost) },
         { key: "note", label: "Details", auto: true, cls: "fmt-wrap" },
       ] }));
-    nodes.push(fmTable({ id: "con-activity", title: "Activity (who did what)", rows: activity, page: 15, tools: [conPickService(list, draw)],
+    nodes.push(fmTable({ id: "con-activity", title: "Activity (who did what)", rows: aShow, page: 15, tools: [conPickService(list, draw)],
       empty: "No activity fetched yet.", rowKey: (r) => [r.service, r.day, r.who, r.what].join("|"),
       columns: [
         { key: "day", label: "Day", fixed: true },

@@ -7,11 +7,11 @@ const PAGES = [
   { id: "full", label: "Conversations", parts: ["sec-full"] },
   { id: "apps", label: "Apps and tools", parts: ["tiles", "sec-svc", "sec-mcp", "sec-local", "sec-ext", "sec-app", "sec-gone"] },
   { id: "reports", label: "Reports", parts: ["sec-reports"] },
-  { id: "blocks", label: "Policies and blocks", parts: ["sec-effect", "sec-policies", "sec-locks", "sec-changes", "blocks", "blocks-empty", "legend"] },
-  { id: "data", label: "Your data", parts: ["privacy-banner", "sharing", "sec-data"] },
-  { id: "household", label: "Computers", parts: ["household"] },
   { id: "connectors", label: "Connectors", parts: ["sec-connectors"] },
-  { id: "settings", label: "Settings", parts: ["updates", "sec-rights", "sec-mfa", "sec-addon", "sec-uploads", "settings-two", "feedback"] },
+  { id: "blocks", label: "Policies and blocks", parts: ["sec-effect", "sec-policies", "sec-locks", "sec-changes", "blocks", "blocks-empty", "legend"] },
+  { id: "household", label: "Computers", parts: ["household"] },
+  { id: "data", label: "Your data", parts: ["privacy-banner", "sharing", "sec-data"] },
+  { id: "settings", label: "Settings", parts: ["sec-names", "updates", "sec-rights", "sec-mfa", "sec-addon", "sec-uploads", "settings-two", "feedback"] },
 ];
 // Which page each old anchor lives on
 const ANCHOR_PAGE = { sharing: "data", "sec-data": "data", data: "data", updates: "settings", feedback: "settings",
@@ -66,9 +66,13 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("resize", fitMenu);
   if (window.ResizeObserver && document.querySelector(".topbar")) new ResizeObserver(fitMenu).observe(document.querySelector(".topbar"));
   const bar = document.getElementById("pages");
-  const GROUP = { overview: "", activity: "See", blocks: "Control", data: "Manage" };
+  const GROUP = { activity: ["See", "what AI is doing"], blocks: ["Control", "allow, block, lock down, update"], data: ["Manage", "your data and setup"] };
   for (const p of PAGES) {
-    if (GROUP[p.id]) bar.appendChild(el("div", "pgroup", GROUP[p.id]));
+    if (GROUP[p.id]) {
+      const g = el("div", "pgroup");
+      g.append(el("span", "pgroup-t", GROUP[p.id][0]), el("span", "pgroup-c", GROUP[p.id][1]));
+      bar.appendChild(g);
+    }
     const a = document.createElement("a");
     a.href = "#" + p.id;
     a.id = "tab-" + p.id;

@@ -2,6 +2,15 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.18.0 (23 Dec 2026)
+
+### New
+- **By person, and per-account drill-down.** AI activity has a new **By person** view that groups calls by login account (so Jake's profile and Jane's are told apart, fully once the Medium sensor is on). Click a person to see the AI services and programs they used, which countries their data went to, a flag for new or middleman services, and what was said. Click a service or a country to see **which people** sent data there.
+- **Name your accounts.** Give a login account a friendly name (e.g. "jake" → "Jake") so views and reports read in plain names. Set it from the person panel.
+- **Connector usage wheel.** The Connectors page leads with a donut you can flip between **cost, tokens or requests**, broken down by **service, model or person**, as value or %. Click a slice (or a legend row) to drill the tables below down to just that. Replaces the wall of rows.
+- **Name this computer (and the hub).** Settings now lets you give this computer a friendly name instead of its system one (e.g. DESKTOP-7KQ9F2 → "Study PC"). On the hub, it's the name the other computers see. Shows everywhere and in reports.
+- **Clearer left menu.** Grouped into **See** (what AI is doing), **Control** (allow, block, lock down, update) and **Manage** (your data and setup), each with a one-line hint. Connectors moved under See; Computers moved under Control.
+
 ## 0.17.0 (23 Dec 2026)
 
 ### New

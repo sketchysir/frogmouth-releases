@@ -121,6 +121,7 @@
         <button type="button" data-live-view="timeline" aria-pressed="false">Timeline</button>
         <button type="button" data-live-view="provider">By provider</button>
         <button type="button" data-live-view="source">By source</button>
+        <button type="button" data-live-view="person">By person</button>
         <button type="button" data-live-view="map">Map</button>
         <button type="button" data-live-view="world">World</button>
       </div>
@@ -206,6 +207,17 @@
     <div id="locks-list"></div>
   </section>
   <p class="empty" id="blocks-empty">Nothing is set to Block yet. On any AI service, app or tool, choose <b>Block</b> to get the steps, then come back here to check it worked.</p>
+
+  <section aria-labelledby="h-names" id="sec-names" class="card">
+    <h2 id="h-names">This computer's name</h2>
+    <p class="muted small lead" id="names-lead">Give this computer a friendly name instead of its system one. It shows here, in reports, and to the other computers in your household.</p>
+    <div class="name-row">
+      <input id="name-input" type="text" maxlength="60" aria-label="Friendly name for this computer" placeholder="e.g. Study PC">
+      <button type="button" class="btn primary" id="name-save">Save name</button>
+      <button type="button" class="btn quiet" id="name-clear" hidden>Use the system name</button>
+    </div>
+    <div class="msg" id="name-msg" role="status"></div>
+  </section>
 
   <section aria-labelledby="h-updates" id="updates" class="card">
     <h2 id="h-updates">Updates <span class="pill" id="upd-pill"></span></h2>
