@@ -2,6 +2,14 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.6.9 (23 Dec 2026)
+
+### New
+- **1, 2, 3 when someone logs on.** Whenever someone logs on to a computer running Frogmouth, a pop-up says in three steps what's being recorded, where it goes (only this PC, or a household hub) and how to see, change or delete it. The same three steps sit at the top of the home page, and `frogmouth onthispc` prints them.
+- **"What this means for you" on every switch.** Updates, Sharing and the level each say what they do, what they mean for your data, and how to back out.
+- **You're in charge.** A panel on the home page with a button for each thing you can change at any time: level up or down, sharing, automatic updates, see, export or delete your data, and uninstall.
+- **`frogmouth uninstall`.** Works from anywhere, asks first, and keeps your history unless you add `--delete-data`. The uninstaller now installs with the app, so you don't need the original download folder.
+
 ## 0.6.8 (23 Dec 2026)
 
 ### Changed
