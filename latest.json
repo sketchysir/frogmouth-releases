@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.11.1",
+  "version": "0.11.2",
   "released": "2026-12-23",
-  "file": "frogmouth-0.11.1.tar.gz",
-  "size": 601715,
-  "sha256": "237702a20975fda314b26c4d6a09cb24b5665f49706306e712bb76e356aeb2f8",
-  "notes": "### New\n- **The network sensor updates itself (Linux and macOS).** It runs as admin, so your own Frogmouth can't change it (on purpose). Now it checks for signed releases itself every 6 hours: Antlia's signature and the checksum must match, only its own code is unpacked (no links, nothing outside its folder), the old copy is kept once, and it restarts into the new version. No password.\n- One catch: a sensor from before this version doesn't know how, so reinstall it once (Update the sensor, or `sudo ~/.local/share/frogmouth-app/install-sensor.sh`). From then on it keeps up by itself. Windows sensors still update with Update the sensor for now.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.11.1.tar.gz"
+  "file": "frogmouth-0.11.2.tar.gz",
+  "size": 602189,
+  "sha256": "129058e8820190f32dbb289eff72aec4419e12670441a4513fc46a13a7b92631",
+  "notes": "### New\n- **The sensor updates itself on Windows too.** Its scheduled task now runs a small loop that starts the new version after a signed self-update. (Reinstall the sensor once to switch it on.)\n- **The sensor's own update status** shows under What Frogmouth can see: up to date and self-updating, or why its last check didn't work.\n- Releases are only published when every test passes (tools/release.sh).",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.11.2.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "d1c87d7d3f5ae8bcc437dcf8dcfe80da180168a930bc7ccc3545543d94eaac706cd3ff374e113f75764931631cadadf88fe6cf00036e77499451e9ade4fbdb09"
+ "sig": "6a7505338631479b99534cfc985d930abadc51f3fb43e3519a3b00e3a36d398b6aaba7621089aa0169fa6dc719d7dc489de37ceadfba8f7a854c9a741aef6603"
 }

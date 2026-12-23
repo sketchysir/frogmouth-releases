@@ -820,6 +820,8 @@ function renderRights(r) {
       act.appendChild(el("div", "small warn-text", (r.sensor_note || "The sensor is on v" + r.sensor.version + ", older than Frogmouth.") + " It's admin-owned, so it needs your password."));
       if (r.can_update_sensor) act.appendChild(btn(busy ? "Waiting for your password…" : "Update the sensor", "primary", () => tierAction("update_sensor")));
       else act.appendChild(codeLine(r.manual.upgrade));
+    } else if (t.id === "enhanced" && t.current && r.sensor_note) {
+      act.appendChild(el("div", "small muted", r.sensor_note));
     } else if (!r.remote && t.id === "full") {
       const go = el("a", "btn" + (fullOn ? "" : " primary"), fullOn ? "See conversations or turn off" : "Switch on Full…");
       go.href = "#sec-full";

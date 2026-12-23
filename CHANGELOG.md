@@ -2,6 +2,13 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.11.2 (23 Dec 2026)
+
+### New
+- **The sensor updates itself on Windows too.** Its scheduled task now runs a small loop that starts the new version after a signed self-update. (Reinstall the sensor once to switch it on.)
+- **The sensor's own update status** shows under What Frogmouth can see: up to date and self-updating, or why its last check didn't work.
+- Releases are only published when every test passes (tools/release.sh).
+
 ## 0.11.1 (23 Dec 2026)
 
 ### New

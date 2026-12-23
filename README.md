@@ -37,7 +37,7 @@ To remove it: `frogmouth uninstall` (keeps your history) or `frogmouth uninstall
 
 | | Install | Uninstall |
 |---|---|---|
-| **Linux Mint / Ubuntu** | Download `frogmouth-0.11.1.tar.gz` from this repo, then `tar xzf frogmouth-*.tar.gz && cd frogmouth && ./install.sh` | `./uninstall.sh` (add `--purge` to delete your data) |
+| **Linux Mint / Ubuntu** | Download `frogmouth-0.11.2.tar.gz` from this repo, then `tar xzf frogmouth-*.tar.gz && cd frogmouth && ./install.sh` | `./uninstall.sh` (add `--purge` to delete your data) |
 | **macOS** | Same as Linux, in Terminal. Needs Python 3.8+ (`xcode-select --install`). | `./uninstall.sh` |
 | **Windows 10/11** | Install Python from python.org (tick "Add to PATH"), extract, then `powershell -ExecutionPolicy Bypass -File .\install.ps1` | `uninstall.ps1` (add `-KeepData` to keep it) |
 
