@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "released": "2026-12-23",
-  "file": "frogmouth-0.8.0.tar.gz",
-  "size": 560625,
-  "sha256": "49987d0a9389da3feedcc7273dfa2c4b9523b8c7abf7448b87ca3ad5cbf655f5",
-  "notes": "### New\n- **What's new, as features.** After an update, the home page shows what you can now do (not a list of every change), each with a button straight to it. Settings \u203a Updates keeps the highlights, with every change one click away.\n- **AI exposure report.** A one-page PDF from the home page: what used AI this week, which companies and countries, what's flagged and what's blocked. No prompts, no names, no keys.\n- **Computers at a glance.** On a household hub, each computer shows red, amber or green with the reason (\"not heard from lately\", \"out of date\", \"Full is on\"). The Household tab is now called Computers, and Overview is now Home.\n\n### Fixed\n- **\"bad token\" after a reinstall.** An older copy could keep running with the old link. Installs now stop stray copies, the repair never starts a second one, and an out-of-date link explains itself (or the old copy steps aside) instead of showing an error.\n- Full answers apps straight away; working out which program made a call no longer holds it up.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.8.0.tar.gz"
+  "file": "frogmouth-0.8.1.tar.gz",
+  "size": 560727,
+  "sha256": "0ad5a80d66fd468b5213c45ea7d805bab3c4afe494eeb8420ac99be7f1dfc07e",
+  "notes": "### Changed\n- A Frogmouth page left open in your browser reloads itself after an update, so you see the new version (and What's new) without clicking anything.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.8.1.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "165dde61639afcd9b575131d4bc07431418f3068179f7f6279fc67fe3922876a6d4085d3a12af7ea48bc35c45c2f3d2f9f602e6e0d84f72c435a582ff6cda403"
+ "sig": "a5c06f3e3cb0dccd8a06e3d0a9bd01cd559c914cc8e16d473bb8bc6a646d6f496b2e880fce66ea1d9c0293aa86ab4429b51b725ba0a7ddea7ebecf64eb306303"
 }

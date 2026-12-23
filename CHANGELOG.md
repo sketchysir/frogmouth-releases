@@ -2,6 +2,11 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.8.1 (23 Dec 2026)
+
+### Changed
+- A Frogmouth page left open in your browser reloads itself after an update, so you see the new version (and What's new) without clicking anything.
+
 ## 0.8.0 (23 Dec 2026)
 
 ### New
