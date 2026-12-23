@@ -6,17 +6,18 @@ const PAGES = [
   { id: "activity", label: "AI activity", parts: ["sec-live", "sec-tabs"] },
   { id: "full", label: "Conversations", parts: ["sec-full"] },
   { id: "apps", label: "Apps and tools", parts: ["tiles", "sec-svc", "sec-mcp", "sec-local", "sec-ext", "sec-app", "sec-gone"] },
-  { id: "blocks", label: "Policies and blocks", parts: ["sec-policies", "sec-locks", "sec-changes", "blocks", "blocks-empty", "legend"] },
+  { id: "reports", label: "Reports", parts: ["sec-reports"] },
+  { id: "blocks", label: "Policies and blocks", parts: ["sec-effect", "sec-policies", "sec-locks", "sec-changes", "blocks", "blocks-empty", "legend"] },
   { id: "data", label: "Your data", parts: ["privacy-banner", "sharing", "sec-data"] },
   { id: "household", label: "Computers", parts: ["household"] },
-  { id: "reports", label: "Reports", parts: ["sec-reports"] },
+  { id: "connectors", label: "Connectors", parts: ["sec-connectors"] },
   { id: "settings", label: "Settings", parts: ["updates", "sec-rights", "sec-mfa", "sec-addon", "sec-uploads", "settings-two", "feedback"] },
 ];
 // Which page each old anchor lives on
 const ANCHOR_PAGE = { sharing: "data", "sec-data": "data", data: "data", updates: "settings", feedback: "settings",
   rights: "settings", "sec-rights": "settings", household: "household", "sec-check": "overview", "sec-svc": "apps",
   "sec-mcp": "apps", "sec-local": "apps", "sec-ext": "apps", "sec-app": "apps", blocks: "blocks", "sec-live": "activity",
-  "sec-full": "full", conversations: "full", "sec-tabs": "activity", "sec-addon": "settings", "sec-uploads": "settings", "sec-mfa": "settings", "sec-reports": "reports", "sec-policies": "blocks" };
+  "sec-full": "full", conversations: "full", "sec-tabs": "activity", "sec-addon": "settings", "sec-uploads": "settings", "sec-mfa": "settings", "sec-reports": "reports", "sec-connectors": "connectors", "sec-policies": "blocks", "sec-effect": "blocks" };
 let currentPage = "overview";
 
 function showPage(id, anchor) {

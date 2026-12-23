@@ -50,7 +50,7 @@ async function loadData() {
     rl.appendChild(row);
   }
   if (d.receipts.length) {
-    rl.appendChild(btn("Delete all receipts", "quiet", async () => {
+    rl.appendChild(btn("Delete all receipts…", "quiet danger", async () => {
       if (!confirm("Delete all receipts? You won't be able to download them again.")) return;
       await api("/api/data", { action: "delete_receipts" });
       loadData();

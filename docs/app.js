@@ -438,7 +438,7 @@ function renderHousehold(h) {
     }
     const row = el("div", "row");
     row.append(btn("Sync now", "", () => hhAction({ action: "sync_now" }, msg)),
-      btn("Leave household", "quiet danger", () => {
+      btn("Leave household…", "quiet danger", () => {
         if (confirm("Leave the household? This computer keeps watching on its own, and the hub stops getting updates from it.")) hhAction({ action: "leave" }, msg);
       }));
     body.append(p, auto, row, msg);
@@ -581,7 +581,7 @@ function renderHousehold(h) {
     btns.appendChild(acts);
     if (c.uninstalled) nm.appendChild(el("div", "small warn-text", "Frogmouth was uninstalled here " + ago(c.uninstalled) + ". Remove it from the list when you're ready."));
     if (c.id !== "this") {
-      btns.appendChild(btn("Remove", "quiet danger", () => {
+      btns.appendChild(btn("Remove from household…", "quiet danger", () => {
         if (confirm("Remove " + c.name + " from the household? It stops syncing straight away. To add it back you'll need a new code.")) hhAction({ action: "remove", id: c.id }, msg);
       }));
     }
@@ -590,32 +590,64 @@ function renderHousehold(h) {
   }
   body.append(bar, list);
   sync();
-  const row = el("div", "row");
-  row.append(btn("Add a computer", "primary", () => hhAction({ action: "new_code" }, msg)),
-    btn("Stop being the hub", "quiet", () => {
-      if (confirm("Stop being the hub? Joined computers keep recording and catch up if you turn it back on.")) hhAction({ action: "disable_hub" }, msg);
-    }));
+  // Each action says what it does, right under it
+  const row = el("div", "act-row");
+  const act = (b, text) => { const a = el("div", "act"); a.append(b, el("div", "small", text)); return a; };
+  row.append(
+    act(btn("Add a computer", "primary", () => hhAction({ action: "new_code" }, msg)),
+      "Makes a one-use code (10 minutes) to paste into Frogmouth on the other computer."),
+    act(btn("Stop being the hub…", "quiet danger", () => {
+      if (confirm("Stop being the hub?\n\n• The other computers stop sending to this one, and they disappear from this page.\n• They keep recording on their own, and catch up if you turn the hub back on.\n• Nothing is deleted.")) hhAction({ action: "disable_hub" }, msg);
+    }), "The other computers keep recording on their own and catch up if you turn it back on. Nothing is deleted."));
   body.appendChild(row);
-  // How other networks reach this hub (cloud, another office, a VPN)
-  const pub = el("div", "row");
-  const pubIn = el("input");
-  pubIn.type = "text"; pubIn.value = h.public || ""; pubIn.placeholder = "e.g. hub.example.com:8766 or 100.101.102.103";
-  pubIn.setAttribute("aria-label", "Address other networks use");
-  pub.append(el("span", "small", "Reached from other networks at"), pubIn,
-    btn("Save", "small-btn", () => hhAction({ action: "set_public", address: pubIn.value }, msg)));
-  body.appendChild(pub);
-  body.appendChild(el("p", "muted small", "Leave empty if every computer is on this network. For computers elsewhere (a cloud VM, another office), use a VPN or Tailscale address, or a public name with port " + h.port + " open only to them. Listening on " + h.bind + ":" + h.port + "."));
+  // Adding a computer, as steps anyone can follow
   if (h.code) {
-    const box = el("div", "codebox");
-    box.appendChild(el("div", "muted small", "Pairing code (one use, until " + new Date(h.code_expires * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + ")"));
-    box.appendChild(el("div", "big", h.code));
-    for (const t of h.tokens || []) {
-      box.appendChild(el("p", "small", "Join code for computers reaching the hub at " + t.address + " (" + t.label + "). Paste it into Household › Join, or run:"));
-      box.appendChild(codeLine("frogmouth join " + t.token));
-    }
-    box.appendChild(el("p", "muted small", "A join code carries the hub's address and the fingerprint of its certificate, so the other computer checks it's really this hub before sending anything. It works once, for 10 minutes."));
+    const box = el("div", "codebox steps-box");
+    const left = Math.max(0, Math.round((h.code_expires - Date.now() / 1000) / 60));
+    box.appendChild(el("h3", "", "Add a computer in 3 steps"));
+    box.appendChild(el("p", "small muted", "This code works once and runs out in " + left + " minute" + (left === 1 ? "" : "s") +
+      ". Need another? Press Add a computer again."));
+    const step = (n, title, ...kids) => {
+      const s = el("div", "step");
+      s.append(el("span", "step-n", String(n)));
+      const b = el("div", "step-b");
+      b.append(el("b", "", title), ...kids);
+      s.appendChild(b);
+      return s;
+    };
+    box.appendChild(step(1, "On the other computer, install Frogmouth (skip this if it's already there)",
+      el("div", "small", "Mac or Linux, in Terminal:"),
+      codeLine("curl -fsSL https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/get-frogmouth.py | python3 -"),
+      el("div", "small", "Windows, in PowerShell:"),
+      codeLine("irm https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/get-frogmouth.py | python -")));
+    const local = (h.tokens || []).find((t) => t.label === "this network") || (h.tokens || [])[0];
+    const pubTok = (h.tokens || []).find((t) => t.label !== "this network");
+    box.appendChild(step(2, "Join this hub. Pick whichever is easier:",
+      el("div", "small", "Easiest, on the same network: open Frogmouth there › Computers › Set up a household › Join a household, and type this code:"),
+      el("div", "big", h.code),
+      el("div", "small", "Or paste this whole line in its Terminal / PowerShell (works from anywhere this hub can be reached):"),
+      local ? codeLine("frogmouth join " + local.token) : el("span"),
+      pubTok ? el("div", "small", "From another network (via " + pubTok.address + "):") : el("span"),
+      pubTok ? codeLine("frogmouth join " + pubTok.token) : el("span")));
+    box.appendChild(step(3, "Check it appears in the list above",
+      el("div", "small", "Usually within a minute. It shows a green, amber or red dot like this computer. If it doesn't show up, check both computers are on and on the same network, then try a new code.")));
+    const why = el("details", "means");
+    why.appendChild(el("summary", "", "Is this safe?"));
+    why.appendChild(el("div", "means-row", "The code includes this hub's address and the fingerprint of its security certificate, so the other computer checks it's really this hub before sending anything. Everything between them is encrypted. Nothing goes to the internet."));
+    box.appendChild(why);
     body.appendChild(box);
   }
+  // Computers somewhere else (cloud, another office): an advanced setting, out of the way
+  const adv = el("details", "means adv-net");
+  adv.appendChild(el("summary", "", "Advanced: computers on other networks"));
+  adv.appendChild(el("p", "small", "Only needed if a computer isn't on this network (a cloud VM, another office). Give the address they can reach this hub at, such as a VPN or Tailscale address, or a public name with port " + h.port + " open only to them. Then new join codes include it."));
+  const pub = el("div", "row");
+  const pubIn = el("input");
+  pubIn.type = "text"; pubIn.value = h.public || ""; pubIn.placeholder = "e.g. 100.101.102.103 or hub.example.com:" + h.port;
+  pubIn.setAttribute("aria-label", "Address other networks use");
+  pub.append(pubIn, btn("Save address", "small-btn", () => hhAction({ action: "set_public", address: pubIn.value }, msg)));
+  adv.append(pub, el("p", "muted small", "Listening on " + h.bind + ":" + h.port + (h.public ? ". Currently: " + h.public : ". Not set: this network only.")));
+  body.appendChild(adv);
   body.appendChild(msg);
 }
 

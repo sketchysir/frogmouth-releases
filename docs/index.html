@@ -21,6 +21,7 @@
 <script src="policies.js" defer></script>
 <script src="mfa.js" defer></script>
 <script src="reports.js" defer></script>
+<script src="connectors.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -174,9 +175,14 @@
     <div class="data-actions"><button type="button" class="btn" id="verify-all">Verify all</button></div>
   </section>
 
+  <section aria-labelledby="h-eff" id="sec-effect" class="card">
+    <h2 id="h-eff">What's in effect</h2>
+    <p class="muted small lead" id="eff-lead">The rules running on this computer right now.</p>
+    <div id="eff-table"></div>
+  </section>
   <section aria-labelledby="h-pol" id="sec-policies" class="card">
     <h2 id="h-pol">Policies</h2>
-    <p class="muted small lead">Ready-made rules for this computer. They only ever block AI, never whole websites or browsers, and each one switches off with one click. What they stop shows up under AI lockdowns below.</p>
+    <p class="muted small lead">Ready-made rules. The switches change <b>this computer</b>; on a hub, use Set on other computers on any card to change the ones you pick. They only ever block AI, never whole websites or browsers, and each one switches off with one click. What they stop shows up under AI lockdowns below.</p>
     <p class="small warn-text" id="pol-note" role="status"></p>
     <div id="pol-list" class="pol-grid"></div>
   </section>
@@ -293,6 +299,15 @@
       <a class="btn" id="rep-html" href="#">Download web page</a>
     </div>
     <div id="rep-out"></div>
+  </section>
+
+  <section aria-labelledby="h-con" id="sec-connectors" class="card">
+    <h2 id="h-con">Connectors</h2>
+    <p class="muted small lead">Link this hub to AI companies' own admin consoles to see what happens on their side: every key, every person, every model, not only what these computers saw. Pick what to see for each: <b>Usage</b> (tokens, requests, cost), <b>Activity</b> (who did what) or <b>Chats</b> (only where a company's enterprise compliance API allows, not built yet). Read-only: Frogmouth never changes anything at the company.</p>
+    <h3 class="upd-h">Connected</h3>
+    <div id="con-list"><p class="muted">Looking…</p></div>
+    <h3 class="upd-h">Add a connection</h3>
+    <div id="con-add" class="con-grid"></div>
   </section>
 
   <section aria-labelledby="h-mfa" id="sec-mfa" class="card">

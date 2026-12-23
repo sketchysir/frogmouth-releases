@@ -2,6 +2,16 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.14.0 (23 Dec 2026)
+
+### New
+- **What's in effect** (top of Policies and blocks): one table of the rules running on this computer, or on a hub every computer in the household: each policy, lockdowns, your Allow/Warn/Block choices, Full, sign-in codes and updates. Changes waiting to reach a computer are shown on its row.
+- **Set policies on other computers from the hub.** Every policy card has Set on other computers: tick the computers, then Turn on or Turn off for these. You see the list and what will happen before anything is sent; each computer applies it on its next sync (if it accepts hub changes) and logs it in its Change history. Each computer can still be tuned on its own.
+- **Connectors** (new page under Manage): link the hub to AI companies' admin APIs, read-only, to see their side: Claude (usage by model and key; Claude Code per person: sessions, commits, pull requests, lines), OpenAI (usage by model; audit log of who did what), Grok/xAI (billing and usage), DeepSeek (balance only: that's all it offers), or any other service or middleman with a JSON usage address. Choose Usage, Activity or both for each. Chats need enterprise compliance APIs and are shown as not available yet, rather than pretending. Gemini has no simple usage API (it's Google Cloud billing), so it says so. Admin keys stay on the hub in a file only your account can read, are never shown again, and are only used to read; removing a connector deletes its key. Fetches every 6 hours, or Fetch now.
+- **Adding a computer is 3 numbered steps**: install (with the command for Mac/Linux and Windows), join (short code on the same network, or paste the join line), and check it appears. The other-networks address moved under Advanced.
+- **Every action looks like a button and says what it does**, including Stop being the hub, Remove from household, Leave household and Delete all receipts (red outline when it removes or stops something), each with a plain line about what will happen.
+- Reports moved under See.
+
 ## 0.13.0 (23 Dec 2026)
 
 ### New

@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "released": "2026-12-23",
-  "file": "frogmouth-0.13.0.tar.gz",
-  "size": 619597,
-  "sha256": "6e4b43e535db5d1a4d37070a232dcb0bf2f50729a77b42c45faedce4504d0530",
-  "notes": "### New\n- **Reports** (new page under Manage): who used AI, when and where, by app, browser, website tab, AI company, country, account, computer, day or hour; for today, 7 or 30 days, or dates you pick; on this computer or, on a hub, the computers you tick; everything, blocked only or not reviewed only; one AI company or all. See it on screen (click any name to see its story and act on it), or download it as CSV (opens in Excel), PDF, or a standalone web page to email or print. Names, counts and sizes only, never prompts or answers.\n- **The red, amber and green chips on Home are buttons.** Each shows how many, filters the list to just those, says what it means and takes you where to act: Policies and blocks, or Review them. Click again to show everything.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.13.0.tar.gz"
+  "file": "frogmouth-0.14.0.tar.gz",
+  "size": 633747,
+  "sha256": "445f912fbcbfdf29466eed7c13f397f68e50293f1c673ec074cc66c75e51b1d2",
+  "notes": "### New\n- **What's in effect** (top of Policies and blocks): one table of the rules running on this computer, or on a hub every computer in the household: each policy, lockdowns, your Allow/Warn/Block choices, Full, sign-in codes and updates. Changes waiting to reach a computer are shown on its row.\n- **Set policies on other computers from the hub.** Every policy card has Set on other computers: tick the computers, then Turn on or Turn off for these. You see the list and what will happen before anything is sent; each computer applies it on its next sync (if it accepts hub changes) and logs it in its Change history. Each computer can still be tuned on its own.\n- **Connectors** (new page under Manage): link the hub to AI companies' admin APIs, read-only, to see their side: Claude (usage by model and key; Claude Code per person: sessions, commits, pull requests, lines), OpenAI (usage by model; audit log of who did what), Grok/xAI (billing and usage), DeepSeek (balance only: that's all it offers), or any other service or middleman with a JSON usage address. Choose Usage, Activity or both for each. Chats need enterprise compliance APIs and are shown as not available yet, rather than pretending. Gemini has no simple usage API (it's Google Cloud billing), so it says so. Admin keys stay on the hub in a file only your account can read, are never shown again, and are only used to read; removing a connector deletes its key. Fetches every 6 hours, or Fetch now.\n- **Adding a computer is 3 numbered steps**: install (with the command for Mac/Linux and Windows), join (short code on the same network, or paste the join line), and check it appears. The other-networks address moved under Advanced.\n- **Every action looks like a button and says what it does**, including Stop being the hub, Remove from household, Leave household and Delete all receipts (red outline when it removes or stops something), each with a plain line about what will happen.\n- Reports moved under See.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.14.0.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "8aadaef0f168225eeb4d6dee70dd321b8547048c475b5254b345d925ec962887a180a021b37ab0edbdd81ef1d0c73daec8c12af5650a3ed815f2a0fb2490d907"
+ "sig": "03244b20ef69e2f3665eb895491fb169f24bc61042359b771531d96cc26a8364a0156be7403283fab37429a75de1c5e84854a002ae9592a0cac5a0c31597190c"
 }

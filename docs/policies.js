@@ -2,6 +2,94 @@
 // and count what they refused (see Blocks and lockdowns below).
 const POL_BROWSERS = ["Google Chrome", "Microsoft Edge", "Firefox", "Brave", "Safari", "Opera", "Vivaldi", "Chromium"];
 
+// ---- What's in effect: every computer, every rule, one table ----
+let effData = null;
+async function loadEffect() {
+  const box = document.getElementById("eff-table");
+  if (!box) return;
+  try { effData = await api("/api/in-effect"); } catch (e) { return; }
+  const hub = effData.hub && effData.computers.length > 1;
+  document.getElementById("eff-lead").textContent = hub
+    ? "The rules running on each computer in this household. Each computer keeps its own; change one from its card below, or set it on several at once with Set on other computers."
+    : "The rules running on this computer right now. Change them below.";
+  const yes = (v) => v ? "On" : "Off";
+  const cols = [
+    ["Ask before new AI", (e) => yes(e.ask_new)],
+    ["Approved AI only", (e) => yes(e.allowlist)],
+    ["No middlemen", (e) => yes(e.middlemen)],
+    ["Only these countries", (e) => e.countries || "Off"],
+    ["No AI in browsers", (e) => e.no_ai_browsers.length ? e.no_ai_browsers.join(", ") : "Off"],
+    ["Lockdowns", (e) => String(e.lockdowns)],
+    ["Your choices", (e) => e.allowed + " allowed · " + e.warn + " warn · " + e.blocked + " blocked"],
+    ["Full (conversations)", (e) => yes(e.full)],
+    ["Sign-in codes", (e) => yes(e.mfa)],
+    ["Updates", (e) => ({ auto: "Install", notify: "Tell me", off: "Off" }[e.updates] || e.updates)],
+  ];
+  const t = el("table", "eff");
+  const head = el("tr");
+  head.appendChild(el("th", "", "Computer"));
+  for (const [h] of cols) head.appendChild(el("th", "", h));
+  t.appendChild(head);
+  for (const c of effData.computers) {
+    const tr = el("tr");
+    const name = el("td");
+    name.append(el("b", "", c.name + (c.id === "this" ? " (this one)" : "")));
+    if (c.version) name.append(el("div", "small muted", "v" + c.version + (c.online === false ? " · not heard from lately" : "")));
+    if (c.allow_remote === false) name.append(el("div", "small warn-text", "doesn't accept hub changes"));
+    if (c.pending && c.pending.length) name.append(el("div", "small", "Changing on next sync: " + c.pending.join("; ")));
+    tr.appendChild(name);
+    for (const [, f] of cols) {
+      const v = c.in_effect ? f(c.in_effect) : "?";
+      tr.appendChild(el("td", v === "On" ? "on" : v === "Off" || v === "0" ? "off" : "", v));
+    }
+    t.appendChild(tr);
+  }
+  const wrap = el("div", "eff-wrap");
+  wrap.appendChild(t);
+  box.replaceChildren(wrap, el("p", "small muted", c0note()));
+}
+function c0note() {
+  return effData && effData.computers.some((c) => !c.in_effect)
+    ? "? means that computer hasn't reported yet (it's on an older version or hasn't synced since updating)." : "";
+}
+
+// On a hub: set one policy on the computers you pick
+function pushPanel(spec, label, extra) {
+  const comps = (effData && effData.hub) ? effData.computers : [];
+  if (comps.length < 2) return null;
+  const det = el("details", "push");
+  det.appendChild(el("summary", "small", "Set on other computers…"));
+  const picks = [];
+  const chips = el("div", "pol-chips");
+  for (const c of comps) {
+    const lab = el("label", "pol-chip");
+    const cb = el("input"); cb.type = "checkbox"; cb.checked = c.id !== "this";
+    lab.append(cb, document.createTextNode(" " + c.name + (c.id === "this" ? " (this one)" : "")));
+    picks.push([c, cb]);
+    chips.appendChild(lab);
+  }
+  const go = (on) => async () => {
+    const chosen = picks.filter(([, cb]) => cb.checked).map(([c]) => c);
+    if (!chosen.length) return;
+    const theSpec = typeof spec === "function" ? spec() : spec;
+    const theLabel = typeof label === "function" ? label() : label;
+    const txt = theLabel + ": " + (on ? "ON" : "OFF") + "\n\nOn:\n" + chosen.map((c) => "  • " + c.name +
+      (c.allow_remote === false ? "  ✗ doesn't accept hub changes: nothing will happen" : "") +
+      (c.online === false ? "  (off right now: it changes when it's next on)" : "")).join("\n") +
+      "\n\nThis computer changes straight away; the others on their next sync (about a minute). Each records it in its Change history.";
+    if (!confirm(txt)) return;
+    const r = await api("/api/policy", { action: "push", devices: chosen.map((c) => c.id), spec: { ...theSpec, on } });
+    const note = document.getElementById("pol-note");
+    if (note) note.textContent = r.error || ("Sent to " + chosen.map((c) => c.name).join(", ") + ".");
+    loadPolicies(); loadEffect();
+  };
+  const row = el("div", "data-actions");
+  row.append(btn("Turn on for these", "primary small-btn", go(true)), btn("Turn off for these", "small-btn", go(false)));
+  if (extra) det.appendChild(extra);
+  det.append(chips, row);
+  return det;
+}
+
 function polCard(title, what, on, onToggle, extra) {
   const c = el("div", "pol" + (on ? " on" : ""));
   const head = el("div", "pol-head");
@@ -104,6 +192,15 @@ async function loadPolicies() {
       return w;
     })()));
 
+  // On a hub, each card can be set on other computers too
+  const specs = [[{ name: "ask_new" }, "Ask before any new AI"], [{ name: "allowlist" }, "Approved AI only"],
+    [{ name: "middlemen" }, "No middlemen"], [{ name: "countries", value: picked }, "Keep AI in these countries (" + picked.join(", ") + ")"]];
+  specs.forEach(([spec, label], i) => { const p = pushPanel(spec, label); if (p) cards[i].appendChild(p); });
+  const sel = el("select");
+  sel.setAttribute("aria-label", "Which browser");
+  for (const b of POL_BROWSERS) { const o = el("option", "", b); o.value = b; sel.appendChild(o); }
+  const bp = pushPanel(() => ({ browser: sel.value }), () => "No AI in " + sel.value, sel);
+  if (bp) cards[4].appendChild(bp);
   box.replaceChildren(...cards);
 }
 
@@ -152,10 +249,10 @@ async function loadChanges() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  setTimeout(() => { loadPolicies(); loadHomePending(); loadChanges(); }, 700);
+  setTimeout(() => { loadEffect().then(loadPolicies); loadHomePending(); loadChanges(); }, 700);
   setInterval(() => {
     if (typeof currentPage === "undefined") return;
-    if (currentPage === "blocks") { loadPolicies(); loadChanges(); }
+    if (currentPage === "blocks") { loadEffect(); loadPolicies(); loadChanges(); }
     if (currentPage === "overview") loadHomePending();
   }, 15000);
 });

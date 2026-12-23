@@ -91,6 +91,22 @@
       syncPolicy();
       return { ...REC["/api/lockdown"], ok: true };
     }
+    if (path === "/api/policy" && body.action === "push") {
+      const eff = REC["/api/in-effect"];
+      const names = [];
+      for (const c of (eff && eff.computers) || []) {
+        if (!body.devices.includes(c.id)) continue;
+        names.push(c.name);
+        if (c.in_effect) {
+          const s = body.spec;
+          if (s.browser) c.in_effect.no_ai_browsers = s.on ? [...new Set([...c.in_effect.no_ai_browsers, s.browser])] : c.in_effect.no_ai_browsers.filter((b) => b !== s.browser);
+          else if (s.name === "countries") c.in_effect.countries = s.on ? (s.value || []).join(", ") : "";
+          else c.in_effect[s.name] = !!s.on;
+        }
+      }
+      toast("DEMO: sent to " + names.join(", ") + ". On a real hub each one applies it on its next sync and logs it.");
+      return { ok: true, sent: body.devices };
+    }
     if (path === "/api/policy") {
       const p = REC["/api/policy"];
       if (body.action === "decide") {
@@ -127,6 +143,11 @@
       return { ok: true };
     }
     if (path === "/api/settings") return { ok: true };
+    if (path === "/api/connectors") {
+      if (body.action === "remove") { const s = REC["/api/connectors"]; s.connectors = s.connectors.filter((c) => c.id !== body.id); return s; }
+      toast("DEMO: on a real hub this " + (body.action === "add" ? "connects with your admin key (kept only on the hub) and fetches usage straight away." : "fetches the latest from the company's admin API.") + " No keys are used in the demo.");
+      return REC["/api/connectors"];
+    }
     if (path === "/api/feedback") return { ok: true, note: body };
     if (path === "/api/whatsnew") return { ok: true };
     toast("DEMO: nothing here is real, so that didn't change anything. Install Frogmouth to try it for real.");

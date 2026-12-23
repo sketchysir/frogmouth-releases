@@ -69,7 +69,8 @@ select{font:inherit;min-height:40px;padding:0 10px;border-radius:10px;border:1px
 .btn:hover{border-color:var(--accent)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
-.btn.quiet{border-color:transparent;background:transparent;color:var(--muted)}
+/* Every action looks like a button: outlined, never faint text. Red outline = it removes or stops something. */
+.btn.quiet{border-color:var(--border-strong);background:transparent;color:var(--text)}
 .btn.danger{color:var(--danger)}
 .btn.icon{width:40px;padding:0;font-size:18px;line-height:1}
 .small-btn{min-height:34px;font-size:13px;padding:0 12px}
@@ -551,3 +552,44 @@ table.rep-table td{padding:6px 8px;border-bottom:1px solid var(--border);vertica
 table.rep-table td.n{text-align:right;white-space:nowrap}
 .rep-bar{height:4px;background:var(--accent);border-radius:2px;margin-top:3px;margin-left:auto}
 @media(max-width:800px){table.rep-table th:nth-child(n+6),table.rep-table td:nth-child(n+6){display:none}}
+
+.btn.danger{border-color:color-mix(in srgb,var(--danger) 70%,transparent)}
+.btn.danger:hover{background:color-mix(in srgb,var(--danger) 12%,transparent)}
+.act-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-start;margin-top:12px}
+.act{display:flex;flex-direction:column;gap:4px;max-width:340px}
+.act .small{color:var(--muted)}
+
+/* Connectors */
+.con{border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;background:var(--surface)}
+.con-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.con-levels{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.con h4{margin:10px 0 4px;font-size:13px}
+.con-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.con-provider{border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.con-provider.off{opacity:.75}
+.con-ptop{all:unset;box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:2px;padding:12px 14px;cursor:pointer}
+.con-ptop:focus-visible{outline:2px solid var(--accent);border-radius:12px}
+.con-add{padding:0 14px 14px}
+.con-pick{display:block;font-size:13px;margin:4px 0}
+.con-pick.off{color:var(--muted)}
+.con-fields{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.con-fields input{padding:8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font:inherit}
+
+.steps-box h3{margin:0 0 4px}
+.step{display:flex;gap:12px;margin:14px 0}
+.step-n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.step-b{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.adv-net{margin-top:14px}
+
+/* What's in effect */
+.eff-wrap{overflow-x:auto}
+table.eff{border-collapse:collapse;font-size:13px;min-width:100%}
+table.eff th{text-align:left;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--border);white-space:nowrap}
+table.eff td{padding:8px;border-bottom:1px solid var(--border);vertical-align:top}
+table.eff td.on{color:var(--ok,#2e9e6a);font-weight:600}
+table.eff td.off{color:var(--muted)}
+details.push{margin-top:10px;border-top:1px solid var(--border);padding-top:8px}
+details.push summary{cursor:pointer;color:var(--accent);font-weight:600}
+details.push select{margin:8px 0;padding:6px 8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text)}
+table.eff td:first-child{min-width:170px}
+table.eff td:nth-child(8){min-width:150px}
