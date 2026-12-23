@@ -2,6 +2,11 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.6.5 (23 Dec 2026)
+
+### New
+- **World view.** A map of where your AI data goes: lines from you to the countries the AI companies are based in, thicker for more use, with a one-line summary ("Most went to companies based in USA 63%, China 17%, France 11%") and a bar by country. Click a country to see just its calls in the timeline. The map is drawn inside Frogmouth: no map service, nothing loaded from the internet.
+
 ## 0.6.4 (23 Dec 2026)
 
 ### New
