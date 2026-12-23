@@ -1,0 +1,20 @@
+name: Something isn't right
+description: A bug, a crash, or something that looks wrong
+labels:
+- bug
+body:
+- type: markdown
+  attributes:
+    value: 'Thanks for testing Frogmouth. This page is public: don''t include your name, email, keys, passwords or anything private. Screenshots help, but check them first.'
+- type: input
+  id: version
+  attributes:
+    label: Frogmouth version and system
+    description: Filled in for you when you use Frogmouth's Feedback button
+- type: textarea
+  id: what
+  attributes:
+    label: What happened
+    description: What you did, what you expected, and what happened instead.
+  validations:
+    required: true

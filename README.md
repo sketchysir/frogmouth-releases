@@ -48,7 +48,8 @@ Updates choose **Tell me** (default), **Install** (automatic) or **Off**.
 Antlia release key `antlia-2026-12` (Ed25519, public):
 `903b36f58a36ff6abd748c8844c4f5be251b84cf46010789572804f9522f7170`
 
-## Feedback
+## Feedback and help
 
-Found something wrong or missing? Tell whoever invited you to test, with a screenshot and the output
-of `frogmouth version`.
+Use **Feedback or help** in Frogmouth's tray menu or dashboard: it opens a form here with your version
+filled in. Or go straight to [Issues › New](../../issues/new/choose). This page is public, so leave out
+your name, email and anything private. No GitHub account? Tell whoever invited you to test.

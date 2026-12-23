@@ -2,6 +2,12 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.6.3 (23 Dec 2026)
+
+### New
+- **Feedback and help.** A Feedback button in the dashboard and the tray menu opens a form on Frogmouth's public GitHub page (something's wrong, an idea, or help), with your version and system already filled in. You see everything before sending, and nothing private is added.
+- **What's shared** now says plainly that GitHub counts downloads of the update note, and that Antlia only ever sees that total.
+
 ## 0.6.2 (23 Dec 2026)
 
 ### Fixed

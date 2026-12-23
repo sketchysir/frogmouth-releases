@@ -1,0 +1,19 @@
+name: Idea or feature request
+description: Something Frogmouth should do or show
+labels:
+- idea
+body:
+- type: markdown
+  attributes:
+    value: 'This page is public: don''t include your name, email, keys, passwords or anything private. Screenshots help, but check them first.'
+- type: input
+  id: version
+  attributes:
+    label: Frogmouth version and system
+- type: textarea
+  id: idea
+  attributes:
+    label: Your idea
+    description: What would you like to see, and what would it help you with?
+  validations:
+    required: true
