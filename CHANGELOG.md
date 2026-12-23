@@ -2,6 +2,18 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.7.0 (23 Dec 2026)
+
+### New
+- **Three levels you can actually use: Basic, Medium and Full** (Standard and Enhanced are now Basic and Medium).
+- **Full: read what's said to AI.** Switch it on in Conversations, after a plain explanation and a tick-box. It records your prompts, the answers, the model, which program sent it, and the names and sizes of uploaded files. Only AI sites go through it; every other site goes straight out as before. The certificate it uses is made on your computer and can't be used for any other site, even if someone stole its key. Passwords, keys, card numbers and private keys are masked before saving, and you get a warning if one was sent. Kept on this computer only, never sent to a household hub, deleted after 7 days (your choice, 1 to 90). Apps that refuse inspection are spotted and let through untouched. One click turns it all off and puts your old settings back; uninstalling does too.
+- **Browser add-on.** Which tab and site is talking to AI, and how much was pasted or uploaded (sizes and file names, never what you type). Chrome, Brave, Edge and Firefox. Pair it with the code in Settings.
+- **Big upload warnings.** A desktop warning when something sends more than 5 MB (your choice) to an AI service.
+- `frogmouth full [status|off|delete]`.
+
+### Changed
+- Anyone who logs on is told if Full is on. The home page goes red if a password, key or card number was sent to AI today.
+
 ## 0.6.10 (23 Dec 2026)
 
 ### New

@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.6.10",
+  "version": "0.7.0",
   "released": "2026-12-23",
-  "file": "frogmouth-0.6.10.tar.gz",
-  "size": 491661,
-  "sha256": "782676c490a95937c55a0dcf99d20a7d8f8ea08d144e0201eac275a84adca4c5",
-  "notes": "### New\n- **Red, amber, green.** The home page colour-codes every program and AI service from your own choices. Red: something reached a service you blocked. Amber: you haven't reviewed it yet, or it's set to Warn. Green: you've allowed it. The headline line goes red, amber or green to match, worst first.\n- **Install with one command, straight from GitHub.** `curl -fsSL https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/get-frogmouth.py | python3 -` (Linux and Mac), or `irm \u2026/get-frogmouth.py | python -` on Windows. It checks Antlia's signature and the file's fingerprint before installing anything. Run it again to update.\n\n### Changed\n- Updates now come from the files on the releases repo's main branch. Older copies' address is still tried as a fallback.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.6.10.tar.gz"
+  "file": "frogmouth-0.7.0.tar.gz",
+  "size": 546932,
+  "sha256": "777aa007c605f35be2a5190469ec00870f9013620191b470349528e9de56971b",
+  "notes": "### New\n- **Three levels you can actually use: Basic, Medium and Full** (Standard and Enhanced are now Basic and Medium).\n- **Full: read what's said to AI.** Switch it on in Conversations, after a plain explanation and a tick-box. It records your prompts, the answers, the model, which program sent it, and the names and sizes of uploaded files. Only AI sites go through it; every other site goes straight out as before. The certificate it uses is made on your computer and can't be used for any other site, even if someone stole its key. Passwords, keys, card numbers and private keys are masked before saving, and you get a warning if one was sent. Kept on this computer only, never sent to a household hub, deleted after 7 days (your choice, 1 to 90). Apps that refuse inspection are spotted and let through untouched. One click turns it all off and puts your old settings back; uninstalling does too.\n- **Browser add-on.** Which tab and site is talking to AI, and how much was pasted or uploaded (sizes and file names, never what you type). Chrome, Brave, Edge and Firefox. Pair it with the code in Settings.\n- **Big upload warnings.** A desktop warning when something sends more than 5 MB (your choice) to an AI service.\n- `frogmouth full [status|off|delete]`.\n\n### Changed\n- Anyone who logs on is told if Full is on. The home page goes red if a password, key or card number was sent to AI today.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.7.0.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "d9263fa965e9a2f03d6ba19ea4e0cef18793f76406b85c8a39950916940b76d4a2314f359a5a876fc2c12a1ca9b9a0378709bfe338baad27790321b1b38f820b"
+ "sig": "1893d441132cf74dd95bb823e11f56cb9c99d9ff148f3b61a9634714def1a5e75a361dbefe0fc14ab21e288815beffbdadf8e9b555ab629f3b6499eefa7ae50c"
 }
