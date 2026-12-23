@@ -17,7 +17,21 @@ Get the newest `frogmouth-X.Y.Z.tar.gz` from **[Releases](../../releases/latest)
 Check the download (optional): `sha256sum frogmouth-X.Y.Z.tar.gz` (Linux), `shasum -a 256 …` (Mac),
 `Get-FileHash … -Algorithm SHA256` (Windows) should match the `.sha256` file.
 
-## Install
+## Install with one command
+
+**Linux and Mac** (Terminal):
+```bash
+curl -fsSL https://github.com/sketchysir/frogmouth-releases/releases/latest/download/get-frogmouth.py | python3 -
+```
+**Windows** (PowerShell, with Python installed from python.org):
+```powershell
+irm https://github.com/sketchysir/frogmouth-releases/releases/latest/download/get-frogmouth.py | python -
+```
+It checks Antlia's signature and the download's fingerprint before installing anything, and sends nothing about you. Prefer to read it first? Download `get-frogmouth.py` from the latest release, open it in any text editor, then run `python3 get-frogmouth.py`. Run the same command again any time to update.
+
+To remove it: `frogmouth uninstall` (keeps your history) or `frogmouth uninstall --delete-data`.
+
+## Install by hand
 
 | | Install | Uninstall |
 |---|---|---|
