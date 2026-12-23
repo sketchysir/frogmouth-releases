@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="app.css">
 <script src="demo-data.js"></script>
 <script src="demo.js"></script>
+<script src="i18n.js" defer></script>
 <script src="scenes.js" defer></script>
 <script src="app.js" defer></script>
 <script src="data.js" defer></script>
@@ -55,6 +56,9 @@
       <a class="share-pill" id="share-pill" href="#sharing" title="What leaves this computer">Sharing: …</a>
       <span class="muted small lastscan" id="lastscan">Starting up…</span>
       <button type="button" id="scan" class="btn">Scan now</button>
+      <label class="theme-pick"><span class="sr-only">Language</span>
+        <select id="lang-select" aria-label="Language" translate="no" title="Language (other than English: translated by machine, tell us if anything reads oddly)"></select>
+      </label>
       <label class="theme-pick"><span class="sr-only">Theme</span>
         <select id="theme-select" data-theme-select aria-label="Theme">
           <option value="auto">◐ Auto (match my computer)</option>

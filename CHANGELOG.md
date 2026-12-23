@@ -2,6 +2,11 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.15.0 (23 Dec 2026)
+
+### New
+- **25 languages** (language dropdown at the top, next to the theme): Arabic, Chinese (Simplified and Traditional), Czech, Dutch, Filipino, French, German, Greek, Hebrew, Hindi, Indonesian, Italian, Japanese, Korean, Malay, Polish, Portuguese, Russian, Spanish, Swedish, Thai, Turkish, Ukrainian and Vietnamese, plus English (Australian). It starts in your computer's language if Frogmouth has it. This first pass covers the menu, headings, buttons, labels and statuses (270 phrases); longer explanations stay in English for now and follow in batches. Translations are by machine: use Feedback if anything reads oddly.
+
 ## 0.14.0 (23 Dec 2026)
 
 ### New

@@ -1,0 +1,270 @@
+Aktywność AI
+Rozszerzenia przeglądarki z AI
+Wywołania AI
+Firma AI
+Raport ekspozycji na AI
+Blokady AI
+Usługi AI
+Działania…
+Aktywność
+Dodaj komputer
+Dodaj połączenie
+Adres dla innych sieci
+Adresy, z którymi się łączył
+Zaawansowane: komputery w innych sieciach
+Wszystkie
+Wszystkie w najnowszej wersji.
+Zezwól
+Dozwolone
+Odpowiedź
+Dowolny
+Zatwierdzone (zaznaczona AI jest dozwolona):
+Tylko zatwierdzona AI
+Aplikacje i narzędzia
+Pytaj przed każdą nową AI
+Poproś o pomoc
+Zapytano
+W skrócie
+Automatyczny (jak komputer)
+Ostrzeżenia o dużych przesyłkach
+Zablokuj
+Zablokuj to
+Zablokowane
+Zablokowane, ale wciąż przechodzi
+Blokady
+Karta przeglądarki
+Karty używające AI
+Według firmy
+Według źródła
+Anuluj
+Zmień
+Historia zmian
+Zmieni się przy następnej synchronizacji:
+Czaty
+Sprawdź teraz
+Sprawdź to
+Sprawdzone
+Sprawdzanie…
+Kontrole
+Wyczyść historię i dzienniki
+Zamknij ✕
+Komputer
+Komputery
+Komputery:
+Połącz
+Połączono
+Łączenie z hubem…
+Łączniki
+Kontrola
+Rozmowy
+Skopiowano
+Kopiuj
+Nie udało się zablokować:
+Nie udało się utworzyć reguły:
+Nie udało się utworzyć raportu.
+Licz wizyty na stronach AI
+Ciemny
+Usuń
+Usuń wszystkie rozmowy
+Usuń wszystkie potwierdzenia…
+Usuń wybory…
+Usuń wszystko…
+Usuń historię…
+Usunięto. Twoje potwierdzenie:
+Nie sprawdzaj
+Gotowe:
+Pobierz CSV
+Pobierz PDF
+Pobierz jako PDF
+Pobierz stronę internetową
+Pobieranie i sprawdzanie podpisu…
+Każda zmiana, wersja po wersji
+Wszystko
+Wszystko zostaje w Twoim domu.
+Wszystko zostaje na tym komputerze.
+Eksportuj (OCSF)
+Eksportuj wszystko (JSON)
+Opinie i pomoc
+Pobierz teraz
+Filtruj
+Filtruj: program, usługa, adres, model…
+Za
+Od
+Rozumiem
+Ukryj wywołania ▴
+Start
+Dom
+Skąd Frogmouth to wie:
+Jak daleko wstecz
+Jak to zablokować
+Pomysł
+Zainstaluj
+Instalowanie…
+Czy to bezpieczne?
+Jest dobrze
+Dołącz do domu
+Kod dołączenia
+Trzymaj AI w tych krajach
+Przechowuj przez
+Rodzaj opinii
+Rodzaje AI
+Język
+Ostatnie 24 godziny
+Ostatnie 30 dni
+Ostatnie 7 dni
+Ostatnie pełne skanowanie
+Ostatnia godzina
+Ostatnie zadanie z huba:
+Ostatnio sprawdzono
+Opuść dom…
+Mniej ▴
+Jasny
+Lokalne modele AI
+Szukanie…
+Mac lub Linux, w Terminalu:
+Utwórz nowy kod
+Utwórz regułę dla
+Ustaw ten komputer jako hub
+Zarządzaj
+Megabajty
+Więcej ▾
+Nazwa tego komputera
+Czujnik sieci
+Nowa AI:
+Nowości w tej wersji
+Bez AI w przeglądarce
+Brak zmian.
+Już nie znaleziono
+Bez pośredników
+Brak
+Niedostępne tutaj:
+Jeszcze nie przejrzane
+Nie przejrzane lub Ostrzegaj
+Jeszcze nie zweryfikowane
+Dziś nic w tej grupie.
+Teraz:
+Na tym komputerze
+Tylko
+Tylko:
+Otwórz Komputery
+Otwórz Rozmowy
+Otwarte teraz
+Albo użyj formularza GitHub:
+Nieaktualne
+Część domu na
+Wybierz daty…
+Zasady
+Zasady i blokady
+Prywatność
+Proxy (opcjonalnie)
+Pytanie
+Losowy
+Usuń z domu…
+Usuń…
+Raporty
+Skanuj od nowa
+Zresetuj Frogmouth
+Uruchom ponownie Frogmouth
+Uruchom ponownie wybrane
+Przejrzyj
+Zapisz
+Zapisz adres
+Skanuj teraz
+Ponowne skanowanie…
+Szukaj promptów, odpowiedzi, aplikacji…
+Zobacz
+Zobacz wszystko
+Wybierz
+Zaznacz i skopiuj
+Wybierz:
+Wyślij e-mailem
+Wyślij przez GitHub
+Nieaktualne czujniki na:
+Wysłano
+Skonfiguruj
+Ustaw na innych komputerach…
+Ustawienia
+Udostępnianie
+Udostępnianie Antlii
+Udostępnianie: …
+Pokaż wszystkie
+Pokaż wszystko
+Pokaż według
+Pokaż mi
+Pokaż raport
+Pokaż wywołania ▾
+Wyświetlane
+Od
+Coś jest nie tak
+Uruchamianie…
+Stan
+Przestań być hubem…
+Zaproponuj pomysł
+Włącz Full
+Synchronizuj teraz
+Powiadom mnie
+Motyw
+Nazwa tego komputera w Frogmouth
+Strefa czasowa wyświetlanych godzin
+Oś czasu
+Dziś (ostatnie 24 godziny)
+Rozwiązywanie problemów
+Spróbuj ponownie
+Wyłącz Full…
+Wyłącz dla tych
+Włącz dla tych
+Cofnij
+Zdejmij blokadę
+Odinstaluj Frogmouth…
+Aktualizuj
+Aktualizuj Frogmouth
+Aktualizuj automatycznie
+Aktualizuj wybrane
+Aktualizuj czujniki
+Aktualizuj czujnik
+Aktualizacje
+Użycie
+Adres danych o użyciu
+Zweryfikuj
+Zweryfikuj wszystko
+Zweryfikuj blokadę
+Wersja i aktualizacje
+Zobacz
+Czekam na Twoje hasło…
+Ostrzegaj
+Oglądaj na żywo
+Co widzi Frogmouth
+Co robi Full
+Co opuszcza ten komputer
+Co to dla Ciebie znaczy
+Co dziś używało AI
+Co obowiązuje teraz
+Co jest zapisywane na
+Co jest udostępniane
+Gdzie jest siedziba firmy
+Gdzie go zdobyć:
+Dokąd trafiły Twoje dane AI
+Która przeglądarka
+Który komputer pokazać
+Kto
+Dlaczego tak się stało?
+Windows, w PowerShell:
+Obliczanie…
+Świat
+Warto zobaczyć
+Warto wiedzieć
+Najpierw coś napisz.
+To Ty decydujesz
+Twoje dane
+Twoja opinia
+sprawdzanie…
+nie przyjmuje zmian z huba
+ostatnie 24 godziny
+północ
+południe
+jeszcze nie na liście
+nie ma w Twojej historii
+teraz
+opcjonalne, wyłączone, chyba że wybierzesz
+planowane · wyłączone
+ten komputer

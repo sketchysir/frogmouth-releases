@@ -1,0 +1,270 @@
+Aktiviti AI
+Sambungan pelayar AI
+Panggilan AI
+Syarikat AI
+Laporan pendedahan AI
+Penguncian AI
+Perkhidmatan AI
+Tindakan…
+Aktiviti
+Tambah komputer
+Tambah sambungan
+Alamat untuk rangkaian lain
+Alamat yang dihubungi
+Lanjutan: komputer di rangkaian lain
+Semua
+Semua pada versi terkini.
+Benarkan
+Dibenarkan
+Jawapan
+Mana-mana
+Diluluskan (AI yang ditanda dibenarkan):
+AI yang diluluskan sahaja
+Aplikasi dan alatan
+Tanya sebelum AI baharu
+Minta bantuan
+Ditanya
+Sepintas lalu
+Auto (ikut komputer)
+Amaran muat naik besar
+Sekat
+Sekatnya
+Disekat
+Disekat, tetapi masih lepas
+Sekatan
+Tab pelayar
+Tab yang menggunakan AI
+Mengikut syarikat
+Mengikut sumber
+Batal
+Tukar
+Sejarah perubahan
+Berubah pada penyegerakan seterusnya:
+Sembang
+Semak sekarang
+Semak ini
+Disemak
+Menyemak…
+Semakan
+Kosongkan sejarah dan log
+Tutup ✕
+Komputer
+Komputer
+Komputer:
+Sambung
+Disambungkan
+Menyambung ke hab…
+Penyambung
+Kawal
+Perbualan
+Disalin
+Salin
+Tidak dapat mengunci:
+Tidak dapat membuat peraturan:
+Tidak dapat membuat laporan.
+Kira lawatan ke laman AI
+Gelap
+Padam
+Padam semua perbualan
+Padam semua resit…
+Padam pilihan…
+Padam semuanya…
+Padam sejarah…
+Dipadam. Resit anda:
+Jangan semak
+Selesai:
+Muat turun CSV
+Muat turun PDF
+Muat turun sebagai PDF
+Muat turun halaman web
+Memuat turun dan menyemak tandatangan…
+Setiap perubahan, versi demi versi
+Semuanya
+Semuanya kekal di rumah anda.
+Semuanya kekal di komputer ini.
+Eksport (OCSF)
+Eksport semua (JSON)
+Maklum balas dan bantuan
+Ambil sekarang
+Tapis
+Tapis: program, perkhidmatan, alamat, model…
+Untuk
+Dari
+Faham
+Sembunyikan panggilan ▴
+Utama
+Isi rumah
+Cara Frogmouth tahu:
+Sejauh mana ke belakang
+Cara menyekatnya
+Idea
+Pasang
+Memasang…
+Adakah ini selamat?
+Bagus
+Sertai isi rumah
+Kod sertai
+Kekalkan AI di negara ini
+Simpan selama
+Jenis maklum balas
+Jenis AI
+Bahasa
+24 jam lalu
+30 hari lalu
+7 hari lalu
+Imbasan penuh terakhir
+Sejam lalu
+Tugas terakhir dari hab:
+Terakhir disahkan
+Tinggalkan isi rumah…
+Kurang ▴
+Cerah
+Model AI tempatan
+Mencari…
+Mac atau Linux, dalam Terminal:
+Buat kod baharu
+Buat peraturan untuk
+Jadikan komputer ini hab
+Urus
+Megabait
+Lagi ▾
+Nama komputer ini
+Penderia rangkaian
+AI baharu:
+Baharu dalam versi ini
+Tiada AI dalam pelayar
+Belum ada perubahan.
+Tidak ditemui lagi
+Tiada orang tengah
+Tiada
+Tidak tersedia di sini:
+Belum disemak
+Belum disemak atau Beri amaran
+Belum disahkan
+Tiada apa-apa dalam kumpulan ini hari ini.
+Sekarang:
+Di komputer ini
+Hanya
+Hanya:
+Buka Komputer
+Buka Perbualan
+Terbuka sekarang
+Atau guna borang GitHub:
+Lapuk
+Sebahagian isi rumah di
+Pilih tarikh…
+Dasar
+Dasar dan sekatan
+Privasi
+Proksi (pilihan)
+Soalan
+Rawak
+Keluarkan dari isi rumah…
+Buang…
+Laporan
+Imbas semula dari awal
+Tetapkan semula Frogmouth
+Mulakan semula Frogmouth
+Mulakan semula yang dipilih
+Semaknya
+Simpan
+Simpan alamat
+Imbas sekarang
+Mengimbas semula…
+Cari gesaan, jawapan, aplikasi…
+Lihat
+Lihat semua
+Pilih
+Pilih dan salin
+Pilih:
+Hantar melalui e-mel
+Hantar di GitHub
+Penderia lapuk di:
+Dihantar
+Sediakan
+Tetapkan di komputer lain…
+Tetapan
+Perkongsian
+Berkongsi dengan Antlia
+Perkongsian: …
+Tunjuk semua
+Tunjuk semuanya
+Tunjuk mengikut
+Tunjukkan
+Tunjuk laporan
+Tunjuk panggilan ▾
+Menunjukkan
+Sejak
+Ada yang tidak kena
+Bermula…
+Status
+Berhenti menjadi hab…
+Cadangkan idea
+Hidupkan Full
+Segerakkan sekarang
+Beritahu saya
+Tema
+Nama komputer ini dalam Frogmouth
+Zon waktu untuk masa yang ditunjukkan
+Garis masa
+Hari ini (24 jam lalu)
+Penyelesaian masalah
+Cuba lagi
+Matikan Full…
+Matikan untuk ini
+Hidupkan untuk ini
+Buat asal
+Buka penguncian
+Nyahpasang Frogmouth…
+Kemas kini
+Kemas kini Frogmouth
+Kemas kini automatik
+Kemas kini yang dipilih
+Kemas kini penderia
+Kemas kini penderia
+Kemas kini
+Penggunaan
+Alamat penggunaan
+Sahkan
+Sahkan semua
+Sahkan sekatan
+Versi dan kemas kini
+Lihat
+Menunggu kata laluan anda…
+Beri amaran
+Tonton langsung
+Apa yang Frogmouth boleh lihat
+Apa yang Full lakukan
+Apa yang keluar dari komputer ini
+Apa maknanya untuk anda
+Apa yang guna AI hari ini
+Apa yang sedang berkuat kuasa
+Apa yang direkod di
+Apa yang dikongsi
+Lokasi syarikat
+Cara mendapatkannya:
+Ke mana data AI anda pergi
+Pelayar mana
+Komputer yang ditunjukkan
+Siapa
+Kenapa ini berlaku?
+Windows, dalam PowerShell:
+Mengira…
+Dunia
+Patut dilihat
+Patut tahu
+Tulis sesuatu dahulu.
+Anda yang mengawal
+Data anda
+Maklum balas anda
+menyemak…
+tidak menerima perubahan dari hab
+24 jam lalu
+tengah malam
+tengah hari
+belum dalam senarai
+tiada dalam sejarah anda
+sekarang
+pilihan, mati melainkan anda pilih
+dirancang · dimatikan
+komputer ini

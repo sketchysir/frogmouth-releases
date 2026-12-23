@@ -1,0 +1,270 @@
+Aktivita AI
+Rozšíření prohlížeče s AI
+Volání AI
+Společnost AI
+Zpráva o vystavení AI
+Blokace AI
+Služby AI
+Akce…
+Aktivita
+Přidat počítač
+Přidat připojení
+Adresa pro jiné sítě
+Adresy, ke kterým se připojil
+Pokročilé: počítače v jiných sítích
+Vše
+Všechny mají nejnovější verzi.
+Povolit
+Povoleno
+Odpověď
+Jakýkoli
+Schválené (zaškrtnutá AI je povolena):
+Pouze schválená AI
+Aplikace a nástroje
+Ptát se před každou novou AI
+Požádat o pomoc
+Dotázáno
+V kostce
+Automaticky (podle počítače)
+Upozornění na velká nahrávání
+Blokovat
+Zablokovat
+Zablokováno
+Zablokováno, ale stále prochází
+Blokace
+Karta prohlížeče
+Karty používající AI
+Podle společnosti
+Podle zdroje
+Zrušit
+Změnit
+Historie změn
+Změní se při další synchronizaci:
+Chaty
+Zkontrolovat nyní
+Zkontrolovat toto
+Zkontrolováno
+Kontroluji…
+Kontroly
+Vymazat historii a protokoly
+Zavřít ✕
+Počítač
+Počítače
+Počítače:
+Připojit
+Připojeno
+Připojuji se k hubu…
+Konektory
+Řízení
+Konverzace
+Zkopírováno
+Kopírovat
+Nelze zablokovat:
+Nelze vytvořit pravidlo:
+Nelze vytvořit zprávu.
+Počítat návštěvy webů s AI
+Tmavý
+Smazat
+Smazat všechny konverzace
+Smazat všechna potvrzení…
+Smazat volby…
+Smazat vše…
+Smazat historii…
+Smazáno. Vaše potvrzení:
+Nekontrolovat
+Hotovo:
+Stáhnout CSV
+Stáhnout PDF
+Stáhnout jako PDF
+Stáhnout webovou stránku
+Stahuji a ověřuji podpis…
+Každá změna, verze po verzi
+Vše
+Vše zůstává u vás doma.
+Vše zůstává na tomto počítači.
+Exportovat (OCSF)
+Exportovat vše (JSON)
+Zpětná vazba a nápověda
+Načíst nyní
+Filtr
+Filtr: program, služba, adresa, model…
+Za
+Od
+Rozumím
+Skrýt volání ▴
+Domů
+Domácnost
+Jak to Frogmouth ví:
+Jak daleko zpět
+Jak to zablokovat
+Nápad
+Nainstalovat
+Instaluji…
+Je to bezpečné?
+Je to dobré
+Připojit se k domácnosti
+Kód pro připojení
+Držet AI v těchto zemích
+Uchovávat
+Druh zpětné vazby
+Druhy AI
+Jazyk
+Posledních 24 hodin
+Posledních 30 dní
+Posledních 7 dní
+Poslední úplná kontrola
+Poslední hodina
+Poslední úkol z hubu:
+Naposledy ověřeno
+Opustit domácnost…
+Méně ▴
+Světlý
+Místní modely AI
+Hledám…
+Mac nebo Linux, v Terminálu:
+Vytvořit nový kód
+Vytvořit pravidlo pro
+Udělat z tohoto počítače hub
+Spravovat
+Megabajty
+Více ▾
+Název tohoto počítače
+Síťový senzor
+Nová AI:
+Novinky v této verzi
+Žádná AI v prohlížeči
+Zatím žádné změny.
+Už nenalezeno
+Žádní prostředníci
+Žádné
+Zde není k dispozici:
+Zatím nezkontrolováno
+Nezkontrolováno nebo Varovat
+Zatím neověřeno
+Dnes v této skupině nic není.
+Nyní:
+Na tomto počítači
+Pouze
+Pouze:
+Otevřít Počítače
+Otevřít Konverzace
+Právě otevřeno
+Nebo použijte formulář na GitHubu:
+Zastaralé
+Součást domácnosti na
+Vybrat data…
+Zásady
+Zásady a blokace
+Soukromí
+Proxy (volitelné)
+Otázka
+Náhodný
+Odebrat z domácnosti…
+Odebrat…
+Zprávy
+Znovu zkontrolovat od začátku
+Obnovit Frogmouth
+Restartovat Frogmouth
+Restartovat vybrané
+Zkontrolovat je
+Uložit
+Uložit adresu
+Zkontrolovat nyní
+Znovu kontroluji…
+Hledat prompty, odpovědi, aplikace…
+Zobrazit
+Zobrazit vše
+Vybrat
+Vybrat a kopírovat
+Vybrat:
+Poslat e-mailem
+Poslat přes GitHub
+Zastaralé senzory na:
+Odesláno
+Nastavit
+Nastavit na jiných počítačích…
+Nastavení
+Sdílení
+Sdílení s Antlia
+Sdílení: …
+Zobrazit vše
+Zobrazit vše
+Zobrazit podle
+Ukaž mi
+Zobrazit zprávu
+Zobrazit volání ▾
+Zobrazeno
+Od
+Něco není v pořádku
+Spouštím…
+Stav
+Přestat být hubem…
+Navrhnout nápad
+Zapnout Full
+Synchronizovat nyní
+Dát vědět
+Motiv
+Název tohoto počítače ve Frogmouth
+Časové pásmo zobrazených časů
+Časová osa
+Dnes (posledních 24 hodin)
+Řešení problémů
+Zkusit znovu
+Vypnout Full…
+Vypnout pro tyto
+Zapnout pro tyto
+Zpět
+Zrušit blokaci
+Odinstalovat Frogmouth…
+Aktualizovat
+Aktualizovat Frogmouth
+Aktualizovat automaticky
+Aktualizovat vybrané
+Aktualizovat senzory
+Aktualizovat senzor
+Aktualizace
+Využití
+Adresa využití
+Ověřit
+Ověřit vše
+Ověřit blokaci
+Verze a aktualizace
+Zobrazit
+Čekám na vaše heslo…
+Varovat
+Sledovat živě
+Co Frogmouth vidí
+Co dělá Full
+Co opouští tento počítač
+Co to pro vás znamená
+Co dnes používalo AI
+Co právě platí
+Co se zaznamenává na
+Co se sdílí
+Kde sídlí společnost
+Kde ho získat:
+Kam šla vaše data AI
+Který prohlížeč
+Který počítač zobrazit
+Kdo
+Proč se to stalo?
+Windows, v PowerShellu:
+Počítám…
+Svět
+Stojí za pohled
+Dobré vědět
+Nejprve něco napište.
+Rozhodujete vy
+Vaše data
+Vaše zpětná vazba
+kontroluji…
+nepřijímá změny z hubu
+posledních 24 hodin
+půlnoc
+poledne
+zatím není v seznamu
+není ve vaší historii
+nyní
+volitelné, vypnuto, pokud nezvolíte
+plánováno · vypnuto
+tento počítač

@@ -1,0 +1,270 @@
+Attività IA
+Estensioni del browser con IA
+Chiamate IA
+Azienda IA
+Rapporto sull'esposizione all'IA
+Blocchi IA
+Servizi IA
+Azioni…
+Attività
+Aggiungi un computer
+Aggiungi una connessione
+Indirizzo per altre reti
+Indirizzi contattati
+Avanzate: computer su altre reti
+Tutti
+Tutti all'ultima versione.
+Consenti
+Consentito
+Risposta
+Qualsiasi
+Approvate (l'IA spuntata è consentita):
+Solo IA approvata
+App e strumenti
+Chiedi prima di ogni nuova IA
+Chiedi aiuto
+Chiesto
+In breve
+Automatico (come il computer)
+Avvisi per grandi caricamenti
+Blocca
+Bloccalo
+Bloccato
+Bloccato, ma passa ancora
+Blocchi
+Scheda del browser
+Schede che usano l'IA
+Per azienda
+Per origine
+Annulla
+Cambia
+Cronologia delle modifiche
+Cambia alla prossima sincronizzazione:
+Chat
+Controlla ora
+Controlla questo
+Controllato
+Controllo in corso…
+Controlli
+Cancella cronologia e registri
+Chiudi ✕
+Computer
+Computer
+Computer:
+Connetti
+Connesso
+Connessione all'hub…
+Connettori
+Controllo
+Conversazioni
+Copiato
+Copia
+Impossibile bloccare:
+Impossibile creare la regola:
+Impossibile creare il rapporto.
+Conta le visite ai siti di IA
+Scuro
+Elimina
+Elimina tutte le conversazioni
+Elimina tutte le ricevute…
+Elimina le scelte…
+Elimina tutto…
+Elimina la cronologia…
+Eliminato. La tua ricevuta:
+Non controllare
+Fatto:
+Scarica CSV
+Scarica PDF
+Scarica come PDF
+Scarica pagina web
+Download e verifica della firma…
+Ogni modifica, versione per versione
+Tutto
+Tutto resta a casa tua.
+Tutto resta su questo computer.
+Esporta (OCSF)
+Esporta tutto (JSON)
+Feedback e aiuto
+Recupera ora
+Filtra
+Filtra: programma, servizio, indirizzo, modello…
+Periodo
+Da
+Capito
+Nascondi le chiamate ▴
+Home
+Casa
+Come lo sa Frogmouth:
+Quanto indietro
+Come bloccarlo
+Idea
+Installala
+Installazione…
+È sicuro?
+Va bene
+Unisciti a una casa
+Codice di accesso
+Mantieni l'IA in questi paesi
+Conserva per
+Tipo di feedback
+Tipi di IA
+Lingua
+Ultime 24 ore
+Ultimi 30 giorni
+Ultimi 7 giorni
+Ultima scansione completa
+Ultima ora
+Ultimo lavoro dall'hub:
+Ultima verifica
+Lascia la casa…
+Meno ▴
+Chiaro
+Modelli IA locali
+Ricerca…
+Mac o Linux, nel Terminale:
+Crea un nuovo codice
+Crea una regola per
+Rendi questo computer l'hub
+Gestisci
+Megabyte
+Altro ▾
+Nome di questo computer
+Sensore di rete
+Nuova IA:
+Novità di questa versione
+Nessuna IA in un browser
+Ancora nessuna modifica.
+Non più trovato
+Nessun intermediario
+Nessuno
+Non disponibile qui:
+Non ancora esaminato
+Non esaminato o Avvisa
+Non ancora verificato
+Niente in questo gruppo oggi.
+Ora:
+Su questo computer
+Solo
+Solo:
+Apri Computer
+Apri Conversazioni
+Aperto ora
+Oppure usa un modulo GitHub:
+Non aggiornato
+Parte della casa su
+Scegli le date…
+Regole
+Regole e blocchi
+Privacy
+Proxy (facoltativo)
+Domanda
+Casuale
+Rimuovi dalla casa…
+Rimuovi…
+Rapporti
+Scansiona da zero
+Reimposta Frogmouth
+Riavvia Frogmouth
+Riavvia i selezionati
+Esaminali
+Salva
+Salva indirizzo
+Scansiona ora
+Nuova scansione…
+Cerca prompt, risposte, app…
+Vedi
+Vedi tutto
+Seleziona
+Seleziona e copia
+Seleziona:
+Invia per e-mail
+Invia su GitHub
+Sensori non aggiornati su:
+Inviato
+Configura
+Imposta su altri computer…
+Impostazioni
+Condivisione
+Condivisione con Antlia
+Condivisione: …
+Mostra tutti
+Mostra tutto
+Mostra per
+Mostrami
+Mostra rapporto
+Mostra le chiamate ▾
+Visualizzato
+Da
+Qualcosa non va
+Avvio…
+Stato
+Non essere più l'hub…
+Suggerisci un'idea
+Attiva Full
+Sincronizza ora
+Avvisami
+Tema
+Nome di questo computer in Frogmouth
+Fuso orario degli orari mostrati
+Cronologia
+Oggi (ultime 24 ore)
+Risoluzione dei problemi
+Riprova
+Disattiva Full…
+Disattiva per questi
+Attiva per questi
+Annulla
+Rimuovi blocco
+Disinstalla Frogmouth…
+Aggiorna
+Aggiorna Frogmouth
+Aggiorna automaticamente
+Aggiorna i selezionati
+Aggiorna i sensori
+Aggiorna il sensore
+Aggiornamenti
+Utilizzo
+Indirizzo di utilizzo
+Verifica
+Verifica tutto
+Verifica il blocco
+Versione e aggiornamenti
+Vedi
+In attesa della tua password…
+Avvisa
+Guarda dal vivo
+Cosa può vedere Frogmouth
+Cosa fa Full
+Cosa esce da questo computer
+Cosa significa per te
+Cosa ha usato l'IA oggi
+Cosa è in vigore
+Cosa viene registrato su
+Cosa viene condiviso
+Dove ha sede l'azienda
+Dove trovarla:
+Dove sono andati i tuoi dati IA
+Quale browser
+Quale computer mostrare
+Chi
+Perché è successo?
+Windows, in PowerShell:
+Calcolo in corso…
+Mondo
+Da vedere
+Buono a sapersi
+Scrivi prima qualcosa.
+Decidi tu
+I tuoi dati
+Il tuo feedback
+controllo in corso…
+non accetta modifiche dall'hub
+ultime 24 ore
+mezzanotte
+mezzogiorno
+non ancora nell'elenco
+non nella tua cronologia
+ora
+facoltativo, disattivato salvo tua scelta
+previsto · disattivato
+questo computer

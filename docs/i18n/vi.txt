@@ -1,0 +1,270 @@
+Hoạt động AI
+Tiện ích trình duyệt có AI
+Lượt gọi AI
+Công ty AI
+Báo cáo mức độ dùng AI
+Khóa AI
+Dịch vụ AI
+Thao tác…
+Hoạt động
+Thêm máy tính
+Thêm kết nối
+Địa chỉ cho mạng khác
+Địa chỉ đã kết nối
+Nâng cao: máy tính ở mạng khác
+Tất cả
+Tất cả đều ở phiên bản mới nhất.
+Cho phép
+Đã cho phép
+Câu trả lời
+Bất kỳ
+Đã duyệt (AI được đánh dấu được phép):
+Chỉ AI đã duyệt
+Ứng dụng và công cụ
+Hỏi trước mọi AI mới
+Nhờ trợ giúp
+Đã hỏi
+Tổng quan
+Tự động (theo máy tính)
+Cảnh báo tải lên lớn
+Chặn
+Chặn nó
+Đã chặn
+Đã chặn nhưng vẫn lọt qua
+Các chặn
+Thẻ trình duyệt
+Các thẻ dùng AI
+Theo công ty
+Theo nguồn
+Hủy
+Thay đổi
+Lịch sử thay đổi
+Thay đổi ở lần đồng bộ tới:
+Trò chuyện
+Kiểm tra ngay
+Kiểm tra mục này
+Đã kiểm tra
+Đang kiểm tra…
+Các kiểm tra
+Xóa lịch sử và nhật ký
+Đóng ✕
+Máy tính
+Máy tính
+Máy tính:
+Kết nối
+Đã kết nối
+Đang kết nối tới trung tâm…
+Trình kết nối
+Kiểm soát
+Cuộc trò chuyện
+Đã sao chép
+Sao chép
+Không thể khóa:
+Không thể tạo quy tắc:
+Không thể tạo báo cáo.
+Đếm lượt truy cập trang AI
+Tối
+Xóa
+Xóa mọi cuộc trò chuyện
+Xóa mọi biên nhận…
+Xóa lựa chọn…
+Xóa tất cả…
+Xóa lịch sử…
+Đã xóa. Biên nhận của bạn:
+Không kiểm tra
+Xong:
+Tải CSV
+Tải PDF
+Tải dưới dạng PDF
+Tải trang web
+Đang tải và kiểm tra chữ ký…
+Mọi thay đổi, theo từng phiên bản
+Tất cả
+Mọi thứ ở lại trong nhà bạn.
+Mọi thứ ở lại trên máy tính này.
+Xuất (OCSF)
+Xuất tất cả (JSON)
+Góp ý và trợ giúp
+Lấy ngay
+Lọc
+Lọc: chương trình, dịch vụ, địa chỉ, mô hình…
+Trong
+Từ
+Đã hiểu
+Ẩn các lượt gọi ▴
+Trang chủ
+Gia đình
+Frogmouth biết bằng cách nào:
+Lùi lại bao xa
+Cách chặn
+Ý tưởng
+Cài đặt
+Đang cài đặt…
+Có an toàn không?
+Tốt lắm
+Tham gia gia đình
+Mã tham gia
+Giữ AI trong các nước này
+Lưu trong
+Loại góp ý
+Các loại AI
+Ngôn ngữ
+24 giờ qua
+30 ngày qua
+7 ngày qua
+Lần quét đầy đủ gần nhất
+Một giờ qua
+Việc gần nhất từ trung tâm:
+Lần xác minh gần nhất
+Rời gia đình…
+Thu gọn ▴
+Sáng
+Mô hình AI cục bộ
+Đang tìm…
+Mac hoặc Linux, trong Terminal:
+Tạo mã mới
+Tạo quy tắc cho
+Đặt máy này làm trung tâm
+Quản lý
+Megabyte
+Thêm ▾
+Tên máy tính này
+Cảm biến mạng
+AI mới:
+Mới trong phiên bản này
+Không dùng AI trong trình duyệt
+Chưa có thay đổi.
+Không còn thấy
+Không qua trung gian
+Không có
+Không có ở đây:
+Chưa xem xét
+Chưa xem xét hoặc Cảnh báo
+Chưa xác minh
+Hôm nay nhóm này không có gì.
+Hiện tại:
+Trên máy tính này
+Chỉ
+Chỉ:
+Mở Máy tính
+Mở Cuộc trò chuyện
+Đang mở
+Hoặc dùng biểu mẫu GitHub:
+Đã cũ
+Thuộc gia đình tại
+Chọn ngày…
+Chính sách
+Chính sách và chặn
+Quyền riêng tư
+Proxy (tùy chọn)
+Câu hỏi
+Ngẫu nhiên
+Xóa khỏi gia đình…
+Gỡ bỏ…
+Báo cáo
+Quét lại từ đầu
+Đặt lại Frogmouth
+Khởi động lại Frogmouth
+Khởi động lại mục đã chọn
+Xem xét
+Lưu
+Lưu địa chỉ
+Quét ngay
+Đang quét lại…
+Tìm lời nhắc, câu trả lời, ứng dụng…
+Xem
+Xem tất cả
+Chọn
+Chọn và sao chép
+Chọn:
+Gửi qua email
+Gửi trên GitHub
+Cảm biến cũ trên:
+Đã gửi
+Thiết lập
+Đặt trên máy khác…
+Cài đặt
+Chia sẻ
+Chia sẻ với Antlia
+Chia sẻ: …
+Hiện tất cả
+Hiện mọi thứ
+Hiện theo
+Cho tôi xem
+Hiện báo cáo
+Hiện các lượt gọi ▾
+Đang hiện
+Từ
+Có gì đó không ổn
+Đang khởi động…
+Trạng thái
+Thôi làm trung tâm…
+Đề xuất ý tưởng
+Bật Full
+Đồng bộ ngay
+Báo cho tôi
+Giao diện
+Tên máy tính này trong Frogmouth
+Múi giờ cho thời gian hiển thị
+Dòng thời gian
+Hôm nay (24 giờ qua)
+Khắc phục sự cố
+Thử lại
+Tắt Full…
+Tắt cho các máy này
+Bật cho các máy này
+Hoàn tác
+Bỏ khóa
+Gỡ cài đặt Frogmouth…
+Cập nhật
+Cập nhật Frogmouth
+Tự động cập nhật
+Cập nhật mục đã chọn
+Cập nhật cảm biến
+Cập nhật cảm biến
+Bản cập nhật
+Mức sử dụng
+Địa chỉ mức sử dụng
+Xác minh
+Xác minh tất cả
+Xác minh việc chặn
+Phiên bản và cập nhật
+Xem
+Đang chờ mật khẩu của bạn…
+Cảnh báo
+Xem trực tiếp
+Frogmouth có thể thấy gì
+Full làm gì
+Những gì rời khỏi máy tính này
+Điều này có nghĩa gì với bạn
+Những gì đã dùng AI hôm nay
+Những gì đang có hiệu lực
+Những gì được ghi lại trên
+Những gì được chia sẻ
+Nơi công ty đặt trụ sở
+Lấy ở đâu:
+Dữ liệu AI của bạn đã đi đâu
+Trình duyệt nào
+Hiện máy tính nào
+Ai
+Vì sao điều này xảy ra?
+Windows, trong PowerShell:
+Đang tính…
+Thế giới
+Đáng xem
+Nên biết
+Hãy viết gì đó trước.
+Bạn là người quyết định
+Dữ liệu của bạn
+Góp ý của bạn
+đang kiểm tra…
+không nhận thay đổi từ trung tâm
+24 giờ qua
+nửa đêm
+trưa
+chưa có trong danh sách
+không có trong lịch sử của bạn
+bây giờ
+tùy chọn, tắt trừ khi bạn chọn
+dự kiến · đã tắt
+máy tính này

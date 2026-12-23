@@ -1,0 +1,270 @@
+AI-aktivitet
+AI-webbläsartillägg
+AI-anrop
+AI-företag
+Rapport om AI-exponering
+AI-spärrar
+AI-tjänster
+Åtgärder…
+Aktivitet
+Lägg till en dator
+Lägg till en anslutning
+Adress för andra nätverk
+Adresser den anslöt till
+Avancerat: datorer på andra nätverk
+Alla
+Alla har senaste versionen.
+Tillåt
+Tillåten
+Svar
+Valfri
+Godkända (markerad AI är tillåten):
+Bara godkänd AI
+Appar och verktyg
+Fråga före varje ny AI
+Be om hjälp
+Frågad
+I korthet
+Auto (som min dator)
+Varningar för stora uppladdningar
+Blockera
+Blockera den
+Blockerad
+Blockerad, men kommer ändå igenom
+Blockeringar
+Webbläsarflik
+Flikar som använder AI
+Per företag
+Per källa
+Avbryt
+Ändra
+Ändringshistorik
+Ändras vid nästa synkning:
+Chattar
+Kontrollera nu
+Kontrollera detta
+Kontrollerad
+Kontrollerar…
+Kontroller
+Rensa historik och loggar
+Stäng ✕
+Dator
+Datorer
+Datorer:
+Anslut
+Ansluten
+Ansluter till hubben…
+Kopplingar
+Styra
+Konversationer
+Kopierat
+Kopiera
+Kunde inte spärra:
+Kunde inte skapa regeln:
+Kunde inte skapa rapporten.
+Räkna besök på AI-webbplatser
+Mörkt
+Ta bort
+Ta bort alla konversationer
+Ta bort alla kvitton…
+Ta bort val…
+Ta bort allt…
+Ta bort historik…
+Borttaget. Ditt kvitto:
+Kontrollera inte
+Klart:
+Ladda ner CSV
+Ladda ner PDF
+Ladda ner som PDF
+Ladda ner webbsida
+Laddar ner och kontrollerar signaturen…
+Varje ändring, version för version
+Allt
+Allt stannar hemma hos dig.
+Allt stannar på den här datorn.
+Exportera (OCSF)
+Exportera allt (JSON)
+Feedback och hjälp
+Hämta nu
+Filtrera
+Filtrera: program, tjänst, adress, modell…
+För
+Från
+Uppfattat
+Dölj anropen ▴
+Hem
+Hushåll
+Hur Frogmouth vet:
+Hur långt tillbaka
+Så blockerar du den
+Idé
+Installera
+Installerar…
+Är det här säkert?
+Det är bra
+Gå med i ett hushåll
+Anslutningskod
+Håll AI i de här länderna
+Spara i
+Typ av feedback
+Typer av AI
+Språk
+Senaste 24 timmarna
+Senaste 30 dagarna
+Senaste 7 dagarna
+Senaste fullständiga sökningen
+Senaste timmen
+Senaste uppgiften från hubben:
+Senast kontrollerad
+Lämna hushållet…
+Mindre ▴
+Ljust
+Lokala AI-modeller
+Söker…
+Mac eller Linux, i Terminal:
+Skapa en ny kod
+Skapa en regel för
+Gör den här datorn till hubb
+Hantera
+Megabyte
+Mer ▾
+Namn på den här datorn
+Nätverkssensor
+Ny AI:
+Nytt i den här versionen
+Ingen AI i en webbläsare
+Inga ändringar ännu.
+Hittas inte längre
+Inga mellanhänder
+Ingen
+Inte tillgängligt här:
+Inte granskad ännu
+Inte granskad eller Varna
+Inte verifierad ännu
+Inget i den här gruppen i dag.
+Nu:
+På den här datorn
+Bara
+Bara:
+Öppna Datorer
+Öppna Konversationer
+Öppen just nu
+Eller använd ett GitHub-formulär:
+Inaktuell
+Del av hushållet på
+Välj datum…
+Policyer
+Policyer och blockeringar
+Integritet
+Proxy (valfritt)
+Fråga
+Slumpmässigt
+Ta bort från hushållet…
+Ta bort…
+Rapporter
+Sök om från början
+Återställ Frogmouth
+Starta om Frogmouth
+Starta om valda
+Granska dem
+Spara
+Spara adress
+Sök nu
+Söker igen…
+Sök prompter, svar, appar…
+Se
+Se alla
+Välj
+Markera och kopiera
+Välj:
+Skicka med e-post
+Skicka på GitHub
+Inaktuella sensorer på:
+Skickat
+Konfigurera
+Ställ in på andra datorer…
+Inställningar
+Delning
+Delning med Antlia
+Delning: …
+Visa alla
+Visa allt
+Visa efter
+Visa mig
+Visa rapport
+Visa anropen ▾
+Visas
+Sedan
+Något är fel
+Startar…
+Status
+Sluta vara hubb…
+Föreslå en idé
+Slå på Full
+Synka nu
+Säg till
+Tema
+Den här datorns namn i Frogmouth
+Tidszon för visade tider
+Tidslinje
+I dag (senaste 24 timmarna)
+Felsökning
+Försök igen
+Stäng av Full…
+Stäng av för dessa
+Slå på för dessa
+Ångra
+Häv spärren
+Avinstallera Frogmouth…
+Uppdatera
+Uppdatera Frogmouth
+Uppdatera automatiskt
+Uppdatera valda
+Uppdatera sensorer
+Uppdatera sensorn
+Uppdateringar
+Användning
+Användningsadress
+Verifiera
+Verifiera alla
+Verifiera blockeringen
+Version och uppdateringar
+Visa
+Väntar på ditt lösenord…
+Varna
+Följ live
+Vad Frogmouth kan se
+Vad Full gör
+Vad som lämnar den här datorn
+Vad det betyder för dig
+Vad som använde AI i dag
+Vad som gäller nu
+Vad som registreras på
+Vad som delas
+Var företaget finns
+Var du får den:
+Vart dina AI-data tog vägen
+Vilken webbläsare
+Vilken dator som visas
+Vem
+Varför hände det här?
+Windows, i PowerShell:
+Räknar…
+Världen
+Värt en titt
+Bra att veta
+Skriv något först.
+Du bestämmer
+Dina data
+Din feedback
+kontrollerar…
+tar inte emot ändringar från hubben
+senaste 24 timmarna
+midnatt
+middag
+inte i listan ännu
+inte i din historik
+nu
+valfritt, av om du inte väljer det
+planerat · avstängt
+den här datorn

@@ -1,0 +1,270 @@
+Atividade de IA
+Extensões de navegador com IA
+Chamadas de IA
+Empresa de IA
+Relatório de exposição à IA
+Bloqueios de IA
+Serviços de IA
+Ações…
+Atividade
+Adicionar um computador
+Adicionar uma conexão
+Endereço para outras redes
+Endereços conectados
+Avançado: computadores em outras redes
+Todos
+Todos na versão mais recente.
+Permitir
+Permitido
+Resposta
+Qualquer
+Aprovadas (a IA marcada é permitida):
+Somente IA aprovada
+Apps e ferramentas
+Perguntar antes de qualquer IA nova
+Pedir ajuda
+Perguntado
+Num relance
+Automático (como o computador)
+Avisos de uploads grandes
+Bloquear
+Bloquear
+Bloqueado
+Bloqueado, mas ainda passa
+Bloqueios
+Aba do navegador
+Abas usando IA
+Por empresa
+Por origem
+Cancelar
+Alterar
+Histórico de alterações
+Muda na próxima sincronização:
+Conversas
+Verificar agora
+Verificar isto
+Verificado
+Verificando…
+Verificações
+Limpar histórico e registros
+Fechar ✕
+Computador
+Computadores
+Computadores:
+Conectar
+Conectado
+Conectando ao hub…
+Conectores
+Controlar
+Conversas
+Copiado
+Copiar
+Não foi possível bloquear:
+Não foi possível criar a regra:
+Não foi possível criar o relatório.
+Contar visitas a sites de IA
+Escuro
+Excluir
+Excluir todas as conversas
+Excluir todos os recibos…
+Excluir escolhas…
+Excluir tudo…
+Excluir histórico…
+Excluído. Seu recibo:
+Não verificar
+Feito:
+Baixar CSV
+Baixar PDF
+Baixar como PDF
+Baixar página web
+Baixando e verificando a assinatura…
+Cada alteração, versão por versão
+Tudo
+Tudo fica na sua casa.
+Tudo fica neste computador.
+Exportar (OCSF)
+Exportar tudo (JSON)
+Feedback e ajuda
+Buscar agora
+Filtrar
+Filtrar: programa, serviço, endereço, modelo…
+Período
+De
+Entendi
+Ocultar chamadas ▴
+Início
+Casa
+Como o Frogmouth sabe:
+Até quando
+Como bloquear
+Ideia
+Instalar
+Instalando…
+Isto é seguro?
+Está ótimo
+Entrar em uma casa
+Código de entrada
+Manter a IA nestes países
+Guardar por
+Tipo de feedback
+Tipos de IA
+Idioma
+Últimas 24 horas
+Últimos 30 dias
+Últimos 7 dias
+Última verificação completa
+Última hora
+Última tarefa do hub:
+Última verificação
+Sair da casa…
+Menos ▴
+Claro
+Modelos de IA locais
+Procurando…
+Mac ou Linux, no Terminal:
+Criar novo código
+Criar uma regra para
+Tornar este o hub
+Gerenciar
+Megabytes
+Mais ▾
+Nome deste computador
+Sensor de rede
+Nova IA:
+Novidades desta versão
+Sem IA em um navegador
+Nenhuma alteração ainda.
+Não encontrado mais
+Sem intermediários
+Nenhum
+Indisponível aqui:
+Ainda não revisado
+Não revisado ou Avisar
+Ainda não verificado
+Nada neste grupo hoje.
+Agora:
+Neste computador
+Somente
+Somente:
+Abrir Computadores
+Abrir Conversas
+Aberto agora
+Ou use um formulário do GitHub:
+Desatualizado
+Parte da casa em
+Escolher datas…
+Políticas
+Políticas e bloqueios
+Privacidade
+Proxy (opcional)
+Pergunta
+Aleatório
+Remover da casa…
+Remover…
+Relatórios
+Verificar do zero
+Redefinir o Frogmouth
+Reiniciar o Frogmouth
+Reiniciar selecionados
+Revisar
+Salvar
+Salvar endereço
+Verificar agora
+Verificando de novo…
+Buscar prompts, respostas, apps…
+Ver
+Ver tudo
+Selecionar
+Selecionar e copiar
+Selecionar:
+Enviar por e-mail
+Enviar no GitHub
+Sensores desatualizados em:
+Enviado
+Configurar
+Definir em outros computadores…
+Configurações
+Compartilhamento
+Compartilhar com a Antlia
+Compartilhamento: …
+Mostrar tudo
+Mostrar tudo
+Mostrar por
+Mostre-me
+Mostrar relatório
+Mostrar chamadas ▾
+Mostrando
+Desde
+Algo não está certo
+Iniciando…
+Status
+Deixar de ser o hub…
+Sugerir uma ideia
+Ativar Full
+Sincronizar agora
+Me avisar
+Tema
+Nome deste computador no Frogmouth
+Fuso horário dos horários mostrados
+Linha do tempo
+Hoje (últimas 24 horas)
+Solução de problemas
+Tentar novamente
+Desativar Full…
+Desativar para estes
+Ativar para estes
+Desfazer
+Remover bloqueio
+Desinstalar o Frogmouth…
+Atualizar
+Atualizar o Frogmouth
+Atualizar automaticamente
+Atualizar selecionados
+Atualizar sensores
+Atualizar o sensor
+Atualizações
+Uso
+Endereço de uso
+Verificar
+Verificar tudo
+Verificar o bloqueio
+Versão e atualizações
+Ver
+Aguardando sua senha…
+Avisar
+Ver ao vivo
+O que o Frogmouth pode ver
+O que o Full faz
+O que sai deste computador
+O que isso significa para você
+O que usou IA hoje
+O que está em vigor
+O que é registrado em
+O que é compartilhado
+Onde a empresa fica
+Onde obter:
+Para onde foram seus dados de IA
+Qual navegador
+Qual computador mostrar
+Quem
+Por que isso aconteceu?
+Windows, no PowerShell:
+Calculando…
+Mundo
+Vale a pena ver
+Bom saber
+Escreva algo primeiro.
+Você está no controle
+Seus dados
+Seu feedback
+verificando…
+não aceita alterações do hub
+últimas 24 horas
+meia-noite
+meio-dia
+ainda não está na lista
+não está no seu histórico
+agora
+opcional, desligado a menos que você escolha
+planejado · desligado
+este computador

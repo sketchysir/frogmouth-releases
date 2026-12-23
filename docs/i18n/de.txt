@@ -1,0 +1,270 @@
+KI-Aktivität
+KI-Browsererweiterungen
+KI-Aufrufe
+KI-Anbieter
+KI-Risikobericht
+KI-Sperren
+KI-Dienste
+Aktionen…
+Aktivität
+Computer hinzufügen
+Verbindung hinzufügen
+Adresse für andere Netzwerke
+Verbundene Adressen
+Erweitert: Computer in anderen Netzwerken
+Alle
+Alle auf der neuesten Version.
+Erlauben
+Erlaubt
+Antwort
+Beliebig
+Freigegeben (angehakte KI ist erlaubt):
+Nur freigegebene KI
+Apps und Tools
+Vor jeder neuen KI fragen
+Hilfe anfragen
+Gefragt
+Auf einen Blick
+Automatisch (wie mein Computer)
+Warnungen bei großen Uploads
+Sperren
+Sperren
+Gesperrt
+Gesperrt, kommt trotzdem durch
+Sperren
+Browser-Tab
+Browser-Tabs mit KI
+Nach Anbieter
+Nach Quelle
+Abbrechen
+Ändern
+Änderungsverlauf
+Ändert sich beim nächsten Abgleich:
+Chats
+Jetzt prüfen
+Dies prüfen
+Geprüft
+Wird geprüft…
+Prüfungen
+Verlauf und Protokolle löschen
+Schließen ✕
+Computer
+Computer
+Computer:
+Verbinden
+Verbunden
+Verbinde mit dem Hub…
+Konnektoren
+Steuern
+Unterhaltungen
+Kopiert
+Kopieren
+Sperre nicht möglich:
+Regel nicht möglich:
+Bericht konnte nicht erstellt werden.
+Besuche von KI-Websites zählen
+Dunkel
+Löschen
+Alle Unterhaltungen löschen
+Alle Belege löschen…
+Entscheidungen löschen…
+Alles löschen…
+Verlauf löschen…
+Gelöscht. Ihr Beleg:
+Nicht prüfen
+Erledigt:
+CSV herunterladen
+PDF herunterladen
+Als PDF herunterladen
+Webseite herunterladen
+Herunterladen und Signatur prüfen…
+Alle Änderungen, Version für Version
+Alles
+Alles bleibt bei Ihnen zu Hause.
+Alles bleibt auf diesem Computer.
+Exportieren (OCSF)
+Alles exportieren (JSON)
+Feedback und Hilfe
+Jetzt abrufen
+Filter
+Filter: Programm, Dienst, Adresse, Modell…
+Für
+Von
+Verstanden
+Aufrufe ausblenden ▴
+Start
+Haushalt
+Woher Frogmouth es weiß:
+Wie weit zurück
+So sperren Sie es
+Idee
+Installieren
+Wird installiert…
+Ist das sicher?
+Gefällt mir
+Einem Haushalt beitreten
+Beitrittscode
+KI in diesen Ländern halten
+Aufbewahren für
+Art des Feedbacks
+KI-Arten
+Sprache
+Letzte 24 Stunden
+Letzte 30 Tage
+Letzte 7 Tage
+Letzter vollständiger Scan
+Letzte Stunde
+Letzter Auftrag vom Hub:
+Zuletzt geprüft
+Haushalt verlassen…
+Weniger ▴
+Hell
+Lokale KI-Modelle
+Suche…
+Mac oder Linux, im Terminal:
+Neuen Code erstellen
+Regel erstellen für
+Diesen Computer zum Hub machen
+Verwalten
+Megabyte
+Mehr ▾
+Name dieses Computers
+Netzwerksensor
+Neue KI:
+Neu in dieser Version
+Keine KI in einem Browser
+Noch keine Änderungen.
+Nicht mehr gefunden
+Keine Vermittler
+Keine
+Hier nicht verfügbar:
+Noch nicht geprüft
+Nicht geprüft oder Warnen
+Noch nicht verifiziert
+Heute nichts in dieser Gruppe.
+Jetzt:
+Auf diesem Computer
+Nur
+Nur:
+Computer öffnen
+Unterhaltungen öffnen
+Gerade offen
+Oder ein GitHub-Formular nutzen:
+Veraltet
+Teil des Haushalts auf
+Datum wählen…
+Richtlinien
+Richtlinien und Sperren
+Datenschutz
+Proxy (optional)
+Frage
+Zufällig
+Aus dem Haushalt entfernen…
+Entfernen…
+Berichte
+Von Grund auf neu scannen
+Frogmouth zurücksetzen
+Frogmouth neu starten
+Ausgewählte neu starten
+Prüfen
+Speichern
+Adresse speichern
+Jetzt scannen
+Scanne erneut…
+Prompts, Antworten, Apps suchen…
+Sehen
+Alle ansehen
+Auswählen
+Auswählen und kopieren
+Auswählen:
+Per E-Mail senden
+Über GitHub senden
+Veraltete Sensoren auf:
+Gesendet
+Einrichten
+Auf anderen Computern setzen…
+Einstellungen
+Teilen
+Mit Antlia teilen
+Teilen: …
+Alle zeigen
+Alles zeigen
+Anzeigen nach
+Zeig es mir
+Bericht anzeigen
+Aufrufe zeigen ▾
+Angezeigt
+Seit
+Etwas stimmt nicht
+Startet…
+Status
+Kein Hub mehr sein…
+Idee vorschlagen
+Full einschalten
+Jetzt abgleichen
+Benachrichtigen
+Design
+Name dieses Computers in Frogmouth
+Zeitzone für angezeigte Zeiten
+Zeitachse
+Heute (letzte 24 Stunden)
+Fehlerbehebung
+Erneut versuchen
+Full ausschalten…
+Für diese ausschalten
+Für diese einschalten
+Rückgängig
+Sperre aufheben
+Frogmouth deinstallieren…
+Aktualisieren
+Frogmouth aktualisieren
+Automatisch aktualisieren
+Ausgewählte aktualisieren
+Sensoren aktualisieren
+Sensor aktualisieren
+Updates
+Nutzung
+Nutzungsadresse
+Prüfen
+Alle prüfen
+Sperre prüfen
+Version und Updates
+Ansehen
+Warte auf Ihr Passwort…
+Warnen
+Live ansehen
+Was Frogmouth sehen kann
+Was Full macht
+Was diesen Computer verlässt
+Was das für Sie bedeutet
+Was heute KI genutzt hat
+Was gerade gilt
+Was aufgezeichnet wird auf
+Was geteilt wird
+Wo der Anbieter sitzt
+Wo Sie ihn bekommen:
+Wohin Ihre KI-Daten gingen
+Welcher Browser
+Welcher Computer angezeigt wird
+Wer
+Warum ist das passiert?
+Windows, in PowerShell:
+Wird berechnet…
+Welt
+Einen Blick wert
+Gut zu wissen
+Bitte zuerst etwas schreiben.
+Sie haben die Kontrolle
+Ihre Daten
+Ihr Feedback
+wird geprüft…
+nimmt keine Hub-Änderungen an
+letzte 24 Stunden
+Mitternacht
+Mittag
+noch nicht in der Liste
+nicht in Ihrem Verlauf
+jetzt
+optional, aus, außer Sie wählen es
+geplant · ausgeschaltet
+dieser Computer

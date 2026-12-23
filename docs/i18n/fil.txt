@@ -1,0 +1,270 @@
+Aktibidad ng AI
+Mga extension ng browser na may AI
+Mga tawag sa AI
+Kumpanya ng AI
+Ulat sa paggamit ng AI
+Mga lockdown ng AI
+Mga serbisyo ng AI
+Mga aksyon…
+Aktibidad
+Magdagdag ng computer
+Magdagdag ng koneksyon
+Address para sa ibang network
+Mga address na kinonektahan
+Advanced: mga computer sa ibang network
+Lahat
+Lahat ay nasa pinakabagong bersyon.
+Payagan
+Pinayagan
+Sagot
+Kahit ano
+Aprubado (pinapayagan ang may tsek na AI):
+Aprubadong AI lang
+Mga app at tool
+Magtanong bago ang bawat bagong AI
+Humingi ng tulong
+Natanong
+Sa isang tingin
+Auto (sundan ang computer)
+Babala sa malalaking upload
+I-block
+I-block ito
+Naka-block
+Naka-block, pero nakakalusot pa
+Mga block
+Tab ng browser
+Mga tab na gumagamit ng AI
+Ayon sa kumpanya
+Ayon sa pinagmulan
+Kanselahin
+Baguhin
+Kasaysayan ng mga pagbabago
+Magbabago sa susunod na sync:
+Mga chat
+Suriin ngayon
+Suriin ito
+Nasuri
+Sinusuri…
+Mga pagsusuri
+Burahin ang kasaysayan at log
+Isara ✕
+Computer
+Mga computer
+Mga computer:
+Kumonekta
+Nakakonekta
+Kumokonekta sa hub…
+Mga connector
+Kontrol
+Mga usapan
+Nakopya
+Kopyahin
+Hindi ma-lockdown:
+Hindi magawa ang patakaran:
+Hindi magawa ang ulat.
+Bilangin ang pagbisita sa mga site ng AI
+Madilim
+Burahin
+Burahin ang lahat ng usapan
+Burahin ang lahat ng resibo…
+Burahin ang mga pinili…
+Burahin lahat…
+Burahin ang kasaysayan…
+Nabura. Ang iyong resibo:
+Huwag suriin
+Tapos:
+I-download ang CSV
+I-download ang PDF
+I-download bilang PDF
+I-download ang web page
+Dina-download at sinusuri ang lagda…
+Bawat pagbabago, bersyon kada bersyon
+Lahat
+Lahat ay nananatili sa inyong bahay.
+Lahat ay nananatili sa computer na ito.
+I-export (OCSF)
+I-export lahat (JSON)
+Feedback at tulong
+Kunin ngayon
+I-filter
+I-filter: program, serbisyo, address, model…
+Para sa
+Mula
+Sige
+Itago ang mga tawag ▴
+Home
+Sambahayan
+Paano nalalaman ng Frogmouth:
+Gaano kalayo pabalik
+Paano ito i-block
+Ideya
+I-install
+Nag-i-install…
+Ligtas ba ito?
+Ayos lang
+Sumali sa sambahayan
+Code para sumali
+Panatilihin ang AI sa mga bansang ito
+Itago nang
+Uri ng feedback
+Mga uri ng AI
+Wika
+Huling 24 oras
+Huling 30 araw
+Huling 7 araw
+Huling buong scan
+Huling oras
+Huling trabaho mula sa hub:
+Huling na-verify
+Umalis sa sambahayan…
+Mas kaunti ▴
+Maliwanag
+Mga lokal na AI model
+Naghahanap…
+Mac o Linux, sa Terminal:
+Gumawa ng bagong code
+Gumawa ng patakaran para sa
+Gawing hub ang computer na ito
+Pamahalaan
+Megabyte
+Higit pa ▾
+Pangalan ng computer na ito
+Network sensor
+Bagong AI:
+Bago sa bersyong ito
+Walang AI sa isang browser
+Wala pang pagbabago.
+Hindi na makita
+Walang tagapamagitan
+Wala
+Hindi available dito:
+Hindi pa nasusuri
+Hindi nasuri o Magbabala
+Hindi pa na-verify
+Walang laman ang grupong ito ngayon.
+Ngayon:
+Sa computer na ito
+Lamang
+Lamang:
+Buksan ang Mga Computer
+Buksan ang Mga Usapan
+Bukas ngayon
+O gumamit ng form sa GitHub:
+Luma na
+Bahagi ng sambahayan sa
+Pumili ng petsa…
+Mga patakaran
+Mga patakaran at block
+Privacy
+Proxy (opsyonal)
+Tanong
+Random
+Alisin sa sambahayan…
+Alisin…
+Mga ulat
+Mag-scan muli mula sa simula
+I-reset ang Frogmouth
+I-restart ang Frogmouth
+I-restart ang mga pinili
+Suriin ang mga ito
+I-save
+I-save ang address
+Mag-scan ngayon
+Nag-i-scan muli…
+Maghanap ng prompt, sagot, app…
+Tingnan
+Tingnan lahat
+Piliin
+Piliin at kopyahin
+Piliin:
+Ipadala sa email
+Ipadala sa GitHub
+Lumang sensor sa:
+Naipadala
+I-set up
+Itakda sa ibang computer…
+Mga setting
+Pagbabahagi
+Pagbabahagi sa Antlia
+Pagbabahagi: …
+Ipakita lahat
+Ipakita lahat
+Ipakita ayon sa
+Ipakita sa akin
+Ipakita ang ulat
+Ipakita ang mga tawag ▾
+Ipinapakita
+Mula noong
+May mali
+Nagsisimula…
+Status
+Huwag nang maging hub…
+Magmungkahi ng ideya
+I-on ang Full
+Mag-sync ngayon
+Sabihan ako
+Tema
+Pangalan ng computer na ito sa Frogmouth
+Time zone ng mga oras na ipinapakita
+Timeline
+Ngayon (huling 24 oras)
+Pag-troubleshoot
+Subukang muli
+I-off ang Full…
+I-off para sa mga ito
+I-on para sa mga ito
+I-undo
+Alisin ang lockdown
+I-uninstall ang Frogmouth…
+I-update
+I-update ang Frogmouth
+Awtomatikong mag-update
+I-update ang mga pinili
+I-update ang mga sensor
+I-update ang sensor
+Mga update
+Paggamit
+Address ng paggamit
+I-verify
+I-verify lahat
+I-verify ang block
+Bersyon at mga update
+Tingnan
+Hinihintay ang iyong password…
+Magbabala
+Panoorin nang live
+Ano ang nakikita ng Frogmouth
+Ano ang ginagawa ng Full
+Ano ang lumalabas sa computer na ito
+Ano ang ibig sabihin nito para sa iyo
+Ano ang gumamit ng AI ngayon
+Ano ang umiiral ngayon
+Ano ang nire-record sa
+Ano ang ibinabahagi
+Kung saan nakabase ang kumpanya
+Saan ito makukuha:
+Saan napunta ang iyong AI data
+Aling browser
+Aling computer ang ipapakita
+Sino
+Bakit ito nangyari?
+Windows, sa PowerShell:
+Kinakalkula…
+Mundo
+Sulit tingnan
+Mabuting malaman
+Sumulat muna ng kahit ano.
+Ikaw ang may kontrol
+Iyong data
+Iyong feedback
+sinusuri…
+hindi tumatanggap ng pagbabago mula sa hub
+huling 24 oras
+hatinggabi
+tanghali
+wala pa sa listahan
+wala sa iyong kasaysayan
+ngayon
+opsyonal, naka-off maliban kung pipiliin mo
+nakaplano · naka-off
+ang computer na ito

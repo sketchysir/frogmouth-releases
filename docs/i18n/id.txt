@@ -1,0 +1,270 @@
+Aktivitas AI
+Ekstensi browser AI
+Panggilan AI
+Perusahaan AI
+Laporan paparan AI
+Penguncian AI
+Layanan AI
+Tindakan…
+Aktivitas
+Tambah komputer
+Tambah koneksi
+Alamat untuk jaringan lain
+Alamat yang dihubungi
+Lanjutan: komputer di jaringan lain
+Semua
+Semua sudah versi terbaru.
+Izinkan
+Diizinkan
+Jawaban
+Apa saja
+Disetujui (AI yang dicentang diizinkan):
+Hanya AI yang disetujui
+Aplikasi dan alat
+Tanya sebelum AI baru
+Minta bantuan
+Ditanyakan
+Sekilas
+Otomatis (ikuti komputer)
+Peringatan unggahan besar
+Blokir
+Blokir
+Diblokir
+Diblokir, tapi masih lolos
+Blokir
+Tab browser
+Tab yang memakai AI
+Per perusahaan
+Per sumber
+Batal
+Ubah
+Riwayat perubahan
+Berubah pada sinkron berikutnya:
+Obrolan
+Periksa sekarang
+Periksa ini
+Diperiksa
+Memeriksa…
+Pemeriksaan
+Hapus riwayat dan log
+Tutup ✕
+Komputer
+Komputer
+Komputer:
+Hubungkan
+Terhubung
+Menghubungkan ke hub…
+Konektor
+Kendali
+Percakapan
+Disalin
+Salin
+Tidak bisa mengunci:
+Tidak bisa membuat aturan:
+Tidak bisa membuat laporan.
+Hitung kunjungan ke situs AI
+Gelap
+Hapus
+Hapus semua percakapan
+Hapus semua tanda terima…
+Hapus pilihan…
+Hapus semuanya…
+Hapus riwayat…
+Dihapus. Tanda terima Anda:
+Jangan periksa
+Selesai:
+Unduh CSV
+Unduh PDF
+Unduh sebagai PDF
+Unduh halaman web
+Mengunduh dan memeriksa tanda tangan…
+Setiap perubahan, per versi
+Semuanya
+Semuanya tetap di rumah Anda.
+Semuanya tetap di komputer ini.
+Ekspor (OCSF)
+Ekspor semua (JSON)
+Masukan dan bantuan
+Ambil sekarang
+Saring
+Saring: program, layanan, alamat, model…
+Untuk
+Dari
+Mengerti
+Sembunyikan panggilan ▴
+Beranda
+Rumah tangga
+Cara Frogmouth tahu:
+Seberapa jauh ke belakang
+Cara memblokirnya
+Ide
+Pasang
+Memasang…
+Apakah ini aman?
+Sudah bagus
+Gabung ke rumah tangga
+Kode gabung
+Batasi AI di negara ini
+Simpan selama
+Jenis masukan
+Jenis AI
+Bahasa
+24 jam terakhir
+30 hari terakhir
+7 hari terakhir
+Pemindaian penuh terakhir
+Satu jam terakhir
+Tugas terakhir dari hub:
+Terakhir diverifikasi
+Keluar dari rumah tangga…
+Lebih sedikit ▴
+Terang
+Model AI lokal
+Mencari…
+Mac atau Linux, di Terminal:
+Buat kode baru
+Buat aturan untuk
+Jadikan komputer ini hub
+Kelola
+Megabita
+Lainnya ▾
+Nama komputer ini
+Sensor jaringan
+AI baru:
+Baru di versi ini
+Tanpa AI di browser
+Belum ada perubahan.
+Tidak ditemukan lagi
+Tanpa perantara
+Tidak ada
+Tidak tersedia di sini:
+Belum ditinjau
+Belum ditinjau atau Peringatkan
+Belum diverifikasi
+Tidak ada di grup ini hari ini.
+Sekarang:
+Di komputer ini
+Hanya
+Hanya:
+Buka Komputer
+Buka Percakapan
+Sedang terbuka
+Atau pakai formulir GitHub:
+Usang
+Bagian rumah tangga di
+Pilih tanggal…
+Kebijakan
+Kebijakan dan blokir
+Privasi
+Proxy (opsional)
+Pertanyaan
+Acak
+Keluarkan dari rumah tangga…
+Hapus…
+Laporan
+Pindai ulang dari awal
+Atur ulang Frogmouth
+Mulai ulang Frogmouth
+Mulai ulang yang dipilih
+Tinjau
+Simpan
+Simpan alamat
+Pindai sekarang
+Memindai lagi…
+Cari prompt, jawaban, aplikasi…
+Lihat
+Lihat semua
+Pilih
+Pilih dan salin
+Pilih:
+Kirim lewat email
+Kirim di GitHub
+Sensor usang di:
+Terkirim
+Siapkan
+Atur di komputer lain…
+Pengaturan
+Berbagi
+Berbagi dengan Antlia
+Berbagi: …
+Tampilkan semua
+Tampilkan semuanya
+Tampilkan menurut
+Tunjukkan
+Tampilkan laporan
+Tampilkan panggilan ▾
+Menampilkan
+Sejak
+Ada yang tidak beres
+Memulai…
+Status
+Berhenti jadi hub…
+Usulkan ide
+Nyalakan Full
+Sinkron sekarang
+Beri tahu saya
+Tema
+Nama komputer ini di Frogmouth
+Zona waktu untuk waktu yang ditampilkan
+Linimasa
+Hari ini (24 jam terakhir)
+Pemecahan masalah
+Coba lagi
+Matikan Full…
+Matikan untuk ini
+Nyalakan untuk ini
+Urungkan
+Buka penguncian
+Copot Frogmouth…
+Perbarui
+Perbarui Frogmouth
+Perbarui otomatis
+Perbarui yang dipilih
+Perbarui sensor
+Perbarui sensor
+Pembaruan
+Penggunaan
+Alamat penggunaan
+Verifikasi
+Verifikasi semua
+Verifikasi blokir
+Versi dan pembaruan
+Lihat
+Menunggu kata sandi Anda…
+Peringatkan
+Tonton langsung
+Apa yang bisa dilihat Frogmouth
+Apa yang dilakukan Full
+Apa yang keluar dari komputer ini
+Apa artinya bagi Anda
+Yang memakai AI hari ini
+Yang sedang berlaku
+Yang direkam di
+Yang dibagikan
+Lokasi perusahaan
+Cara mendapatkannya:
+Ke mana data AI Anda pergi
+Browser yang mana
+Komputer yang ditampilkan
+Siapa
+Kenapa ini terjadi?
+Windows, di PowerShell:
+Menghitung…
+Dunia
+Layak dilihat
+Perlu diketahui
+Tulis sesuatu dulu.
+Anda yang memegang kendali
+Data Anda
+Masukan Anda
+memeriksa…
+tidak menerima perubahan dari hub
+24 jam terakhir
+tengah malam
+tengah hari
+belum ada di daftar
+tidak ada di riwayat Anda
+sekarang
+opsional, mati kecuali Anda pilih
+direncanakan · mati
+komputer ini

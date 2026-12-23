@@ -1,0 +1,270 @@
+AI-activiteit
+AI-browserextensies
+AI-aanroepen
+AI-bedrijf
+AI-blootstellingsrapport
+AI-blokkades
+AI-diensten
+Acties…
+Activiteit
+Computer toevoegen
+Verbinding toevoegen
+Adres voor andere netwerken
+Adressen waarmee verbonden
+Geavanceerd: computers op andere netwerken
+Alle
+Allemaal op de nieuwste versie.
+Toestaan
+Toegestaan
+Antwoord
+Elke
+Goedgekeurd (aangevinkte AI is toegestaan):
+Alleen goedgekeurde AI
+Apps en tools
+Vragen vóór elke nieuwe AI
+Hulp vragen
+Gevraagd
+In één oogopslag
+Automatisch (zoals mijn computer)
+Waarschuwingen bij grote uploads
+Blokkeren
+Blokkeer het
+Geblokkeerd
+Geblokkeerd, maar komt nog door
+Blokkades
+Browsertabblad
+Tabbladen die AI gebruiken
+Per bedrijf
+Per bron
+Annuleren
+Wijzigen
+Wijzigingsgeschiedenis
+Verandert bij de volgende synchronisatie:
+Chats
+Nu controleren
+Dit controleren
+Gecontroleerd
+Controleren…
+Controles
+Geschiedenis en logboeken wissen
+Sluiten ✕
+Computer
+Computers
+Computers:
+Verbinden
+Verbonden
+Verbinden met de hub…
+Koppelingen
+Beheersen
+Gesprekken
+Gekopieerd
+Kopiëren
+Kon niet blokkeren:
+Kon de regel niet maken:
+Kon het rapport niet maken.
+Bezoeken aan AI-websites tellen
+Donker
+Verwijderen
+Alle gesprekken verwijderen
+Alle bewijzen verwijderen…
+Keuzes verwijderen…
+Alles verwijderen…
+Geschiedenis verwijderen…
+Verwijderd. Uw bewijs:
+Niet controleren
+Klaar:
+CSV downloaden
+PDF downloaden
+Downloaden als PDF
+Webpagina downloaden
+Downloaden en handtekening controleren…
+Elke wijziging, per versie
+Alles
+Alles blijft bij u thuis.
+Alles blijft op deze computer.
+Exporteren (OCSF)
+Alles exporteren (JSON)
+Feedback en hulp
+Nu ophalen
+Filteren
+Filteren: programma, dienst, adres, model…
+Voor
+Van
+Begrepen
+Aanroepen verbergen ▴
+Start
+Huishouden
+Hoe Frogmouth het weet:
+Hoe ver terug
+Zo blokkeert u het
+Idee
+Installeren
+Installeren…
+Is dit veilig?
+Het is goed
+Lid worden van een huishouden
+Deelnamecode
+AI in deze landen houden
+Bewaren voor
+Soort feedback
+Soorten AI
+Taal
+Laatste 24 uur
+Laatste 30 dagen
+Laatste 7 dagen
+Laatste volledige scan
+Laatste uur
+Laatste taak van de hub:
+Laatst gecontroleerd
+Huishouden verlaten…
+Minder ▴
+Licht
+Lokale AI-modellen
+Zoeken…
+Mac of Linux, in Terminal:
+Nieuwe code maken
+Regel maken voor
+Deze computer de hub maken
+Beheren
+Megabytes
+Meer ▾
+Naam van deze computer
+Netwerksensor
+Nieuwe AI:
+Nieuw in deze versie
+Geen AI in een browser
+Nog geen wijzigingen.
+Niet meer gevonden
+Geen tussenpersonen
+Geen
+Hier niet beschikbaar:
+Nog niet beoordeeld
+Niet beoordeeld of Waarschuwen
+Nog niet geverifieerd
+Vandaag niets in deze groep.
+Nu:
+Op deze computer
+Alleen
+Alleen:
+Computers openen
+Gesprekken openen
+Nu open
+Of gebruik een GitHub-formulier:
+Verouderd
+Deel van het huishouden op
+Datums kiezen…
+Beleid
+Beleid en blokkades
+Privacy
+Proxy (optioneel)
+Vraag
+Willekeurig
+Uit huishouden verwijderen…
+Verwijderen…
+Rapporten
+Opnieuw scannen vanaf nul
+Frogmouth opnieuw instellen
+Frogmouth herstarten
+Selectie herstarten
+Beoordelen
+Opslaan
+Adres opslaan
+Nu scannen
+Opnieuw scannen…
+Prompts, antwoorden, apps zoeken…
+Bekijken
+Alles bekijken
+Selecteren
+Selecteren en kopiëren
+Selecteren:
+Per e-mail versturen
+Via GitHub versturen
+Verouderde sensoren op:
+Verstuurd
+Instellen
+Op andere computers instellen…
+Instellingen
+Delen
+Delen met Antlia
+Delen: …
+Alles tonen
+Alles tonen
+Tonen per
+Laat zien
+Rapport tonen
+Aanroepen tonen ▾
+Weergegeven
+Sinds
+Er klopt iets niet
+Opstarten…
+Status
+Geen hub meer zijn…
+Idee voorstellen
+Full inschakelen
+Nu synchroniseren
+Laat het me weten
+Thema
+Naam van deze computer in Frogmouth
+Tijdzone voor getoonde tijden
+Tijdlijn
+Vandaag (laatste 24 uur)
+Problemen oplossen
+Opnieuw proberen
+Full uitschakelen…
+Uitschakelen voor deze
+Inschakelen voor deze
+Ongedaan maken
+Blokkade opheffen
+Frogmouth verwijderen…
+Bijwerken
+Frogmouth bijwerken
+Automatisch bijwerken
+Selectie bijwerken
+Sensoren bijwerken
+Sensor bijwerken
+Updates
+Gebruik
+Gebruiksadres
+Verifiëren
+Alles verifiëren
+Blokkade verifiëren
+Versie en updates
+Bekijken
+Wachten op uw wachtwoord…
+Waarschuwen
+Live bekijken
+Wat Frogmouth kan zien
+Wat Full doet
+Wat deze computer verlaat
+Wat dit voor u betekent
+Wat vandaag AI gebruikte
+Wat er nu geldt
+Wat wordt vastgelegd op
+Wat wordt gedeeld
+Waar het bedrijf zit
+Waar u het krijgt:
+Waar uw AI-gegevens heen gingen
+Welke browser
+Welke computer tonen
+Wie
+Waarom gebeurde dit?
+Windows, in PowerShell:
+Berekenen…
+Wereld
+De moeite waard
+Goed om te weten
+Schrijf eerst iets.
+U heeft de controle
+Uw gegevens
+Uw feedback
+controleren…
+accepteert geen wijzigingen van de hub
+laatste 24 uur
+middernacht
+middag
+nog niet in de lijst
+niet in uw geschiedenis
+nu
+optioneel, uit tenzij u het kiest
+gepland · uitgeschakeld
+deze computer

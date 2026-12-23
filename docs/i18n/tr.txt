@@ -1,0 +1,270 @@
+Yapay zekâ etkinliği
+Yapay zekâ tarayıcı uzantıları
+Yapay zekâ çağrıları
+Yapay zekâ şirketi
+Yapay zekâ maruziyet raporu
+Yapay zekâ kilitleri
+Yapay zekâ hizmetleri
+İşlemler…
+Etkinlik
+Bilgisayar ekle
+Bağlantı ekle
+Diğer ağlar için adres
+Bağlandığı adresler
+Gelişmiş: diğer ağlardaki bilgisayarlar
+Tümü
+Hepsi en yeni sürümde.
+İzin ver
+İzin verildi
+Yanıt
+Herhangi biri
+Onaylananlar (işaretli yapay zekâya izin verilir):
+Yalnızca onaylı yapay zekâ
+Uygulamalar ve araçlar
+Her yeni yapay zekâdan önce sor
+Yardım iste
+Soruldu
+Bir bakışta
+Otomatik (bilgisayara göre)
+Büyük yükleme uyarıları
+Engelle
+Engelle
+Engellendi
+Engellendi, ama hâlâ geçiyor
+Engeller
+Tarayıcı sekmesi
+Yapay zekâ kullanan sekmeler
+Şirkete göre
+Kaynağa göre
+İptal
+Değiştir
+Değişiklik geçmişi
+Bir sonraki eşitlemede değişecek:
+Sohbetler
+Şimdi kontrol et
+Bunu kontrol et
+Kontrol edildi
+Kontrol ediliyor…
+Kontroller
+Geçmişi ve günlükleri temizle
+Kapat ✕
+Bilgisayar
+Bilgisayarlar
+Bilgisayarlar:
+Bağlan
+Bağlandı
+Merkeze bağlanılıyor…
+Bağlayıcılar
+Denetim
+Konuşmalar
+Kopyalandı
+Kopyala
+Kilitlenemedi:
+Kural oluşturulamadı:
+Rapor oluşturulamadı.
+Yapay zekâ sitelerine ziyaretleri say
+Koyu
+Sil
+Tüm konuşmaları sil
+Tüm makbuzları sil…
+Seçimleri sil…
+Her şeyi sil…
+Geçmişi sil…
+Silindi. Makbuzunuz:
+Kontrol etme
+Tamam:
+CSV indir
+PDF indir
+PDF olarak indir
+Web sayfası indir
+İndiriliyor ve imza kontrol ediliyor…
+Her değişiklik, sürüm sürüm
+Her şey
+Her şey evinizde kalır.
+Her şey bu bilgisayarda kalır.
+Dışa aktar (OCSF)
+Tümünü dışa aktar (JSON)
+Geri bildirim ve yardım
+Şimdi getir
+Filtrele
+Filtrele: program, hizmet, adres, model…
+Süre
+Başlangıç
+Anladım
+Çağrıları gizle ▴
+Ana sayfa
+Ev
+Frogmouth nasıl biliyor:
+Ne kadar geriye
+Nasıl engellenir
+Fikir
+Yükle
+Yükleniyor…
+Bu güvenli mi?
+İyi
+Bir eve katıl
+Katılma kodu
+Yapay zekâyı bu ülkelerde tut
+Saklama süresi
+Geri bildirim türü
+Yapay zekâ türleri
+Dil
+Son 24 saat
+Son 30 gün
+Son 7 gün
+Son tam tarama
+Son bir saat
+Merkezden son görev:
+Son doğrulama
+Evden ayrıl…
+Daha az ▴
+Açık
+Yerel yapay zekâ modelleri
+Aranıyor…
+Mac veya Linux, Terminal'de:
+Yeni kod oluştur
+Şunun için kural oluştur
+Bu bilgisayarı merkez yap
+Yönet
+Megabayt
+Daha fazla ▾
+Bu bilgisayarın adı
+Ağ sensörü
+Yeni yapay zekâ:
+Bu sürümde yeni
+Bir tarayıcıda yapay zekâ yok
+Henüz değişiklik yok.
+Artık bulunamadı
+Aracı yok
+Yok
+Burada kullanılamıyor:
+Henüz incelenmedi
+İncelenmedi veya Uyar
+Henüz doğrulanmadı
+Bugün bu grupta bir şey yok.
+Şimdi:
+Bu bilgisayarda
+Yalnızca
+Yalnızca:
+Bilgisayarlar'ı aç
+Konuşmalar'ı aç
+Şu anda açık
+Ya da bir GitHub formu kullanın:
+Güncel değil
+Evin bir parçası, merkez:
+Tarih seç…
+Politikalar
+Politikalar ve engeller
+Gizlilik
+Proxy (isteğe bağlı)
+Soru
+Rastgele
+Evden çıkar…
+Kaldır…
+Raporlar
+Baştan yeniden tara
+Frogmouth'u sıfırla
+Frogmouth'u yeniden başlat
+Seçilenleri yeniden başlat
+İncele
+Kaydet
+Adresi kaydet
+Şimdi tara
+Yeniden taranıyor…
+İstem, yanıt, uygulama ara…
+Gör
+Tümünü gör
+Seç
+Seç ve kopyala
+Seç:
+E-postayla gönder
+GitHub'da gönder
+Sensörü güncel olmayanlar:
+Gönderildi
+Kur
+Diğer bilgisayarlarda ayarla…
+Ayarlar
+Paylaşım
+Antlia ile paylaşım
+Paylaşım: …
+Tümünü göster
+Her şeyi göster
+Göster:
+Göster bana
+Raporu göster
+Çağrıları göster ▾
+Gösteriliyor
+Başlangıç
+Bir şeyler yanlış
+Başlatılıyor…
+Durum
+Merkez olmayı bırak…
+Fikir öner
+Full'ü aç
+Şimdi eşitle
+Bana haber ver
+Tema
+Bu bilgisayarın Frogmouth'taki adı
+Gösterilen saatler için saat dilimi
+Zaman çizelgesi
+Bugün (son 24 saat)
+Sorun giderme
+Tekrar dene
+Full'ü kapat…
+Bunlar için kapat
+Bunlar için aç
+Geri al
+Kilidi kaldır
+Frogmouth'u kaldır…
+Güncelle
+Frogmouth'u güncelle
+Otomatik güncelle
+Seçilenleri güncelle
+Sensörleri güncelle
+Sensörü güncelle
+Güncellemeler
+Kullanım
+Kullanım adresi
+Doğrula
+Tümünü doğrula
+Engeli doğrula
+Sürüm ve güncellemeler
+Gör
+Parolanız bekleniyor…
+Uyar
+Canlı izle
+Frogmouth neleri görebilir
+Full ne yapar
+Bu bilgisayardan neler çıkar
+Bunun sizin için anlamı
+Bugün yapay zekâ kullananlar
+Şu anda geçerli olanlar
+Kaydedilenler:
+Paylaşılanlar
+Şirketin bulunduğu yer
+Nereden alınır:
+Yapay zekâ verileriniz nereye gitti
+Hangi tarayıcı
+Hangi bilgisayar gösterilsin
+Kim
+Bu neden oldu?
+Windows, PowerShell'de:
+Hesaplanıyor…
+Dünya
+Bakmaya değer
+Bilmekte fayda var
+Önce bir şey yazın.
+Kontrol sizde
+Verileriniz
+Geri bildiriminiz
+kontrol ediliyor…
+merkezden değişiklik kabul etmiyor
+son 24 saat
+gece yarısı
+öğle
+henüz listede değil
+geçmişinizde yok
+şimdi
+isteğe bağlı, siz seçmedikçe kapalı
+planlandı · kapalı
+bu bilgisayar
