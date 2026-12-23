@@ -2,6 +2,14 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.12.1 (23 Dec 2026)
+
+### Fixed
+- **Automatic and taskbar updates on Linux stopped half way.** The installer ran inside Frogmouth's own service, so restarting the service stopped the installer too: the app's files were new, but the taskbar icon kept running the old version and the final self-check never ran. That's why an old sensor never got its update prompt. The installer now moves out of the service first, and updates unpack in your own folder. This fixes the update you're installing now as well.
+- **Every part comes along with an update**: the taskbar icon restarts on the new version; an old network sensor is updated when you run the installer at the keyboard, or the taskbar icon asks for your password once; after that the sensor updates itself; the browser add-on reloads itself with the new version.
+- Computers said "Update this hub first, then it passes the update on" for a computer that's behind. Each computer fetches signed updates itself now, so it says what will actually happen: it updates itself within a day if set to automatic, or use Actions › Update Frogmouth now.
+- More room for each computer's name and parts on the Computers page.
+
 ## 0.12.0 (23 Dec 2026)
 
 ### New

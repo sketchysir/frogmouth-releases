@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "released": "2026-12-23",
-  "file": "frogmouth-0.12.0.tar.gz",
-  "size": 609055,
-  "sha256": "2109df7c958c6c77741e0604be4caf43019d6382874944f1c342da4e2a7c8bcc",
-  "notes": "### New\n- **Updates say exactly what's happening.** A table of each part on this computer (Frogmouth, network sensor, browser add-on): the version here, whether it's current, and how it updates. The update choice spells out what it will do (\"Tell me\", \"Install it\", \"Don't check\"), and Check now says whether it will install.\n- **On a hub, Updates names the other computers**: which are out of date (from what version to what), which sensors need a password there, which are off, with one button to update the ones behind.\n- **Computers tab shows every part per computer**: Frogmouth, the sensor (running, installed, self-updating), the browser add-on, and whether it accepts hub jobs.\n- **Actions per computer**: Update, Restart, Update the sensor, Scan, Uninstall (you type the computer's name to confirm). Tick several for Update, Restart or Update sensors at once. Before anything is sent, you see the list of computers and exactly what will happen on each.\n- **Updating from the taskbar finishes the sensor too.** After Frogmouth updates, or when the hub asks, the taskbar icon shows your computer's own password box once to bring an old sensor up to date. After that the sensor updates itself.\n\n### Fixed\n- A new command broke `frogmouth version` (caught by the tests before release).",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.12.0.tar.gz"
+  "file": "frogmouth-0.12.1.tar.gz",
+  "size": 611718,
+  "sha256": "a916bce3fe756629e26f6e8f7d4135341b1f0df0ca3b3ee15603cd41c6192242",
+  "notes": "### Fixed\n- **Automatic and taskbar updates on Linux stopped half way.** The installer ran inside Frogmouth's own service, so restarting the service stopped the installer too: the app's files were new, but the taskbar icon kept running the old version and the final self-check never ran. That's why an old sensor never got its update prompt. The installer now moves out of the service first, and updates unpack in your own folder. This fixes the update you're installing now as well.\n- **Every part comes along with an update**: the taskbar icon restarts on the new version; an old network sensor is updated when you run the installer at the keyboard, or the taskbar icon asks for your password once; after that the sensor updates itself; the browser add-on reloads itself with the new version.\n- Computers said \"Update this hub first, then it passes the update on\" for a computer that's behind. Each computer fetches signed updates itself now, so it says what will actually happen: it updates itself within a day if set to automatic, or use Actions \u203a Update Frogmouth now.\n- More room for each computer's name and parts on the Computers page.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.12.1.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "fd07b20c862e88ac9c9c1df604eb8d66115bdd1ff32babd314f5957ba1d9a5a1bcd5d6746931dccfdbba1dae5c726650b501a8ae50f4e56d323a52c4d4bac509"
+ "sig": "36d4bd9e0f0a0d54f357ff4993bbb4a8b8f99c065a2eb1e075b28a9d892ae12b6c68d57fb2a0412959df72bc1f65524ac4c1be139d5d3f63f651dc613d0f2a06"
 }

@@ -314,7 +314,7 @@ svg.worldmap .plabel{font-size:22px;font-weight:600;fill:var(--text);paint-order
 .msg{margin-top:8px;font-size:14px}
 .msg.err{color:var(--danger)}
 .pcs{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.pc{display:grid;grid-template-columns:18px 16px minmax(140px,1.6fr) repeat(3,minmax(90px,1fr)) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}
+.pc{display:grid;grid-template-columns:18px 16px minmax(260px,2.6fr) repeat(3,minmax(80px,.8fr)) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}
 .pc.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .pc .name{font-weight:600;overflow-wrap:anywhere}
 .pc .warn{color:var(--danger);font-weight:600}
