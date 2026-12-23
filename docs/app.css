@@ -515,3 +515,18 @@ table.changes td{padding:6px 8px;border-bottom:1px solid var(--border);vertical-
 .fleet-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 10px}
 .fleet-bar .btn.primary{margin-left:auto}
 .pc input.pick{width:18px;height:18px;flex:none;accent-color:var(--accent)}
+
+.pc-parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pc-parts .part{border:1px solid var(--border);border-radius:8px;padding:2px 8px;background:var(--surface)}
+.pc-parts .part.bad{border-color:var(--danger);color:var(--danger)}
+.pc-acts{padding:6px 8px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font:inherit;max-width:170px}
+.pc .btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+
+.upd-h{margin:4px 0 6px;font-size:15px}
+table.upd-parts{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px}
+table.upd-parts th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;padding:4px 8px;border-bottom:1px solid var(--border)}
+table.upd-parts td{padding:8px;border-bottom:1px solid var(--border);vertical-align:top}
+table.upd-parts .st-ok{color:var(--ok,#2e9e6a);font-weight:600}
+table.upd-parts .st-bad{color:var(--danger);font-weight:600}
+#upd-fleet{border:1px solid var(--border);border-radius:12px;padding:12px;margin:10px 0}
+#upd-fleet ul{margin:6px 0 10px;padding-left:20px}

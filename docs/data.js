@@ -116,6 +116,60 @@ async function loadUpdates() {
   } catch (e) { /* not essential */ }
   const u = await api("/api/updates");
   for (const b of $("upd-mode").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.mode === u.mode));
+  // What each choice does, in plain words, for the one that's on
+  $("upd-mode-explain").textContent = {
+    notify: "Now: Tell me. Frogmouth checks once a day and shows a notice when there's a new version. Nothing installs until you click Install.",
+    auto: "Now: Install it. Frogmouth checks once a day and installs a new version by itself, then restarts (a few seconds). Your settings and history are kept.",
+    off: "Now: Don't check. Frogmouth never looks for new versions. You can still update from the tray or with the install command.",
+  }[u.mode] || "";
+  $("upd-check").textContent = u.mode === "auto" ? "Check now (installs straight away if there's one)" : "Check now (just tells you)";
+  const wt = document.getElementById("wn-title");
+  if (wt) wt.textContent = "New in v" + u.version;
+  // Each piece on this computer
+  const tbl = $("upd-parts");
+  const head = el("tr");
+  for (const h of ["Part", "Version here", "Status", "How it updates"]) head.appendChild(el("th", "", h));
+  tbl.replaceChildren(head, ...(u.parts || []).map((p) => {
+    const tr = el("tr");
+    tr.appendChild(el("td", "", p.name));
+    tr.appendChild(el("td", "", p.version.startsWith("not") ? p.version : "v" + p.version));
+    const st = el("td", p.ok ? "st-ok" : "st-bad", p.ok ? (p.newest ? "Up to date" : "") : "Out of date" + (p.newest ? " (newest v" + p.newest + ")" : ""));
+    tr.appendChild(st);
+    const how = el("td", "small", p.note && !p.ok ? p.note : p.how);
+    if (p.action === "update_sensor") {
+      how.appendChild(el("br"));
+      how.appendChild(btn("Update the sensor (asks for your password)", "primary small-btn", () => tierAction("update_sensor")));
+    }
+    tr.appendChild(how);
+    return tr;
+  }));
+  // On a hub: which of the other computers this affects, by name
+  const fb = $("upd-fleet");
+  const f = u.fleet;
+  fb.hidden = !f;
+  if (f) {
+    const kids = [el("b", "", "The other " + f.total + " computer" + (f.total === 1 ? "" : "s") + " in this household")];
+    kids.push(el("p", "small muted", "The setting above is for this computer only. Each computer has its own, and installs updates passed on by this hub unless it turned that off."));
+    if (!f.behind.length) kids.push(el("p", "small st-ok", "All on the newest version."));
+    else {
+      kids.push(el("p", "small", f.behind.length + " out of date:"));
+      const ul = el("ul", "small");
+      for (const b of f.behind) ul.appendChild(el("li", "", b.name + ": v" + b.version + " → v" + b.newest));
+      kids.push(ul);
+      kids.push(btn("Update these " + f.behind.length + " now", "primary", async () => {
+        if (!confirm("Update Frogmouth on: " + f.behind.map((b) => b.name).join(", ") + "?\n\nEach one installs the signed update on its next sync (about a minute) and restarts Frogmouth there. Their records and settings are kept. Computers that are off do it when they're next on.")) return;
+        for (const b of f.behind) await api("/api/household", { action: "remote", id: b.id, command: "update" });
+        $("upd-msg").textContent = "Sent to " + f.behind.map((b) => b.name).join(", ") + ". Watch their versions change under Computers.";
+      }));
+    }
+    if (f.sensors.length) kids.push(el("p", "small warn-text", "Sensors out of date on: " + f.sensors.map((s) => s.name + " (v" + (s.version || "?") + ")").join(", ") +
+      ". A sensor needs an admin password at that computer: use Computers › Actions › Update the sensor and the password box pops up there."));
+    if (f.offline.length) kids.push(el("p", "small muted", "Not heard from lately (they'll catch up when they're on): " + f.offline.join(", ") + "."));
+    const go = el("a", "btn", "Open Computers");
+    go.href = "#household";
+    kids.push(go);
+    fb.replaceChildren(...kids);
+  }
   const l = u.last || {};
   const pill = $("upd-pill"), inst = $("upd-install");
   inst.hidden = true;

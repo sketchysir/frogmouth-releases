@@ -460,6 +460,7 @@ function renderHousehold(h) {
   const upd = btn("Update selected", "primary", async () => {
     const ids = [...picked];
     if (!ids.length) return;
+    if (!confirm(fleetWhat("update", ids))) return;
     upd.disabled = true;
     msg.className = "msg"; msg.textContent = "Sending the update to " + ids.length + " computer" + (ids.length === 1 ? "" : "s") + "…";
     for (const id of ids) await api("/api/household", { action: "remote", id, command: "update" });
@@ -467,16 +468,48 @@ function renderHousehold(h) {
     upd.disabled = false;
     setTimeout(() => api("/api/household").then(renderHousehold).catch(() => {}), 1500);
   });
+  // Before anything is sent: which computers, and exactly what happens on each
+  function fleetWhat(job, ids) {
+    const rows = h.computers.filter((c) => ids.includes(c.id));
+    const names = rows.map((c) => "  • " + c.name + (c.id === "this" ? " (this computer)" : "") +
+      (job === "update" ? ": v" + (c.version || "?") + (c.behind ? " → v" + c.newest : " (already current: nothing happens)") : "") +
+      (job === "update_sensor" ? ": sensor " + ((c.agent || {}).sensor_version ? "v" + c.agent.sensor_version : "not installed (nothing happens)") : "") +
+      ((c.agent || {}).allow_remote === false && c.id !== "this" ? "  ✗ refuses hub jobs: nothing will happen" : "") +
+      (!c.online && c.id !== "this" ? "  (off right now: it happens when it's next on)" : "")).join("\n");
+    const what = {
+      update: "Update Frogmouth on these computers?\n\n" + names + "\n\nEach downloads the version signed by Antlia, checks it, installs it and restarts Frogmouth (a few seconds). Records and settings are kept. The network sensor isn't touched.",
+      restart: "Restart Frogmouth on these computers?\n\n" + names + "\n\nFrogmouth stops and starts again on each (a few seconds). Nothing is lost.",
+      update_sensor: "Ask these computers to update their network sensor?\n\n" + names + "\n\nThe sensor is admin-owned, so each computer shows its own password box to whoever is at it. Nothing changes until someone there types the admin password.",
+    }[job];
+    return what;
+  }
+  function bulk(job, label) {
+    const b = btn(label, "small-btn", async () => {
+      const ids = [...picked];
+      if (!ids.length) return;
+      if (!confirm(fleetWhat(job, ids))) return;
+      for (const id of ids) await api("/api/household", { action: "remote", id, command: job });
+      msg.className = "msg";
+      msg.textContent = (job === "update_sensor"
+        ? "Asked. The sensor needs an admin password, so each computer's own password box pops up for whoever is at it."
+        : "Sent. Each computer restarts Frogmouth on its next sync (about a minute).");
+      setTimeout(() => api("/api/household").then(renderHousehold).catch(() => {}), 1500);
+    });
+    b.dataset.bulk = "1";
+    return b;
+  }
   const sync = () => {
     count.textContent = picked.size ? picked.size + " selected" : "Tick computers to act on them";
     upd.disabled = !picked.size;
+    for (const b of bar.querySelectorAll("[data-bulk]")) b.disabled = !picked.size;
     for (const cb of list.querySelectorAll("input.pick")) cb.checked = picked.has(cb.value);
   };
   const pickWhere = (fn) => { picked.clear(); for (const c of h.computers) if (fn(c)) picked.add(c.id); sync(); };
   bar.append(el("span", "small muted", "Select:"),
     btn("All", "small-btn", () => pickWhere(() => true)),
     btn("Out of date", "small-btn", () => pickWhere((c) => c.behind)),
-    btn("None", "small-btn", () => pickWhere(() => false)), count, upd);
+    btn("None", "small-btn", () => pickWhere(() => false)), count,
+    bulk("restart", "Restart selected"), bulk("update_sensor", "Update sensors"), upd);
   const list = el("div", "pcs");
   for (const c of h.computers) {
     const row = el("div", "pc" + (c.id === current ? " sel" : ""));
@@ -495,9 +528,21 @@ function renderHousehold(h) {
     const vline = el("div", "muted small");
     const vtag = el("span", "vtag" + (c.behind ? " behind" : " ok"), "v" + (c.version || "?") + (c.behind ? " · behind (v" + c.newest + ")" : " · current"));
     vline.append(vtag, document.createTextNode(" · " + (a.level === "enhanced" ? "Medium" : "Basic") +
-      (a.sensor_version ? " · sensor v" + a.sensor_version + (c.sensor_behind ? " (old)" : "") : "") +
       (a.os ? " · " + a.os : "") + " · " + (c.id === "this" ? "here" : "last seen " + ago(c.last_seen))));
     nm.appendChild(vline);
+    // Everything installed on it, in one place: the app, the sensor and the browser add-on
+    const parts = el("div", "pc-parts small");
+    const part = (name, value, bad) => { const p = el("span", "part" + (bad ? " bad" : "")); p.append(el("b", "", name + " "), document.createTextNode(value)); parts.appendChild(p); };
+    part("Frogmouth", "v" + (c.version || "?") + (a.updates ? " · updates: " + ({ auto: "automatic", notify: "tells you", off: "off" }[a.updates] || a.updates) : ""), c.behind);
+    if (a.sensor_version || a.sensor_files) {
+      part("Sensor", "v" + (a.sensor_version || "?") + (a.sensor_running === false ? " · not running" : " · running") +
+        (a.sensor_files && a.sensor_files !== a.sensor_version ? " · v" + a.sensor_files + " installed" : "") +
+        (a.sensor_self_update ? " · self-update: " + (String(a.sensor_self_update).includes("failed") ? "failing" : "on") : " · self-update: not yet") +
+        (a.sensor_waiting ? " · waiting for the password there" : ""), c.sensor_behind);
+    } else part("Sensor", "not installed (Basic)");
+    if (a.addon) part("Browser add-on", a.addon, a.addon !== "working" && a.addon !== "not set up");
+    if (a.allow_remote === false) part("Hub jobs", "switched off on that computer", true);
+    nm.appendChild(parts);
     if (c.behind && c.update_how) nm.appendChild(el("div", "small vhow", c.update_how));
     if (c.sensor_behind) nm.appendChild(el("div", "small vhow", (a.sensor_note || "Sensor out of date.") +
       (c.id === "this" ? "" : " The sensor needs a password, so do this at that computer: Home › Update the sensor.")));
@@ -510,6 +555,31 @@ function renderHousehold(h) {
     row.appendChild(el("div", "stat", c.mcp + " MCP tools"));
     const btns = el("div", "btns");
     btns.appendChild(btn(c.id === current ? "Showing" : "View", "", () => { current = c.id; refresh(); }));
+    const sendJob = async (command, done) => {
+      await api("/api/household", { action: "remote", id: c.id, command });
+      msg.className = "msg"; msg.textContent = done;
+      setTimeout(() => api("/api/household").then(renderHousehold).catch(() => {}), 1500);
+    };
+    const acts = el("select", "pc-acts");
+    acts.setAttribute("aria-label", "Actions for " + c.name);
+    for (const [v, t] of [["", "Actions…"], ["update", "Update Frogmouth"], ["restart", "Restart Frogmouth"],
+      ["update_sensor", "Update the sensor"], ["scan", "Scan now"]].concat(c.id === "this" ? [] : [["uninstall", "Uninstall Frogmouth…"]])) {
+      const o = el("option", "", t); o.value = v; acts.appendChild(o);
+    }
+    acts.addEventListener("change", () => {
+      const v = acts.value; acts.value = "";
+      if (!v) return;
+      if (v === "update_sensor" && c.id === "this") { tierAction("update_sensor"); return; }
+      if (v === "uninstall") {
+        const typed = prompt("Uninstall Frogmouth from " + c.name + "? It stops watching and removes the program there (its own records stay on that computer). The network sensor, if any, needs an admin there to remove.\n\nType the computer's name to confirm:");
+        if (typed !== c.name) { if (typed !== null) alert("The name didn't match, so nothing was sent."); return; }
+      }
+      sendJob(v, { update: "Update sent: it installs the signed update on its next sync.", restart: "Restart sent: Frogmouth restarts there on its next sync.",
+        update_sensor: "Asked: the password box pops up for whoever is at " + c.name + ".", scan: "Scan sent.",
+        uninstall: "Uninstall sent: " + c.name + " removes Frogmouth on its next sync." }[v]);
+    });
+    btns.appendChild(acts);
+    if (c.uninstalled) nm.appendChild(el("div", "small warn-text", "Frogmouth was uninstalled here " + ago(c.uninstalled) + ". Remove it from the list when you're ready."));
     if (c.id !== "this") {
       btns.appendChild(btn("Remove", "quiet danger", () => {
         if (confirm("Remove " + c.name + " from the household? It stops syncing straight away. To add it back you'll need a new code.")) hhAction({ action: "remove", id: c.id }, msg);

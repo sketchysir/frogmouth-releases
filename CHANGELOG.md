@@ -2,6 +2,18 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.12.0 (23 Dec 2026)
+
+### New
+- **Updates say exactly what's happening.** A table of each part on this computer (Frogmouth, network sensor, browser add-on): the version here, whether it's current, and how it updates. The update choice spells out what it will do ("Tell me", "Install it", "Don't check"), and Check now says whether it will install.
+- **On a hub, Updates names the other computers**: which are out of date (from what version to what), which sensors need a password there, which are off, with one button to update the ones behind.
+- **Computers tab shows every part per computer**: Frogmouth, the sensor (running, installed, self-updating), the browser add-on, and whether it accepts hub jobs.
+- **Actions per computer**: Update, Restart, Update the sensor, Scan, Uninstall (you type the computer's name to confirm). Tick several for Update, Restart or Update sensors at once. Before anything is sent, you see the list of computers and exactly what will happen on each.
+- **Updating from the taskbar finishes the sensor too.** After Frogmouth updates, or when the hub asks, the taskbar icon shows your computer's own password box once to bring an old sensor up to date. After that the sensor updates itself.
+
+### Fixed
+- A new command broke `frogmouth version` (caught by the tests before release).
+
 ## 0.11.2 (23 Dec 2026)
 
 ### New

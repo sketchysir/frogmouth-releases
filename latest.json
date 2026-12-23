@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.11.2",
+  "version": "0.12.0",
   "released": "2026-12-23",
-  "file": "frogmouth-0.11.2.tar.gz",
-  "size": 602189,
-  "sha256": "129058e8820190f32dbb289eff72aec4419e12670441a4513fc46a13a7b92631",
-  "notes": "### New\n- **The sensor updates itself on Windows too.** Its scheduled task now runs a small loop that starts the new version after a signed self-update. (Reinstall the sensor once to switch it on.)\n- **The sensor's own update status** shows under What Frogmouth can see: up to date and self-updating, or why its last check didn't work.\n- Releases are only published when every test passes (tools/release.sh).",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.11.2.tar.gz"
+  "file": "frogmouth-0.12.0.tar.gz",
+  "size": 609055,
+  "sha256": "2109df7c958c6c77741e0604be4caf43019d6382874944f1c342da4e2a7c8bcc",
+  "notes": "### New\n- **Updates say exactly what's happening.** A table of each part on this computer (Frogmouth, network sensor, browser add-on): the version here, whether it's current, and how it updates. The update choice spells out what it will do (\"Tell me\", \"Install it\", \"Don't check\"), and Check now says whether it will install.\n- **On a hub, Updates names the other computers**: which are out of date (from what version to what), which sensors need a password there, which are off, with one button to update the ones behind.\n- **Computers tab shows every part per computer**: Frogmouth, the sensor (running, installed, self-updating), the browser add-on, and whether it accepts hub jobs.\n- **Actions per computer**: Update, Restart, Update the sensor, Scan, Uninstall (you type the computer's name to confirm). Tick several for Update, Restart or Update sensors at once. Before anything is sent, you see the list of computers and exactly what will happen on each.\n- **Updating from the taskbar finishes the sensor too.** After Frogmouth updates, or when the hub asks, the taskbar icon shows your computer's own password box once to bring an old sensor up to date. After that the sensor updates itself.\n\n### Fixed\n- A new command broke `frogmouth version` (caught by the tests before release).",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.12.0.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "6a7505338631479b99534cfc985d930abadc51f3fb43e3519a3b00e3a36d398b6aaba7621089aa0169fa6dc719d7dc489de37ceadfba8f7a854c9a741aef6603"
+ "sig": "fd07b20c862e88ac9c9c1df604eb8d66115bdd1ff32babd314f5957ba1d9a5a1bcd5d6746931dccfdbba1dae5c726650b501a8ae50f4e56d323a52c4d4bac509"
 }

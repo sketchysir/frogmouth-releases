@@ -193,17 +193,22 @@
 
   <section aria-labelledby="h-updates" id="updates" class="card">
     <h2 id="h-updates">Updates <span class="pill" id="upd-pill"></span></h2>
+    <h3 class="upd-h">On this computer</h3>
+    <table class="upd-parts" id="upd-parts"><tr><td class="muted">Looking…</td></tr></table>
     <div class="setting">
-      <div><div class="label">Updates from Antlia</div><div class="muted small" id="upd-text">Checks Antlia's public releases page once a day. Only installs releases signed by Antlia. A check sends nothing about you.</div></div>
-      <div class="seg" role="group" aria-label="Updates" id="upd-mode">
+      <div><div class="label">When a new version of Frogmouth comes out on this computer</div>
+        <div class="small" id="upd-mode-explain"></div>
+        <div class="muted small">Only releases signed by Antlia ever install. Checking sends nothing about you.</div></div>
+      <div class="seg" role="group" aria-label="When a new version comes out" id="upd-mode">
         <button type="button" data-mode="notify">Tell me</button>
-        <button type="button" data-mode="auto">Install</button>
-        <button type="button" data-mode="off">Off</button>
+        <button type="button" data-mode="auto">Install it</button>
+        <button type="button" data-mode="off">Don't check</button>
       </div>
     </div>
     <div class="data-actions"><button type="button" class="btn" id="upd-check">Check now</button><button type="button" class="btn primary" id="upd-install" hidden></button></div>
     <div class="msg" id="upd-msg" role="status"></div>
-    <h3 class="wn-title">What you can do now</h3>
+    <div id="upd-fleet" hidden></div>
+    <h3 class="wn-title" id="wn-title">New in this version</h3>
     <div class="wn-grid" id="wn-highlights"></div>
     <details class="changelog" id="changelog-box"><summary>Every change, version by version</summary><div id="changelog"></div></details>
   </section>
