@@ -4,7 +4,7 @@
 
 **See what AI is doing on your computer.** Frogmouth shows which AI apps, tools, browser extensions,
 MCP servers and local models you have, and every AI service your computer talks to: where, when and
-which program. Free, from Antlia Technologies. Powered by Lacaille.
+which program. Free, from Antlia Technologies.
 
 **Why it's free:** everyone deserves to see what AI is doing on their own computer and with their own
 data. Frogmouth keeps everything on your computer, asks for no name or email, shows exactly what (if
@@ -37,7 +37,7 @@ To remove it: `frogmouth uninstall` (keeps your history) or `frogmouth uninstall
 
 | | Install | Uninstall |
 |---|---|---|
-| **Linux Mint / Ubuntu** | Download `frogmouth-0.7.6.tar.gz` from this repo, then `tar xzf frogmouth-*.tar.gz && cd frogmouth && ./install.sh` | `./uninstall.sh` (add `--purge` to delete your data) |
+| **Linux Mint / Ubuntu** | Download `frogmouth-0.8.0.tar.gz` from this repo, then `tar xzf frogmouth-*.tar.gz && cd frogmouth && ./install.sh` | `./uninstall.sh` (add `--purge` to delete your data) |
 | **macOS** | Same as Linux, in Terminal. Needs Python 3.8+ (`xcode-select --install`). | `./uninstall.sh` |
 | **Windows 10/11** | Install Python from python.org (tick "Add to PATH"), extract, then `powershell -ExecutionPolicy Bypass -File .\install.ps1` | `uninstall.ps1` (add `-KeepData` to keep it) |
 

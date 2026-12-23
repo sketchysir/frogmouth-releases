@@ -2,6 +2,17 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.8.0 (23 Dec 2026)
+
+### New
+- **What's new, as features.** After an update, the home page shows what you can now do (not a list of every change), each with a button straight to it. Settings › Updates keeps the highlights, with every change one click away.
+- **AI exposure report.** A one-page PDF from the home page: what used AI this week, which companies and countries, what's flagged and what's blocked. No prompts, no names, no keys.
+- **Computers at a glance.** On a household hub, each computer shows red, amber or green with the reason ("not heard from lately", "out of date", "Full is on"). The Household tab is now called Computers, and Overview is now Home.
+
+### Fixed
+- **"bad token" after a reinstall.** An older copy could keep running with the old link. Installs now stop stray copies, the repair never starts a second one, and an out-of-date link explains itself (or the old copy steps aside) instead of showing an error.
+- Full answers apps straight away; working out which program made a call no longer holds it up.
+
 ## 0.7.6 (23 Dec 2026)
 
 ### Fixed

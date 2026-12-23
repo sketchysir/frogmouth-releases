@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.7.6",
+  "version": "0.8.0",
   "released": "2026-12-23",
-  "file": "frogmouth-0.7.6.tar.gz",
-  "size": 554951,
-  "sha256": "e573717193202d6f4144f468fab2d5b4fc4b10c391b59d0a781203a7ed0c896a",
-  "notes": "### Fixed\n- **Mac: \"Info.plist: Permission denied\"** when an earlier sudo install left the menu bar app or its startup files owned by the admin account. Those are now moved aside or recreated too, with no password needed.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.7.6.tar.gz"
+  "file": "frogmouth-0.8.0.tar.gz",
+  "size": 560625,
+  "sha256": "49987d0a9389da3feedcc7273dfa2c4b9523b8c7abf7448b87ca3ad5cbf655f5",
+  "notes": "### New\n- **What's new, as features.** After an update, the home page shows what you can now do (not a list of every change), each with a button straight to it. Settings \u203a Updates keeps the highlights, with every change one click away.\n- **AI exposure report.** A one-page PDF from the home page: what used AI this week, which companies and countries, what's flagged and what's blocked. No prompts, no names, no keys.\n- **Computers at a glance.** On a household hub, each computer shows red, amber or green with the reason (\"not heard from lately\", \"out of date\", \"Full is on\"). The Household tab is now called Computers, and Overview is now Home.\n\n### Fixed\n- **\"bad token\" after a reinstall.** An older copy could keep running with the old link. Installs now stop stray copies, the repair never starts a second one, and an out-of-date link explains itself (or the old copy steps aside) instead of showing an error.\n- Full answers apps straight away; working out which program made a call no longer holds it up.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.8.0.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "e6068ce5c8381941021c71e29e7a93e51d33d83bfa2017b4e86bf3dc24c7ee0414866b875046d6314a2c952955ba800ac270fb15d26c94d03c0cc2964354c106"
+ "sig": "165dde61639afcd9b575131d4bc07431418f3068179f7f6279fc67fe3922876a6d4085d3a12af7ea48bc35c45c2f3d2f9f602e6e0d84f72c435a582ff6cda403"
 }
