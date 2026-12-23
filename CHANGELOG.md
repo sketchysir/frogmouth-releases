@@ -2,6 +2,11 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.6.8 (23 Dec 2026)
+
+### Changed
+- **Check for updates is quieter.** When there's nothing new, you get a quick pop-up in the corner ("Frogmouth v0.6.8 · You're up to date.") instead of a box you have to click away. The wording is one short line.
+
 ## 0.6.7 (23 Dec 2026)
 
 ### Changed
