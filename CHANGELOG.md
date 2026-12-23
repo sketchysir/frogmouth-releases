@@ -2,6 +2,14 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.6.1 (23 Dec 2026)
+
+### New
+- **Timeline by day.** AI activity is grouped into days (Today, Yesterday, then dates), each with an hour-by-hour strip coloured by where the data went. Tap a day to open it.
+- **Pick your time zone.** Show times in this computer's time, UTC, or any UTC offset (half-hour zones included). Remembered in your browser.
+- **Map view.** A picture of what touches what: which program, VM or container used which AI service, and where the data ends up (this PC, your network, your organisation's cloud, an AI company, a middleman, or a tracing service). Click any name to see just that in the timeline. On a phone it shows as stacked bars.
+- **Why did this happen?** Every call now explains itself in plain English: which program, VM or browser made it, what started that program, likely reasons if you never went to the site (a page loading it in the background, a browser extension, link preloading), whether it's in your browser history, and when Frogmouth first saw that service. Services seen for the first time get a **new** badge.
+
 ## 0.6.0 (23 Dec 2026)
 
 **One-time manual install:** Porchlight's tray "Install update" can't install this version because the name changed. Install it once with `./install.sh` (or `install.ps1` on Windows); it moves your Porchlight history, choices and household across, and offers to replace an Enhanced sensor.
