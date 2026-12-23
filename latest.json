@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "released": "2026-12-23",
-  "file": "frogmouth-0.8.1.tar.gz",
-  "size": 560727,
-  "sha256": "0ad5a80d66fd468b5213c45ea7d805bab3c4afe494eeb8420ac99be7f1dfc07e",
-  "notes": "### Changed\n- A Frogmouth page left open in your browser reloads itself after an update, so you see the new version (and What's new) without clicking anything.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.8.1.tar.gz"
+  "file": "frogmouth-0.9.0.tar.gz",
+  "size": 572021,
+  "sha256": "622b2c90426cdc12b42ed84696ac6c0b7e28ae87fb195239a8cc89e1a0ecf9a8",
+  "notes": "### New\n- **Click anything, see its story.** Click a program, browser, browser tab, AI company or country, on Home, AI activity, Conversations or the world map, and a panel opens: who, what it talked to (each one clickable, with Back), when today hour by hour, how much was sent, why, and what was said if Full is on.\n- **Blast radius.** Each panel starts with what's exposed: data sent, files uploaded, passwords or keys flagged, the addresses, IP addresses and countries reached, and AI tools that can read files or run commands. Rated High, Medium or Low, with the reasons.\n- **AI lockdown.** From any panel: lock down an AI company everywhere, all AI in one app, all AI sites in one browser, one AI company in one app, AI started from one website's tabs (with the browser add-on), or AI companies based in one country. Only AI is blocked; the browser and every other site keep working. No admin rights (a Mac asks for its password once). Each lockdown shows how many attempts it refused, and Undo is one click. All lockdowns are listed under Blocks and lockdowns; `frogmouth lockdown clear` turns them all off, and uninstalling does too.\n- **Menu down the side** on wider screens, grouped into See, Control and Manage with counts. Phones keep a compact menu at the top.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.9.0.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "a5c06f3e3cb0dccd8a06e3d0a9bd01cd559c914cc8e16d473bb8bc6a646d6f496b2e880fce66ea1d9c0293aa86ab4429b51b725ba0a7ddea7ebecf64eb306303"
+ "sig": "db12223479dadd4e58cf1519a21f3013bb7e38170760ab5018df3cf3b108da89229b723663b5516ec09d41895c2887223c2f4741a2a5d3ffc7f49a7f128f5f05"
 }

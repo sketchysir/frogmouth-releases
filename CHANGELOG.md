@@ -2,6 +2,14 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.9.0 (23 Dec 2026)
+
+### New
+- **Click anything, see its story.** Click a program, browser, browser tab, AI company or country, on Home, AI activity, Conversations or the world map, and a panel opens: who, what it talked to (each one clickable, with Back), when today hour by hour, how much was sent, why, and what was said if Full is on.
+- **Blast radius.** Each panel starts with what's exposed: data sent, files uploaded, passwords or keys flagged, the addresses, IP addresses and countries reached, and AI tools that can read files or run commands. Rated High, Medium or Low, with the reasons.
+- **AI lockdown.** From any panel: lock down an AI company everywhere, all AI in one app, all AI sites in one browser, one AI company in one app, AI started from one website's tabs (with the browser add-on), or AI companies based in one country. Only AI is blocked; the browser and every other site keep working. No admin rights (a Mac asks for its password once). Each lockdown shows how many attempts it refused, and Undo is one click. All lockdowns are listed under Blocks and lockdowns; `frogmouth lockdown clear` turns them all off, and uninstalling does too.
+- **Menu down the side** on wider screens, grouped into See, Control and Manage with counts. Phones keep a compact menu at the top.
+
 ## 0.8.1 (23 Dec 2026)
 
 ### Changed

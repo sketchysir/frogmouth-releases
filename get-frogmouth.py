@@ -281,6 +281,7 @@ def remove_everything():
         root = os.path.join(os.environ.get("LOCALAPPDATA", home), "Frogmouth")
         cli = os.path.join(root, "bin", "frogmouth.cmd")
         if os.path.exists(cli):
+            _quiet([cli, "lockdown", "clear"])
             _quiet([cli, "full", "off", "--delete-data"])
         un = os.path.join(root, "app", "uninstall.ps1")
         if os.path.exists(un):
@@ -289,6 +290,7 @@ def remove_everything():
     else:
         cli = os.path.join(home, ".local", "bin", "frogmouth")
         if os.path.exists(cli):
+            _quiet([cli, "lockdown", "clear"])
             _quiet([cli, "full", "off", "--delete-data"])   # certificate and proxy setting first
         _quiet(["pkill", "-f", "-m frogmouth run"])           # any copy started outside the service manager
         un = os.path.join(home, ".local", "share", "frogmouth-app", "uninstall.sh")
