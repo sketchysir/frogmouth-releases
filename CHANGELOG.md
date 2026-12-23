@@ -2,6 +2,12 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.13.0 (23 Dec 2026)
+
+### New
+- **Reports** (new page under Manage): who used AI, when and where, by app, browser, website tab, AI company, country, account, computer, day or hour; for today, 7 or 30 days, or dates you pick; on this computer or, on a hub, the computers you tick; everything, blocked only or not reviewed only; one AI company or all. See it on screen (click any name to see its story and act on it), or download it as CSV (opens in Excel), PDF, or a standalone web page to email or print. Names, counts and sizes only, never prompts or answers.
+- **The red, amber and green chips on Home are buttons.** Each shows how many, filters the list to just those, says what it means and takes you where to act: Policies and blocks, or Review them. Click again to show everything.
+
 ## 0.12.1 (23 Dec 2026)
 
 ### Fixed

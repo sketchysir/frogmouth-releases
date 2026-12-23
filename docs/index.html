@@ -20,6 +20,7 @@
 <script src="explore.js" defer></script>
 <script src="policies.js" defer></script>
 <script src="mfa.js" defer></script>
+<script src="reports.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -269,6 +270,29 @@
         <div class="muted small" id="upl-note">Counts what each connection sends. On Linux this works at every level; on Mac and Windows it needs Full or the browser add-on. 0 turns it off.</div></div>
       <div class="upl"><input type="number" id="upl-mb" min="0" max="1024" step="1" inputmode="decimal" aria-label="Megabytes"> <span>MB</span></div>
     </div>
+  </section>
+
+  <section aria-labelledby="h-rep" id="sec-reports" class="card">
+    <h2 id="h-rep">Reports</h2>
+    <p class="muted small lead">Who used AI, when and where: by app, browser, website tab, AI company, country, account, computer, day or hour, for any period. See it here, or download it as a spreadsheet (CSV), a PDF or a web page to email or print. Names, counts and sizes only, never prompts or answers.</p>
+    <div class="rep-form">
+      <label>Show it by <select id="rep-group"></select></label>
+      <label>For <select id="rep-period">
+        <option value="1">Today (last 24 hours)</option><option value="7" selected>Last 7 days</option>
+        <option value="30">Last 30 days</option><option value="custom">Pick dates…</option></select></label>
+      <span id="rep-dates" hidden><label>From <input type="date" id="rep-from"></label> <label>to <input type="date" id="rep-to"></label></span>
+      <label>Only <select id="rep-only"><option value="">Everything</option><option value="blocked">Blocked</option><option value="unreviewed">Not reviewed yet</option></select></label>
+      <label>AI company <select id="rep-service"><option value="">Any</option></select></label>
+    </div>
+    <div id="rep-computers" class="rep-computers" hidden></div>
+    <p class="small" id="rep-summary" role="status"></p>
+    <div class="data-actions">
+      <button type="button" class="btn primary" id="rep-run">Show report</button>
+      <a class="btn" id="rep-csv" href="#">Download CSV</a>
+      <a class="btn" id="rep-pdf" href="#">Download PDF</a>
+      <a class="btn" id="rep-html" href="#">Download web page</a>
+    </div>
+    <div id="rep-out"></div>
   </section>
 
   <section aria-labelledby="h-mfa" id="sec-mfa" class="card">

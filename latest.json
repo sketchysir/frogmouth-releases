@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.12.1",
+  "version": "0.13.0",
   "released": "2026-12-23",
-  "file": "frogmouth-0.12.1.tar.gz",
-  "size": 611718,
-  "sha256": "a916bce3fe756629e26f6e8f7d4135341b1f0df0ca3b3ee15603cd41c6192242",
-  "notes": "### Fixed\n- **Automatic and taskbar updates on Linux stopped half way.** The installer ran inside Frogmouth's own service, so restarting the service stopped the installer too: the app's files were new, but the taskbar icon kept running the old version and the final self-check never ran. That's why an old sensor never got its update prompt. The installer now moves out of the service first, and updates unpack in your own folder. This fixes the update you're installing now as well.\n- **Every part comes along with an update**: the taskbar icon restarts on the new version; an old network sensor is updated when you run the installer at the keyboard, or the taskbar icon asks for your password once; after that the sensor updates itself; the browser add-on reloads itself with the new version.\n- Computers said \"Update this hub first, then it passes the update on\" for a computer that's behind. Each computer fetches signed updates itself now, so it says what will actually happen: it updates itself within a day if set to automatic, or use Actions \u203a Update Frogmouth now.\n- More room for each computer's name and parts on the Computers page.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.12.1.tar.gz"
+  "file": "frogmouth-0.13.0.tar.gz",
+  "size": 619597,
+  "sha256": "6e4b43e535db5d1a4d37070a232dcb0bf2f50729a77b42c45faedce4504d0530",
+  "notes": "### New\n- **Reports** (new page under Manage): who used AI, when and where, by app, browser, website tab, AI company, country, account, computer, day or hour; for today, 7 or 30 days, or dates you pick; on this computer or, on a hub, the computers you tick; everything, blocked only or not reviewed only; one AI company or all. See it on screen (click any name to see its story and act on it), or download it as CSV (opens in Excel), PDF, or a standalone web page to email or print. Names, counts and sizes only, never prompts or answers.\n- **The red, amber and green chips on Home are buttons.** Each shows how many, filters the list to just those, says what it means and takes you where to act: Policies and blocks, or Review them. Click again to show everything.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.13.0.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "36d4bd9e0f0a0d54f357ff4993bbb4a8b8f99c065a2eb1e075b28a9d892ae12b6c68d57fb2a0412959df72bc1f65524ac4c1be139d5d3f63f651dc613d0f2a06"
+ "sig": "8aadaef0f168225eeb4d6dee70dd321b8547048c475b5254b345d925ec962887a180a021b37ab0edbdd81ef1d0c73daec8c12af5650a3ed815f2a0fb2490d907"
 }

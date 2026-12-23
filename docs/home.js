@@ -65,6 +65,7 @@ function featureCard(f) {
   return c;
 }
 
+let homeRag = null;   // which colour the What used AI today list is showing (null: all)
 async function renderHome() {
   if (typeof liveData === "undefined") return;
   const box = document.getElementById("home");
@@ -207,15 +208,44 @@ async function renderHome() {
   // Who used AI today: one line each, plain names, tap for the detail
   const who = el("div", "card who");
   who.appendChild(el("h2", "", "What used AI today"));
+  // Red / amber / green: each one is a filter for the list below, with where to act on it
+  const counts = { red: 0, amber: 0, green: 0 };
+  for (const [, p] of top) counts[p.rag] = (counts[p.rag] || 0) + 1;
+  const RAG = {
+    red: ["Blocked, still getting through", "You blocked these, but something still reached them. Check the block worked and lock it down.", "Policies and blocks", "#blocks"],
+    amber: ["Not reviewed, or Warn", "You haven't decided on these yet, or set them to Warn. Choose Allow, Warn or Block for each.", "Review them", "#sec-svc"],
+    green: ["Allowed", "You allowed these. Change your mind any time.", "See your rules", "#blocks"],
+  };
   const key = el("div", "rag-key small");
-  key.append(el("span", "svc rag-red", "Blocked, still getting through"), el("span", "svc rag-amber", "Not reviewed, or Warn"),
-    el("span", "svc rag-green", "Allowed"));
+  key.setAttribute("role", "group");
+  key.setAttribute("aria-label", "Show only");
+  for (const r of ["red", "amber", "green"]) {
+    const b = el("button", "svc rag-" + r + " rag-chip" + (homeRag === r ? " on" : ""), RAG[r][0] + " · " + counts[r]);
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(homeRag === r));
+    b.title = homeRag === r ? "Show everything again" : "Show only these";
+    b.addEventListener("click", () => { homeRag = homeRag === r ? null : r; renderHome(); });
+    key.appendChild(b);
+  }
   const rv = el("a", "", "Review them");
   rv.href = "#sec-svc";
   key.appendChild(rv);
   who.appendChild(key);
+  const shown = homeRag ? top.filter(([, p]) => p.rag === homeRag) : top;
+  if (homeRag) {
+    const bar = el("div", "rag-focus rag-" + homeRag);
+    bar.appendChild(el("div", "small", RAG[homeRag][1]));
+    const go = el("a", "btn small-btn", RAG[homeRag][2] + " ›");
+    go.href = RAG[homeRag][3];
+    const clear = btn("Show everything", "small-btn", () => { homeRag = null; renderHome(); });
+    const acts = el("div", "rag-focus-acts");
+    acts.append(go, clear);
+    bar.appendChild(acts);
+    who.appendChild(bar);
+  }
   if (!top.length) who.appendChild(el("p", "muted", "Nothing yet today. Frogmouth keeps watching in the background."));
-  for (const [w, p] of top.slice(0, 6)) {
+  else if (!shown.length) who.appendChild(el("p", "muted", "Nothing in this group today."));
+  for (const [w, p] of shown.slice(0, homeRag ? 50 : 6)) {
     const row = el("div", "who-row");
     row.tabIndex = 0;
     row.setAttribute("role", "button");
@@ -231,7 +261,7 @@ async function renderHome() {
     row.addEventListener("click", () => openExplore("program", w));
     who.appendChild(row);
   }
-  if (top.length > 6) {
+  if (!homeRag && top.length > 6) {
     const more = el("button", "btn", "See all " + top.length);
     more.addEventListener("click", toActivity("source"));
     who.appendChild(more);

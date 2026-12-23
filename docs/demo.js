@@ -22,6 +22,16 @@
     const noDev = path + (q.toString() ? "?" + q.toString() : "");
     if (noDev in REC) return REC[noDev];
     if (path === "/api/live") return REC["/api/live?hours=24"];
+    if (path === "/api/reports") {       // the demo has each grouping for the last week, every computer
+      const r = clone(REC["/api/reports?group=" + (q.get("group") || "program") + "&devices=all"] || {});
+      const want = (q.get("devices") || "all").split(",");
+      if (r.rows && !want.includes("all")) {
+        const names = (r.all_computers || []).filter((c) => want.includes(c.id)).map((c) => c.name);
+        r.rows = r.rows.filter((x) => x.computers.some((n) => names.includes(n)));
+      }
+      if (r.rows && q.get("service")) r.rows = r.rows.filter((x) => x.services.includes(q.get("service")));
+      return r;
+    }
     if (path === "/api/conversations") return REC["/api/conversations?days=7"] || { conversations: [] };
     const any = Object.keys(REC).find((k) => k.split("?")[0] === path);
     return any ? REC[any] : {};
