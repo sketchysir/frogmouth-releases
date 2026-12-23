@@ -2,6 +2,11 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.18.1 (23 Dec 2026)
+
+### Changed
+- **Left menu now nests and collapses.** The pages sit indented under their heading (See / Control / Manage), and you can click a heading to fold that group away. Your choice is remembered. On phones the menu stays the same top strip.
+
 ## 0.18.0 (23 Dec 2026)
 
 ### New

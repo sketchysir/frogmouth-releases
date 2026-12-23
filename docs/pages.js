@@ -67,11 +67,30 @@ document.addEventListener("DOMContentLoaded", () => {
   if (window.ResizeObserver && document.querySelector(".topbar")) new ResizeObserver(fitMenu).observe(document.querySelector(".topbar"));
   const bar = document.getElementById("pages");
   const GROUP = { activity: ["See", "what AI is doing"], blocks: ["Control", "allow, block, lock down, update"], data: ["Manage", "your data and setup"] };
+  let collapsed = {};
+  try { collapsed = JSON.parse(localStorage.getItem("fm-nav-collapsed") || "{}") || {}; } catch (e) { /* fine */ }
+  let itemsBox = bar;                     // ungrouped tabs (Home) go straight in
   for (const p of PAGES) {
     if (GROUP[p.id]) {
-      const g = el("div", "pgroup");
-      g.append(el("span", "pgroup-t", GROUP[p.id][0]), el("span", "pgroup-c", GROUP[p.id][1]));
-      bar.appendChild(g);
+      const [label, cap] = GROUP[p.id];
+      const grp = el("div", "pgrp");
+      const hdr = el("button", "pgroup");
+      hdr.type = "button";
+      const isOpen = () => !collapsed[label];
+      const txt = el("span", "pgroup-tc");
+      txt.append(el("span", "pgroup-t", label), el("span", "pgroup-c", cap));
+      hdr.append(el("span", "pgroup-chev", "▾"), txt);
+      const items = el("div", "pgroup-items");
+      const sync = () => { grp.classList.toggle("collapsed", !isOpen()); hdr.setAttribute("aria-expanded", String(isOpen())); };
+      hdr.addEventListener("click", () => {
+        collapsed[label] = isOpen();      // flip
+        try { localStorage.setItem("fm-nav-collapsed", JSON.stringify(collapsed)); } catch (e) { /* fine */ }
+        sync();
+      });
+      grp.append(hdr, items);
+      sync();
+      bar.appendChild(grp);
+      itemsBox = items;
     }
     const a = document.createElement("a");
     a.href = "#" + p.id;
@@ -83,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
     c.className = "tc";
     a.appendChild(c);
     a.addEventListener("click", (e) => { e.preventDefault(); showPage(p.id); });
-    bar.appendChild(a);
+    itemsBox.appendChild(a);
   }
   // Any in-page link to an old anchor switches page first
   document.addEventListener("click", (e) => {

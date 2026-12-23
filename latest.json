@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.18.0",
+  "version": "0.18.1",
   "released": "2026-12-23",
-  "file": "frogmouth-0.18.0.tar.gz",
-  "size": 722648,
-  "sha256": "498e8e1cafc8ffaf1c085495dcedc408a470302293a85d1e208d78ce7bc0e49d",
-  "notes": "### New\n- **By person, and per-account drill-down.** AI activity has a new **By person** view that groups calls by login account (so Jake's profile and Jane's are told apart, fully once the Medium sensor is on). Click a person to see the AI services and programs they used, which countries their data went to, a flag for new or middleman services, and what was said. Click a service or a country to see **which people** sent data there.\n- **Name your accounts.** Give a login account a friendly name (e.g. \"jake\" \u2192 \"Jake\") so views and reports read in plain names. Set it from the person panel.\n- **Connector usage wheel.** The Connectors page leads with a donut you can flip between **cost, tokens or requests**, broken down by **service, model or person**, as value or %. Click a slice (or a legend row) to drill the tables below down to just that. Replaces the wall of rows.\n- **Name this computer (and the hub).** Settings now lets you give this computer a friendly name instead of its system one (e.g. DESKTOP-7KQ9F2 \u2192 \"Study PC\"). On the hub, it's the name the other computers see. Shows everywhere and in reports.\n- **Clearer left menu.** Grouped into **See** (what AI is doing), **Control** (allow, block, lock down, update) and **Manage** (your data and setup), each with a one-line hint. Connectors moved under See; Computers moved under Control.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.18.0.tar.gz"
+  "file": "frogmouth-0.18.1.tar.gz",
+  "size": 723174,
+  "sha256": "24f9e85403c4612065b7938f08a275e1d3fbc46ccb15b5e369ff194363115fba",
+  "notes": "### Changed\n- **Left menu now nests and collapses.** The pages sit indented under their heading (See / Control / Manage), and you can click a heading to fold that group away. Your choice is remembered. On phones the menu stays the same top strip.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.18.1.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "8725b64ffe407f49097eec957ae9515b8ee0410f7b4f7ef2ac92908dec9a573691395d8fe28af8dc96b847a71145bb48ae06c3a6ed5bc7a86e073189a778aa08"
+ "sig": "5c5d7a009dd9366789196b46bb3c2dccad4dd0dec672f397751e9cc89429329a127e63d8d6baa9bbe369ac52f26136669e0e1af3a12bca3b05cdd311521ea50c"
 }
