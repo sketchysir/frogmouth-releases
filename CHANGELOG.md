@@ -2,6 +2,12 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.9.1 (23 Dec 2026)
+
+### Fixed
+- **Version mismatch with the Medium sensor.** When the sensor is older than Frogmouth, Home and What Frogmouth can see show **Update the sensor**: one click, your password once (the sensor is admin-owned, so it can't update itself). You also get a notice after an update, and `frogmouth update-sensor` does it from a terminal.
+- **The menu disappeared on mid-size windows** when the header wrapped onto two lines. It now always sits below the header, and wraps instead of scrolling sideways.
+
 ## 0.9.0 (23 Dec 2026)
 
 ### New
