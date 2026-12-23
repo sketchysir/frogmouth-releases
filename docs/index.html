@@ -219,6 +219,13 @@
     <div class="data-actions"><button type="button" class="btn" id="upd-check">Check now</button><button type="button" class="btn primary" id="upd-install" hidden></button></div>
     <div class="msg" id="upd-msg" role="status"></div>
     <div id="upd-fleet" hidden></div>
+    <div id="chg-box" class="chg-box">
+      <h3 class="upd-h">What's changed</h3>
+      <p class="small muted" id="chg-note"></p>
+      <div class="rep-form"><label>From <select id="chg-from" aria-label="From version"></select></label>
+        <label>to <select id="chg-to" aria-label="To version"></select></label></div>
+      <div id="chg-list"></div>
+    </div>
     <h3 class="wn-title" id="wn-title">New in this version</h3>
     <div class="wn-grid" id="wn-highlights"></div>
     <details class="changelog" id="changelog-box"><summary>Every change, version by version</summary><div id="changelog"></div></details>

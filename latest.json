@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.15.2",
+  "version": "0.15.3",
   "released": "2026-12-23",
-  "file": "frogmouth-0.15.2.tar.gz",
-  "size": 697395,
-  "sha256": "62b4755e40b4d426125017a3be6f44948d69c1f495b92ee57dd01f247099e6aa",
-  "notes": "### Changed\n- **The online demo always matches the real dashboard.** Every release rebuilds the demo from the same code (same screens, sample data) and checks afterwards that the demo on GitHub is exactly this version and commit; if not, the release isn't finished. A test also fails the release if a screen has no sample data in the demo. The demo's banner shows which version it is.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.15.2.tar.gz"
+  "file": "frogmouth-0.15.3.tar.gz",
+  "size": 699987,
+  "sha256": "51e87ecd2e94244f74dd75109f4acd9253c171ad5ea0a66a34e082e765e34831",
+  "notes": "### New\n- **What's changed, between any two versions.** After an update, Home lists every change since the version you had (New, Fixed or Changed, one line each). Under Updates, pick any From and To version to see the summary (how many new, fixed and changed) and click any line for the detail. Same in the online demo.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.15.3.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "23696c03cbdafd9dc293b1f74ce7f0fbeb124257c0bd12709c7393c309f7d4f4dffe5cf47d4f874975a2156887b1c8396d0472881aecaf273d42086a19322108"
+ "sig": "1b260d28d85dac7ecc5cf57b088f5ec6583f95b8e84c37e656f5145562eb0a365c99f87bb4bbb6d2f6165ee7db707816756f88e4df812784426ee5567dd6a804"
 }

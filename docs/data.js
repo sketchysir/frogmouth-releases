@@ -190,6 +190,65 @@ async function loadUpdates() {
   $("upd-check").disabled = u.busy || u.mode === "off" || !u.channel;
 }
 
+// ---- What's changed between two versions: a summary first, the detail a click away ----
+let changeData = null;
+const verKey = (v) => String(v).split(/[.-]/).map((x) => Number(x) || 0);
+const verGt = (a, b) => { const x = verKey(a), y = verKey(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
+
+function changesBetween(from, to) {
+  return (changeData ? changeData.versions : []).filter((v) => verGt(v.version, from) && !verGt(v.version, to));
+}
+
+function renderChanges(box, from, to, compact) {
+  const vs = changesBetween(from, to);
+  const count = (k) => vs.reduce((n, v) => n + v.sections.filter((s) => s.kind === k).reduce((m, s) => m + s.items.length, 0), 0);
+  const parts = [];
+  const head = el("p", "small");
+  head.append(el("b", "", "From v" + from + " to v" + to + ": "),
+    document.createTextNode(vs.length + " version" + (vs.length === 1 ? "" : "s") + " · " + count("New") + " new · " +
+      count("Fixed") + " fixed · " + count("Changed") + " changed"));
+  parts.push(head);
+  if (!vs.length) parts.push(el("p", "small muted", "Nothing changed in that range."));
+  for (const v of vs) {
+    const blk = el("div", "chg-ver");
+    blk.appendChild(el("div", "chg-vh", "v" + v.version + (v.date ? " · " + v.date : "")));
+    for (const sct of v.sections) {
+      for (const it of sct.items) {
+        const row = el(compact ? "div" : "details", "chg-item");
+        const sum = el(compact ? "div" : "summary", "");
+        sum.append(el("span", "chg-kind k-" + sct.kind.toLowerCase(), sct.kind), document.createTextNode(" " + it.title));
+        row.appendChild(sum);
+        if (!compact && it.detail) row.appendChild(el("p", "small muted", it.detail));
+        blk.appendChild(row);
+      }
+    }
+    parts.push(blk);
+  }
+  box.replaceChildren(...parts);
+}
+
+async function loadChanges2() {
+  const box = document.getElementById("chg-box");
+  if (!box) return;
+  try { changeData = await api("/api/changelog"); } catch (e) { return; }
+  const vs = changeData.versions.map((v) => v.version);
+  if (!vs.length) return;
+  const cur = changeData.current || vs[0];
+  const start = changeData.updated_from && vs.includes(changeData.updated_from) ? changeData.updated_from : (vs[3] || vs[vs.length - 1]);
+  const fromSel = document.getElementById("chg-from"), toSel = document.getElementById("chg-to");
+  const fill = (sel, pick) => {
+    sel.replaceChildren(...vs.map((v) => { const o = el("option", "", "v" + v); o.value = v; return o; }));
+    sel.value = pick;
+  };
+  fill(fromSel, start); fill(toSel, cur);
+  const draw = () => renderChanges(document.getElementById("chg-list"), fromSel.value, toSel.value, false);
+  fromSel.onchange = draw; toSel.onchange = draw;
+  document.getElementById("chg-note").textContent = changeData.updated_from
+    ? "You updated from v" + changeData.updated_from + ": showing everything since then." : "Pick any two versions.";
+  draw();
+}
+document.addEventListener("DOMContentLoaded", () => setTimeout(loadChanges2, 800));
+
 function renderChangelog(text) {
   const box = $("changelog"); box.textContent = "";
   let ul = null;

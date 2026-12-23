@@ -2,6 +2,11 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.15.3 (23 Dec 2026)
+
+### New
+- **What's changed, between any two versions.** After an update, Home lists every change since the version you had (New, Fixed or Changed, one line each). Under Updates, pick any From and To version to see the summary (how many new, fixed and changed) and click any line for the detail. Same in the online demo.
+
 ## 0.15.2 (23 Dec 2026)
 
 ### Changed

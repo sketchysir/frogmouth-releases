@@ -596,3 +596,15 @@ table.eff td:nth-child(8){min-width:150px}
 
 #lang-select{max-width:150px}
 .topbar .theme-pick select{max-width:170px}
+
+/* What's changed */
+.chg-box{border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:12px 0}
+.chg-ver{margin:10px 0 4px}
+.chg-vh{font-weight:700;font-size:13px;margin-bottom:4px}
+.chg-item{margin:3px 0;font-size:14px}
+.chg-item summary{cursor:pointer}
+.chg-item p{margin:4px 0 8px 64px}
+.chg-kind{display:inline-block;min-width:58px;text-align:center;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:6px;border:1px solid var(--border-strong)}
+.chg-kind.k-new{color:var(--accent);border-color:var(--accent)}
+.chg-kind.k-fixed{color:var(--warn,#d89614);border-color:var(--warn,#d89614)}
+.chg-home{margin-top:10px;max-height:320px;overflow:auto;border-top:1px solid var(--border);padding-top:6px}

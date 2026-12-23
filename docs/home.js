@@ -308,6 +308,18 @@ async function renderHome() {
       const grid = el("div", "wn-grid");
       for (const f of w.new.slice(0, 6)) grid.appendChild(featureCard(f));
       wn.appendChild(grid);
+      if (w.from && w.from !== w.version) {
+        // Every change since the version you had, in one short list (titles; details under Updates)
+        try {
+          if (typeof changeData === "undefined" || !changeData) changeData = await api("/api/changelog");
+          const sumBox = el("div", "chg-home");
+          wn.appendChild(sumBox);
+          renderChanges(sumBox, w.from, w.version, true);
+          const all = el("a", "small", "See every change in detail ›");
+          all.href = "#updates";
+          wn.appendChild(all);
+        } catch (e) { /* not essential */ }
+      }
     }
   } catch (e) { /* not essential */ }
 
