@@ -395,7 +395,7 @@ async function renderExplore() {
       for (const f of s.files) ul.appendChild(el("li", "", "📎 " + f.name + " · " + exKb(f.size)));
       nodes.push(exSection("Files uploaded (names only)", ul));
     }
-    if (s.pastes) nodes.push(exSection("Big pastes", el("p", "", s.pastes + " (sizes only; Frogmouth never reads what you paste)")));
+    if (s.pastes) nodes.push(exSection("Big pastes", el("p", "", s.pastes + " (sizes only; the add-on reports how much, never the text)")));
   }
   body.replaceChildren(...nodes);
 }

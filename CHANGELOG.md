@@ -2,6 +2,11 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.18.2 (23 Dec 2026)
+
+### Fixed
+- **"What's recorded on this PC" no longer contradicts itself when Full is on.** It used to say "never what's typed, said or uploaded" and then, right after, that Full records prompts and answers. Now, with Full on, it says plainly that this account's prompts and answers to AI sites are recorded on this computer (masked), and that other typing and non-AI sites are not. With Full off it still says nothing you type is recorded. The Home footer, the level descriptions and the browser add-on wording were corrected to match.
+
 ## 0.18.1 (23 Dec 2026)
 
 ### Changed

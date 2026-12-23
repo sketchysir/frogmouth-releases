@@ -291,7 +291,7 @@ async function renderHome() {
   ud.appendChild(el("pre", "cmd", "frogmouth uninstall --delete-data"));
   un.appendChild(ud);
   charge.appendChild(un);
-  charge.appendChild(el("p", "muted small", "Frogmouth never asks for your name or email, never reads what you say to AI, and never blocks or changes your network traffic by itself."));
+  charge.appendChild(el("p", "muted small", "Frogmouth never asks for your name or email, and never blocks or changes your network traffic by itself. It reads what you say to AI only if you switch on Full, and then on this computer only, with passwords and keys masked."));
 
   let wn = null;   // What's new lives behind the button at the top now, so Home stays uncluttered
 

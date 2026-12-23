@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.18.1",
+  "version": "0.18.2",
   "released": "2026-12-23",
-  "file": "frogmouth-0.18.1.tar.gz",
-  "size": 723174,
-  "sha256": "24f9e85403c4612065b7938f08a275e1d3fbc46ccb15b5e369ff194363115fba",
-  "notes": "### Changed\n- **Left menu now nests and collapses.** The pages sit indented under their heading (See / Control / Manage), and you can click a heading to fold that group away. Your choice is remembered. On phones the menu stays the same top strip.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.18.1.tar.gz"
+  "file": "frogmouth-0.18.2.tar.gz",
+  "size": 723753,
+  "sha256": "11efb8cbb3adb9a2f812a8ca6039cd73d53e8a471c17cd58d6fea261678131c5",
+  "notes": "### Fixed\n- **\"What's recorded on this PC\" no longer contradicts itself when Full is on.** It used to say \"never what's typed, said or uploaded\" and then, right after, that Full records prompts and answers. Now, with Full on, it says plainly that this account's prompts and answers to AI sites are recorded on this computer (masked), and that other typing and non-AI sites are not. With Full off it still says nothing you type is recorded. The Home footer, the level descriptions and the browser add-on wording were corrected to match.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.18.2.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "5c5d7a009dd9366789196b46bb3c2dccad4dd0dec672f397751e9cc89429329a127e63d8d6baa9bbe369ac52f26136669e0e1af3a12bca3b05cdd311521ea50c"
+ "sig": "e8ff80e0e8162544d74a7ef9cfef612a9bd5fe700de6982ca62b52b913b445aa8984e24c40c271411742115a456223e4ada932040b25a30950f223bc4f201e0f"
 }
