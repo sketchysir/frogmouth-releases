@@ -2,6 +2,15 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.10.0 (23 Dec 2026)
+
+### New
+- **Make a rule from anything you click.** Open any AI company and pick Block, Allow or Warn me, then where: everywhere on this computer, one browser, one app, or one website's tabs (with the browser add-on). Blocks stop only that AI; the browser and other websites keep working.
+- **Policies** (Policies and blocks page): Ask before any new AI (desktop warning plus Allow/Block on Home), Approved AI only, No middlemen, Keep AI in these countries, No AI in a browser. One switch each, all undoable.
+- **Change history**: who changed a rule, policy or sign-in setting, on which computer, when, and how (dashboard or terminal). A household hub sees its computers' changes too.
+- **Sign-in codes (MFA)** for the dashboard with any authenticator app: scan a QR code, keep 8 one-use recovery codes. Required on a household hub, optional elsewhere. Sessions last 12 hours; wrong codes lock sign-in for a while. Lost your phone? `frogmouth mfa reset` on that computer.
+- **Feedback box** in Settings, sent on GitHub; each note is also kept on your computer.
+
 ## 0.9.1 (23 Dec 2026)
 
 ### Fixed
