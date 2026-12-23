@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.15.0",
+  "version": "0.15.1",
   "released": "2026-12-23",
-  "file": "frogmouth-0.15.0.tar.gz",
-  "size": 695812,
-  "sha256": "5f06b4492863973999666fceb74573e3c2002c4c3cd641e531c81fa9804cc3d0",
-  "notes": "### New\n- **25 languages** (language dropdown at the top, next to the theme): Arabic, Chinese (Simplified and Traditional), Czech, Dutch, Filipino, French, German, Greek, Hebrew, Hindi, Indonesian, Italian, Japanese, Korean, Malay, Polish, Portuguese, Russian, Spanish, Swedish, Thai, Turkish, Ukrainian and Vietnamese, plus English (Australian). It starts in your computer's language if Frogmouth has it. This first pass covers the menu, headings, buttons, labels and statuses (270 phrases); longer explanations stay in English for now and follow in batches. Translations are by machine: use Feedback if anything reads oddly.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.15.0.tar.gz"
+  "file": "frogmouth-0.15.1.tar.gz",
+  "size": 696582,
+  "sha256": "4be75e926de2ffd6bc224582ac2c383536d60b052051198071b509eb29c20398",
+  "notes": "### Fixed\n- **The taskbar said \"up to date\" when it wasn't.** Frogmouth only looked for new versions once a day and showed the old result without saying when it last looked. It now checks every 3 hours, always says when it last checked (\"up to date (checked 20 min ago)\"), and if it hasn't checked lately says so instead of claiming it's current.\n- **A new version now pops up on your desktop** the moment Frogmouth finds it (once per version): \"Frogmouth v0.15.1 is out\", with how to install it, or that it's installing if updates are automatic.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.15.1.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "f3ae07daf1b8a969c3c9600708a3aa864926fdb45a46a960c690ff81e8ec4f8c5cd5371213904a9bd4478d4eb3c434a7b53b194e17deabec76514511cc790202"
+ "sig": "6056b49ce677ba69aee2bb4fc59bf746025d8d27a4bf81d93a111f9b39e7433ebb67d6465c1642e260a5f0c3696b676bfc328c5f431da5f9f24ef98a120d9e0f"
 }

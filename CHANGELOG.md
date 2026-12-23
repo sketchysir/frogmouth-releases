@@ -2,6 +2,12 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.15.1 (23 Dec 2026)
+
+### Fixed
+- **The taskbar said "up to date" when it wasn't.** Frogmouth only looked for new versions once a day and showed the old result without saying when it last looked. It now checks every 3 hours, always says when it last checked ("up to date (checked 20 min ago)"), and if it hasn't checked lately says so instead of claiming it's current.
+- **A new version now pops up on your desktop** the moment Frogmouth finds it (once per version): "Frogmouth v0.15.1 is out", with how to install it, or that it's installing if updates are automatic.
+
 ## 0.15.0 (23 Dec 2026)
 
 ### New
