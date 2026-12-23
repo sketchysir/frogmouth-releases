@@ -2,6 +2,11 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.7.1 (23 Dec 2026)
+
+### Fixed
+- Full's inspector used the same port as a household hub (8766), so switching Full on at a hub would have broken AI sites. It now uses 8767.
+
 ## 0.7.0 (23 Dec 2026)
 
 ### New

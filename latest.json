@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "released": "2026-12-23",
-  "file": "frogmouth-0.7.0.tar.gz",
-  "size": 546932,
-  "sha256": "777aa007c605f35be2a5190469ec00870f9013620191b470349528e9de56971b",
-  "notes": "### New\n- **Three levels you can actually use: Basic, Medium and Full** (Standard and Enhanced are now Basic and Medium).\n- **Full: read what's said to AI.** Switch it on in Conversations, after a plain explanation and a tick-box. It records your prompts, the answers, the model, which program sent it, and the names and sizes of uploaded files. Only AI sites go through it; every other site goes straight out as before. The certificate it uses is made on your computer and can't be used for any other site, even if someone stole its key. Passwords, keys, card numbers and private keys are masked before saving, and you get a warning if one was sent. Kept on this computer only, never sent to a household hub, deleted after 7 days (your choice, 1 to 90). Apps that refuse inspection are spotted and let through untouched. One click turns it all off and puts your old settings back; uninstalling does too.\n- **Browser add-on.** Which tab and site is talking to AI, and how much was pasted or uploaded (sizes and file names, never what you type). Chrome, Brave, Edge and Firefox. Pair it with the code in Settings.\n- **Big upload warnings.** A desktop warning when something sends more than 5 MB (your choice) to an AI service.\n- `frogmouth full [status|off|delete]`.\n\n### Changed\n- Anyone who logs on is told if Full is on. The home page goes red if a password, key or card number was sent to AI today.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.7.0.tar.gz"
+  "file": "frogmouth-0.7.1.tar.gz",
+  "size": 547120,
+  "sha256": "6beb2fe6c21a545720d728e8ad2f3de4cadb95dbfefa40862953b492b462432c",
+  "notes": "### Fixed\n- Full's inspector used the same port as a household hub (8766), so switching Full on at a hub would have broken AI sites. It now uses 8767.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.7.1.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "1893d441132cf74dd95bb823e11f56cb9c99d9ff148f3b61a9634714def1a5e75a361dbefe0fc14ab21e288815beffbdadf8e9b555ab629f3b6499eefa7ae50c"
+ "sig": "7a76eedb19932ae882364a993b316ec3934dcd405666e648de4c626ff79b078f471c77abd330cd3c7c0b2992b68ce511323810ca7204e8aff524256611036a00"
 }
