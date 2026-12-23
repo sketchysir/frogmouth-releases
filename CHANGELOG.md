@@ -2,6 +2,15 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.6.10 (23 Dec 2026)
+
+### New
+- **Red, amber, green.** The home page colour-codes every program and AI service from your own choices. Red: something reached a service you blocked. Amber: you haven't reviewed it yet, or it's set to Warn. Green: you've allowed it. The headline line goes red, amber or green to match, worst first.
+- **Install with one command, straight from GitHub.** `curl -fsSL https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/get-frogmouth.py | python3 -` (Linux and Mac), or `irm …/get-frogmouth.py | python -` on Windows. It checks Antlia's signature and the file's fingerprint before installing anything. Run it again to update.
+
+### Changed
+- Updates now come from the files on the releases repo's main branch. Older copies' address is still tried as a fallback.
+
 ## 0.6.9 (23 Dec 2026)
 
 ### New

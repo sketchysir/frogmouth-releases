@@ -21,13 +21,13 @@ Check the download (optional): `sha256sum frogmouth-X.Y.Z.tar.gz` (Linux), `shas
 
 **Linux and Mac** (Terminal):
 ```bash
-curl -fsSL https://github.com/sketchysir/frogmouth-releases/releases/latest/download/get-frogmouth.py | python3 -
+curl -fsSL https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/get-frogmouth.py | python3 -
 ```
 **Windows** (PowerShell, with Python installed from python.org):
 ```powershell
-irm https://github.com/sketchysir/frogmouth-releases/releases/latest/download/get-frogmouth.py | python -
+irm https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/get-frogmouth.py | python -
 ```
-It checks Antlia's signature and the download's fingerprint before installing anything, and sends nothing about you. Prefer to read it first? Download `get-frogmouth.py` from the latest release, open it in any text editor, then run `python3 get-frogmouth.py`. Run the same command again any time to update.
+It checks Antlia's signature and the download's fingerprint before installing anything, and sends nothing about you. Prefer to read it first? Open `get-frogmouth.py` in this repo, save it, open it in any text editor, then run `python3 get-frogmouth.py`. Run the same command again any time to update.
 
 To remove it: `frogmouth uninstall` (keeps your history) or `frogmouth uninstall --delete-data`.
 
@@ -35,7 +35,7 @@ To remove it: `frogmouth uninstall` (keeps your history) or `frogmouth uninstall
 
 | | Install | Uninstall |
 |---|---|---|
-| **Linux Mint / Ubuntu** | `tar xzf frogmouth-*.tar.gz && cd frogmouth && ./install.sh` | `./uninstall.sh` (add `--purge` to delete your data) |
+| **Linux Mint / Ubuntu** | Download `frogmouth-0.6.10.tar.gz` from this repo, then `tar xzf frogmouth-*.tar.gz && cd frogmouth && ./install.sh` | `./uninstall.sh` (add `--purge` to delete your data) |
 | **macOS** | Same as Linux, in Terminal. Needs Python 3.8+ (`xcode-select --install`). | `./uninstall.sh` |
 | **Windows 10/11** | Install Python from python.org (tick "Add to PATH"), extract, then `powershell -ExecutionPolicy Bypass -File .\install.ps1` | `uninstall.ps1` (add `-KeepData` to keep it) |
 

@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""Install or update Frogmouth straight from Antlia's GitHub releases page.
+
+    Linux and Mac:   curl -fsSL https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/get-frogmouth.py | python3 -
+    Windows:         irm https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/get-frogmouth.py | python -
+
+What it does, in order (read it first if you like; it's short):
+  1. Downloads latest.json from the releases page over HTTPS.
+  2. Checks Antlia's signature on it with the public key written into this file. A bad signature stops here.
+  3. Downloads the package it names and checks its size and SHA-256 fingerprint match the signed note.
+  4. Unpacks it into a temporary folder and runs the normal installer (install.sh, install-mac.sh
+     or install.ps1), which asks you which level you want. Nothing else is downloaded or run.
+It sends nothing about you or this computer. Options: --tier standard|enhanced, --version-only.
+"""
+import hashlib
+import json
+import os
+import platform
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import urllib.error
+import urllib.request
+
+REPO = "sketchysir/frogmouth-releases"
+KEYS = {"antlia-2026-12": "903b36f58a36ff6abd748c8844c4f5be251b84cf46010789572804f9522f7170"}
+MANIFEST_URL = "https://raw.githubusercontent.com/" + REPO + "/main/latest.json"
+MAX_MANIFEST = 256 * 1024
+MAX_PACKAGE = 64 * 1024 * 1024
+
+# ---- Ed25519 signature check (RFC 8032), the same code Frogmouth itself uses ----
+p = 2 ** 255 - 19
+L = 2 ** 252 + 27742317777372353535851937790883648493
+d = -121665 * pow(121666, p - 2, p) % p
+_SQRT_M1 = pow(2, (p - 1) // 4, p)
+
+
+def _sha512(m):
+    return hashlib.sha512(m).digest()
+
+
+def _add(P, Q):
+    A, B = (P[1] - P[0]) * (Q[1] - Q[0]) % p, (P[1] + P[0]) * (Q[1] + Q[0]) % p
+    C, D = 2 * P[3] * Q[3] * d % p, 2 * P[2] * Q[2] % p
+    E, F, G, H = B - A, D - C, D + C, B + A
+    return (E * F % p, G * H % p, F * G % p, E * H % p)
+
+
+def _mul(s, P):
+    Q = (0, 1, 1, 0)
+    while s > 0:
+        if s & 1:
+            Q = _add(Q, P)
+        P = _add(P, P)
+        s >>= 1
+    return Q
+
+
+def _equal(P, Q):
+    return (P[0] * Q[2] - Q[0] * P[2]) % p == 0 and (P[1] * Q[2] - Q[1] * P[2]) % p == 0
+
+
+def _recover_x(y, sign):
+    if y >= p:
+        return None
+    x2 = (y * y - 1) * pow(d * y * y + 1, p - 2, p)
+    if x2 == 0:
+        return None if sign else 0
+    x = pow(x2, (p + 3) // 8, p)
+    if (x * x - x2) % p != 0:
+        x = x * _SQRT_M1 % p
+    if (x * x - x2) % p != 0:
+        return None
+    if (x & 1) != sign:
+        x = p - x
+    return x
+
+
+_gy = 4 * pow(5, p - 2, p) % p
+_gx = _recover_x(_gy, 0)
+G = (_gx, _gy, 1, _gx * _gy % p)
+
+
+def _compress(P):
+    zinv = pow(P[2], p - 2, p)
+    x, y = P[0] * zinv % p, P[1] * zinv % p
+    return int.to_bytes(y | ((x & 1) << 255), 32, "little")
+
+
+def _decompress(s):
+    if len(s) != 32:
+        return None
+    y = int.from_bytes(s, "little")
+    sign = y >> 255
+    y &= (1 << 255) - 1
+    x = _recover_x(y, sign)
+    return None if x is None else (x, y, 1, x * y % p)
+
+
+def _expand(secret):
+    if len(secret) != 32:
+        raise ValueError("bad private key length")
+    h = _sha512(secret)
+    a = int.from_bytes(h[:32], "little")
+    a &= (1 << 254) - 8
+    a |= 1 << 254
+    return a, h[32:]
+
+
+def public_key(secret):
+    a, _ = _expand(secret)
+    return _compress(_mul(a, G))
+
+
+def sign(secret, msg):
+    a, prefix = _expand(secret)
+    A = _compress(_mul(a, G))
+    r = int.from_bytes(_sha512(prefix + msg), "little") % L
+    Rs = _compress(_mul(r, G))
+    h = int.from_bytes(_sha512(Rs + A + msg), "little") % L
+    s = (r + h * a) % L
+    return Rs + int.to_bytes(s, 32, "little")
+
+
+def verify(public, msg, signature):
+    """True only for a valid signature by this public key."""
+    if len(public) != 32 or len(signature) != 64:
+        return False
+    A = _decompress(public)
+    if not A:
+        return False
+    Rs = signature[:32]
+    R = _decompress(Rs)
+    if not R:
+        return False
+    s = int.from_bytes(signature[32:], "little")
+    if s >= L:
+        return False
+    h = int.from_bytes(_sha512(Rs + public + msg), "little") % L
+    return _equal(_mul(s, G), _add(R, _mul(h, A)))
+# ---- end of Ed25519 ----
+
+
+def canonical(manifest):
+    return json.dumps(manifest, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()
+
+
+def verify_signed(doc):
+    """The manifest if Antlia's signature on it checks out, else None."""
+    try:
+        m, key_id, sig = doc["manifest"], doc["key"], bytes.fromhex(doc["sig"])
+        pub = bytes.fromhex(KEYS[key_id])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if not isinstance(m, dict) or m.get("product") != "frogmouth":
+        return None
+    return m if verify(pub, canonical(m), sig) else None
+
+
+class _HTTPSOnly(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not newurl.startswith("https://"):
+            raise urllib.error.HTTPError(newurl, code, "refusing a non-HTTPS redirect", headers, fp)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def https_fetch(url, limit):
+    if not url.startswith("https://"):
+        raise ValueError("only HTTPS downloads are allowed")
+    opener = urllib.request.build_opener(_HTTPSOnly)
+    req = urllib.request.Request(url, headers={"User-Agent": "get-frogmouth"})
+    with opener.open(req, timeout=60) as r:
+        data = r.read(limit + 1)
+    if len(data) > limit:
+        raise ValueError("download is bigger than expected")
+    return data
+
+
+def fetch_release(fetch=https_fetch):
+    """Download and check the latest release. Returns (manifest, package bytes) or raises."""
+    try:
+        doc = json.loads(fetch(MANIFEST_URL, MAX_MANIFEST))
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            raise SystemExit("No Frogmouth release has been published yet. Try again later.")
+        raise
+    m = verify_signed(doc)
+    if not m:
+        raise SystemExit("STOPPED: the release note's signature didn't check out. Nothing was installed.")
+    url = m.get("url") or ""
+    if not url.startswith(("https://raw.githubusercontent.com/" + REPO + "/", "https://github.com/" + REPO + "/")):
+        raise SystemExit("STOPPED: the release points somewhere other than Antlia's releases page.")
+    data = fetch(url, MAX_PACKAGE)
+    if len(data) != m["size"] or hashlib.sha256(data).hexdigest() != m["sha256"]:
+        raise SystemExit("STOPPED: the download doesn't match Antlia's signed fingerprint. Nothing was installed.")
+    return m, data
+
+
+def unpack(data, work):
+    pkg = os.path.join(work, "frogmouth.tar.gz")
+    with open(pkg, "wb") as f:
+        f.write(data)
+    with tarfile.open(pkg, "r:gz") as tf:
+        for mem in tf.getmembers():
+            name = os.path.normpath(mem.name)
+            if name.startswith(("..", "/")) or os.path.isabs(name) or not (mem.isfile() or mem.isdir()):
+                raise SystemExit("STOPPED: unexpected file in the package. Nothing was installed.")
+        try:
+            tf.extractall(work, filter="data")
+        except TypeError:   # Python older than 3.12 has no filter; members were checked above
+            tf.extractall(work)
+    return os.path.join(work, "frogmouth")
+
+
+def installer_command(src, tier):
+    system = platform.system()
+    if system == "Windows":
+        cmd = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", os.path.join(src, "install.ps1")]
+        return cmd + (["-Tier", tier] if tier else [])
+    script = "install-mac.sh" if system == "Darwin" else "install.sh"
+    return ["bash", os.path.join(src, script)] + (["--tier", tier] if tier else [])
+
+
+def main(argv=None, fetch=https_fetch):
+    argv = sys.argv[1:] if argv is None else argv
+    tier = ""
+    if "--tier" in argv:
+        i = argv.index("--tier")
+        tier = argv[i + 1] if i + 1 < len(argv) else ""
+        if tier not in ("standard", "enhanced"):
+            raise SystemExit("--tier must be standard or enhanced")
+    print("Frogmouth: checking Antlia's releases page…")
+    m, data = fetch_release(fetch)
+    print(f"Found v{m['version']}. Signature and fingerprint check out.")
+    if "--version-only" in argv:
+        return 0
+    work = tempfile.mkdtemp(prefix="get-frogmouth-")
+    try:
+        src = unpack(data, work)
+        # When piped from curl, the installer's questions still need your keyboard
+        stdin = None
+        if os.name != "nt" and not sys.stdin.isatty():
+            try:
+                stdin = open("/dev/tty")
+            except OSError:
+                stdin = subprocess.DEVNULL   # no keyboard: the installer picks Standard
+        return subprocess.call(installer_command(src, tier), cwd=src, stdin=stdin)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

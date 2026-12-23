@@ -1,0 +1,14 @@
+{
+ "manifest": {
+  "product": "frogmouth",
+  "version": "0.6.10",
+  "released": "2026-12-23",
+  "file": "frogmouth-0.6.10.tar.gz",
+  "size": 491661,
+  "sha256": "782676c490a95937c55a0dcf99d20a7d8f8ea08d144e0201eac275a84adca4c5",
+  "notes": "### New\n- **Red, amber, green.** The home page colour-codes every program and AI service from your own choices. Red: something reached a service you blocked. Amber: you haven't reviewed it yet, or it's set to Warn. Green: you've allowed it. The headline line goes red, amber or green to match, worst first.\n- **Install with one command, straight from GitHub.** `curl -fsSL https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/get-frogmouth.py | python3 -` (Linux and Mac), or `irm \u2026/get-frogmouth.py | python -` on Windows. It checks Antlia's signature and the file's fingerprint before installing anything. Run it again to update.\n\n### Changed\n- Updates now come from the files on the releases repo's main branch. Older copies' address is still tried as a fallback.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.6.10.tar.gz"
+ },
+ "key": "antlia-2026-12",
+ "sig": "d9263fa965e9a2f03d6ba19ea4e0cef18793f76406b85c8a39950916940b76d4a2314f359a5a876fc2c12a1ca9b9a0378709bfe338baad27790321b1b38f820b"
+}
