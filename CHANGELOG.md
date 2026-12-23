@@ -1,0 +1,38 @@
+# Changelog
+
+What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
+
+## 0.6.0 (23 Dec 2026)
+
+**One-time manual install:** Porchlight's tray "Install update" can't install this version because the name changed. Install it once with `./install.sh` (or `install.ps1` on Windows); it moves your Porchlight history, choices and household across, and offers to replace an Enhanced sensor.
+
+### New
+- **New name: Frogmouth.** After the tawny frogmouth, which sits still and watches all night. New icon to match. Household join codes now start with `FM1.`; old `PL1.` codes still work.
+- **Signed updates from GitHub.** Frogmouth checks Antlia's public releases page once a day and shows what's new. It installs a release only if its signature checks out against Antlia's key, and the download matches the signed checksum and size. Settings › Updates: show me (default), install by itself, or off. A check sends nothing about you or your computer.
+- **Your data.** See what Frogmouth keeps and where, export it all, rename this computer, and delete history, choices or everything. Each deletion gives you a signed PDF receipt of what was deleted, with no name or email on it.
+- **What's shared.** A PDF report of exactly what has left this computer: nothing, or what went to your household hub.
+- **Household members can erase themselves** from the hub, with a receipt, and leaving a household offers it.
+- **Opt-in sharing with Antlia (preview).** Choose what you'd share: nothing (default), an install ping, usage counts, or tester detail. See exactly what would be sent. Nothing is sent yet; this turns on when Antlia's collector is ready.
+- **Changelog** in the app (Settings › Updates › What's new).
+
+## 0.5.0 (23 Dec 2026)
+- Three levels of what it can see: **Standard** (no admin), **Enhanced** (the network sensor, admin once) and **Full inspection** (listed, switched off, no way to turn it on).
+- Installers explain the levels and ask which one, only when run at the keyboard.
+- Move up to Enhanced or back from the dashboard, the tray or `upgrade` / `downgrade`; your system asks for the password, never the app.
+- `rights` command prints what each level sees.
+
+## 0.4.0 (14 Dec 2026)
+- Network sensor on **macOS** (tcpdump on pktap, names the program per packet) and **Windows 11** (raw sockets, SYSTEM task).
+- **Windows 11 version**: tray icon, Start menu, start at sign-in, PowerShell installers.
+- Hub across networks: one-line join codes with the hub's fingerprint, public address setting, Tailscale detection, HTTP proxy / ZTNA support, lockout after wrong codes, hub-only mode and a Docker image.
+
+## 0.3.0 (13 Dec 2026)
+- AI activity across 78 providers with categories, purposes and evidence; QUIC calls; self-hosted AI found by fingerprint on private networks.
+- Linux network sensor: exact names, VMs and containers, plain-HTTP model and endpoint, never prompts.
+- Timeline / by provider / by source views; OCSF export for SIEMs.
+
+## 0.2.0
+- Live calls with what, where and the command used; local model calls; start-at-login switches.
+
+## 0.1.0 to 0.1.9
+- First build for Linux Mint; middleman AI sites; tray icon and self-update; household hub with pairing, sync and updates; detail panels with masking; troubleshooting resets; useful Block; MCP tools and what they connect to; hub jobs; macOS; light and dark themes; quit and start.
