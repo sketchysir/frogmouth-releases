@@ -260,6 +260,17 @@ def _quiet(cmd):
         pass
 
 
+def _remove(path):
+    """Delete it; if something in it can't be deleted (admin-owned), move the whole thing aside instead."""
+    shutil.rmtree(path, ignore_errors=True)
+    if os.path.exists(path):
+        try:
+            os.rename(path, os.path.join(os.path.dirname(path),
+                                         "." + os.path.basename(path) + "-old-" + str(int(time.time()))))
+        except OSError:
+            pass
+
+
 def remove_everything():
     """--fresh: take the current Frogmouth off this computer, settings and history included.
     The Medium network sensor (if installed) is a system part and is left alone."""
@@ -291,7 +302,7 @@ def remove_everything():
                 except OSError:
                     pass
             for p in ("Applications/Frogmouth.app", "Library/Logs/Frogmouth"):
-                shutil.rmtree(os.path.join(home, p), ignore_errors=True)
+                _remove(os.path.join(home, p))
         else:
             _quiet(["systemctl", "--user", "disable", "--now", "frogmouth.service"])
             _quiet(["pkill", "-f", "frogmouth tray"])
@@ -303,7 +314,7 @@ def remove_everything():
                     pass
             _quiet(["systemctl", "--user", "daemon-reload"])
         for p in (".local/share/frogmouth-app", ".local/share/frogmouth"):
-            shutil.rmtree(os.path.join(home, p), ignore_errors=True)
+            _remove(os.path.join(home, p))
         try:
             os.remove(cli)
         except OSError:
@@ -325,7 +336,9 @@ def main(argv=None, fetch=https_fetch):
     if os.name != "nt":   # files left behind by an earlier install run with sudo can't be replaced
         home = os.path.expanduser("~")
         bad = []
-        for d in (".local/share/frogmouth-app", ".local/share/frogmouth", ".local/bin/frogmouth", "Library/Logs/Frogmouth"):
+        for d in (".local/share/frogmouth-app", ".local/share/frogmouth", ".local/bin/frogmouth", "Library/Logs/Frogmouth",
+                  "Applications/Frogmouth.app", "Library/LaunchAgents/com.antlia.frogmouth.plist",
+                  "Library/LaunchAgents/com.antlia.frogmouth.bar.plist"):
             p = os.path.join(home, d)
             for root, dirs, files in os.walk(p) if os.path.isdir(p) else [(os.path.dirname(p), [], [os.path.basename(p)])]:
                 for n in dirs + files:

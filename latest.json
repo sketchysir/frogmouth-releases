@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.7.5",
+  "version": "0.7.6",
   "released": "2026-12-23",
-  "file": "frogmouth-0.7.5.tar.gz",
-  "size": 554842,
-  "sha256": "44401dc1c984621cca21ef4da5c45038b6aa4012562e0f6bdd7dc5ad925373c9",
-  "notes": "### New\n- **Fresh install in one command:** add `--fresh` to the one-line installer. It switches Full off, removes Frogmouth with its settings and history, and installs the latest version.\n\n### Changed\n- **No sudo, ever, for installing or updating.** If an earlier install run with sudo left admin-owned files, Frogmouth now moves them out of the way (which needs no password) and carries on, instead of stopping. Only Medium asks for an admin password, once, because it watches every account on the computer.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.7.5.tar.gz"
+  "file": "frogmouth-0.7.6.tar.gz",
+  "size": 554951,
+  "sha256": "e573717193202d6f4144f468fab2d5b4fc4b10c391b59d0a781203a7ed0c896a",
+  "notes": "### Fixed\n- **Mac: \"Info.plist: Permission denied\"** when an earlier sudo install left the menu bar app or its startup files owned by the admin account. Those are now moved aside or recreated too, with no password needed.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.7.6.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "43a2d85efe32a4990a44cfc38b780c0d64c69840357fbac1c721c4255eb0a4c86afe5a02ebaaf609da02caac6d7e2fbfeb7f265068355718422ac0e179443304"
+ "sig": "e6068ce5c8381941021c71e29e7a93e51d33d83bfa2017b4e86bf3dc24c7ee0414866b875046d6314a2c952955ba800ac270fb15d26c94d03c0cc2964354c106"
 }

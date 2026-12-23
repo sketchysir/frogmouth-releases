@@ -2,6 +2,11 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.7.6 (23 Dec 2026)
+
+### Fixed
+- **Mac: "Info.plist: Permission denied"** when an earlier sudo install left the menu bar app or its startup files owned by the admin account. Those are now moved aside or recreated too, with no password needed.
+
 ## 0.7.5 (23 Dec 2026)
 
 ### New
