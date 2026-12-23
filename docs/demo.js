@@ -1,0 +1,177 @@
+// Frogmouth DEMO. Answers the dashboard's questions from recorded sample data (demo-data.js),
+// so the real screens work in any browser with nothing installed and no port open.
+// Clicks that would change something are kept in this tab only and forgotten on reload.
+(function () {
+  const REC = window.FM_DEMO || {};
+  const clone = (x) => JSON.parse(JSON.stringify(x));
+  const now = () => Date.now() / 1000;
+  document.documentElement.classList.add("fm-demo");
+
+  function find(url) {
+    const u = new URL(url, location.href);
+    const path = u.pathname.replace(/^.*?(\/api\/)/, "/api/");
+    const q = u.searchParams;
+    if (q.get("device") === "this") q.delete("device");
+    const full = path + (q.toString() ? "?" + q.toString() : "");
+    if (full in REC) return REC[full];
+    if (q.get("device")) {                     // another computer: its own answer, else the hub's
+      const k = path + "?device=" + q.get("device");
+      if (k in REC) return REC[k];
+      q.delete("device");
+    }
+    const noDev = path + (q.toString() ? "?" + q.toString() : "");
+    if (noDev in REC) return REC[noDev];
+    if (path === "/api/live") return REC["/api/live?hours=24"];
+    if (path === "/api/conversations") return REC["/api/conversations?days=7"] || { conversations: [] };
+    const any = Object.keys(REC).find((k) => k.split("?")[0] === path);
+    return any ? REC[any] : {};
+  }
+
+  function toast(text) {
+    let t = document.getElementById("fm-demo-toast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "fm-demo-toast";
+      t.setAttribute("role", "status");
+      document.body.appendChild(t);
+    }
+    t.textContent = text;
+    t.classList.add("show");
+    clearTimeout(t._h);
+    t._h = setTimeout(() => t.classList.remove("show"), 4200);
+  }
+  window.fmDemoToast = toast;
+
+  // A few changes are played out here so the demo responds like the real thing
+  const LABEL = (r) => ({
+    service: (t) => t + " everywhere", program: (t) => "all AI in " + t, browser: (t) => "all AI in " + t,
+    tab: (t) => "AI started from " + t + " tabs", country: (t) => "AI companies based in " + t,
+    program_service: (t) => r.service + " in " + t, tab_service: (t) => r.service + " from " + t + " tabs",
+    middlemen: () => "middlemen that pass your prompts to other AI companies (policy: No middlemen)",
+    allowlist: () => "every AI company you haven't approved (policy: Approved AI only)",
+    countries: (t) => "AI companies based outside " + t + " (policy: Keep AI in these countries)",
+  }[r.scope] || ((t) => t))(r.target);
+  function change(what) {
+    const c = REC["/api/changes"] || (REC["/api/changes"] = { changes: [] });
+    c.changes.unshift({ ts: now(), user: "you (demo)", computer: "office-hub", action: "demo", what, via: "dashboard" });
+  }
+  function lockRules() { return (REC["/api/lockdown"] || (REC["/api/lockdown"] = { rules: [] })).rules; }
+  function syncPolicy() {
+    const p = REC["/api/policy"];
+    if (!p) return;
+    const rs = lockRules();
+    for (const k of ["allowlist", "middlemen", "countries"]) p[k] = rs.find((r) => r.scope === k) || null;
+    p.browsers = rs.filter((r) => r.scope === "browser");
+  }
+
+  function post(path, body) {
+    if (path === "/api/lockdown") {
+      const rs = lockRules();
+      const same = (r) => r.scope === body.scope && r.target === body.target && (r.service || null) === (body.service || null);
+      if (body.action === "add" && !rs.some(same)) {
+        const r = { scope: body.scope, target: body.target, service: body.service || null, since: now(), refused: 0 };
+        r.label = LABEL(r);
+        rs.push(r);
+        change("Blocked " + r.label);
+        toast("DEMO: blocked " + r.label + ". On a real install it takes effect straight away.");
+      } else if (body.action === "remove") {
+        const r = rs.find(same);
+        if (r) { rs.splice(rs.indexOf(r), 1); change("Removed the block on " + r.label); }
+      }
+      syncPolicy();
+      return { ...REC["/api/lockdown"], ok: true };
+    }
+    if (path === "/api/policy") {
+      const p = REC["/api/policy"];
+      if (body.action === "decide") {
+        p.pending = p.pending.filter((x) => x.service !== body.service);
+        if (body.choice === "block") post("/api/lockdown", { action: "add", scope: "service", target: body.service });
+        change((body.choice === "allow" ? "Allowed" : "Blocked") + " new AI " + body.service);
+      } else if (body.action === "approve") {
+        for (const s of body.services || []) if (!p.approved.includes(s)) p.approved.push(s);
+        p.approved = p.approved.filter((s) => !(body.unapprove || []).includes(s));
+      } else if (body.name === "ask_new") {
+        p.ask_new = !!body.on;
+        change("Ask before any new AI: " + (body.on ? "on" : "off"));
+      } else {
+        const rs = lockRules();
+        for (const r of rs.filter((r) => r.scope === body.name)) rs.splice(rs.indexOf(r), 1);
+        if (body.on) post("/api/lockdown", { action: "add", scope: body.name,
+          target: body.name === "countries" ? (body.value || []).join(", ") : body.name === "allowlist" ? "approved" : "middlemen" });
+        else change(body.name + ": off");
+      }
+      syncPolicy();
+      return { ...p, ok: true };
+    }
+    if (path === "/api/choice") {
+      for (const f of REC["/api/findings"] || []) if (f.kind === body.kind && f.key === body.key) f.choice = body.choice;
+      change("Set " + body.key + " to " + body.choice);
+      return { ok: true };
+    }
+    if (path === "/api/household" && body.action === "remote") {
+      const h = REC["/api/household"];
+      const c = h && h.computers.find((x) => x.id === body.id);
+      if (c) (c.commands = c.commands || []).push({ id: String(Math.random()).slice(2, 10), action: body.command,
+        label: body.command, created: now(), status: "sent" });
+      toast("DEMO: on a real hub, " + (c ? c.name : "that computer") + " would " + (body.command === "update" ? "install the signed update on its next sync." : "run that on its next sync."));
+      return { ok: true };
+    }
+    if (path === "/api/settings") return { ok: true };
+    if (path === "/api/feedback") return { ok: true, note: body };
+    if (path === "/api/whatsnew") return { ok: true };
+    toast("DEMO: nothing here is real, so that didn't change anything. Install Frogmouth to try it for real.");
+    return { ok: true, demo: true, message: "Demo: nothing was changed." };
+  }
+
+  const realFetch = window.fetch.bind(window);
+  window.fetch = async (input, opts) => {
+    const url = typeof input === "string" ? input : input.url;
+    if (!/\/api\//.test(url)) return realFetch(input, opts);
+    const method = (opts && opts.method) || "GET";
+    let body = {};
+    try { body = opts && opts.body ? JSON.parse(opts.body) : {}; } catch (e) { /* fine */ }
+    const path = new URL(url, location.href).pathname.replace(/^.*?(\/api\/)/, "/api/");
+    const data = method === "GET" ? clone(find(url)) : post(path, body);
+    await new Promise((r) => setTimeout(r, 60));
+    return new Response(JSON.stringify(data), { status: 200, headers: { "Content-Type": "application/json" } });
+  };
+
+  // Downloads and links to the real program don't exist here: say so instead of a broken page
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="/api/"]');
+    if (!a) return;
+    e.preventDefault();
+    toast("DEMO: on a real install this downloads " + (a.textContent.trim() || "the file") + ".");
+  }, true);
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .fm-demo-bar{position:sticky;top:0;z-index:200;background:#b45309;color:#fff;font:600 14px/1.4 system-ui,sans-serif;
+      padding:8px 16px;text-align:center}
+    .fm-demo-bar a{color:#fff;text-decoration:underline}
+    .fm-demo .brand h1::after,.fm-demo .card>h2::before{content:"DEMO";display:inline-block;margin:0 8px;padding:1px 7px;
+      border-radius:6px;background:#b45309;color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;vertical-align:middle}
+    .fm-demo .card>h2::before{margin:0 8px 0 0}
+    #fm-demo-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:300;
+      background:#1f2937;color:#fff;padding:12px 16px;border-radius:12px;max-width:min(560px,92vw);
+      font:14px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:all .2s;pointer-events:none}
+    #fm-demo-toast.show{opacity:1;transform:translateX(-50%)}`;
+  document.head.appendChild(style);
+  document.addEventListener("DOMContentLoaded", () => {
+    const bar = document.createElement("div");
+    bar.className = "fm-demo-bar";
+    bar.setAttribute("role", "note");
+    bar.innerHTML = 'DEMO ONLY: made-up sample data for a pretend office with 5 computers. Nothing is installed, recorded or sent. ' +
+      '<a href="https://github.com/sketchysir/frogmouth-releases" rel="noopener">Get Frogmouth</a> to see your own.';
+    document.body.prepend(bar);
+    const h1 = document.querySelector(".brand h1, .brand .name, .brand b");
+    if (h1 && !h1.textContent.includes("DEMO")) h1.dataset.demo = "1";
+    const t = document.querySelector(".brand");
+    if (t && !document.querySelector(".brand h1")) {
+      const chip = document.createElement("span");
+      chip.textContent = "DEMO";
+      chip.style.cssText = "margin-left:8px;padding:1px 7px;border-radius:6px;background:#b45309;color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em";
+      (t.querySelector("div div, strong, b") || t).appendChild(chip);
+    }
+  });
+})();

@@ -2,6 +2,20 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.11.0 (23 Dec 2026)
+
+### New
+- **Update the computers you pick (hub).** Tick computers, or use Select: All / Out of date, then **Update selected**. Each installs the signed update on its next sync (about a minute), even if automatic hub updates are off there, as long as it lets the hub run jobs. Each row shows the job: sent, done or refused.
+- **Sensor version, explained.** Shows the version that's running and the version installed on disk, and says why it's out of date (for example: newer files installed but the old sensor never restarted). A sensor that isn't running now counts too. Update the sensor fixes each case.
+- **Theme dropdown** (Auto, Light, Dark, Random) instead of clicking through.
+- **Online demo** (tools/build_demo.py): the real dashboard with made-up sample data, labelled DEMO, nothing installed.
+
+### Fixed
+- **Links that did nothing.** A link to the place you were already on (several What's new cards, some buttons) didn't respond. All in-page links now always go where they say.
+- **Hub showed "Full is on" and old sensors for every computer.** Computers' true/false settings were stored as text, so "False" read as yes. Fixed, including values already stored.
+- The hub's own row uses the name you gave this computer.
+- **Update the sensor did nothing on Linux** ("no new privileges" in the terminal). Frogmouth's background service is locked down so it can never gain admin rights, and the password prompt it started inherited that. The prompt now opens from your desktop session instead; the service stays locked down.
+
 ## 0.10.0 (23 Dec 2026)
 
 ### New

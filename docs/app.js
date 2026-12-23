@@ -1,0 +1,1065 @@
+"use strict";
+
+const $ = (id) => document.getElementById(id);
+
+// ---- Theme: Auto (follows the computer), Light or Dark. Remembered in this browser and by Frogmouth.
+const THEMES = ["auto", "light", "dark", "random"];
+const GLYPH = { auto: "◐", light: "☀", dark: "☾", random: "✦" };
+const darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+let themePref = "auto";
+function applyTheme(pref, save) {
+  themePref = THEMES.includes(pref) ? pref : "auto";
+  const dark = themePref === "dark" || (themePref === "auto" && darkQuery && darkQuery.matches) ||
+    (themePref === "random" && Math.random() < 0.5);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  if (typeof paintScene === "function") paintScene(themePref, dark);
+  try { localStorage.setItem("pl-theme", themePref); } catch (e) { /* private window: fine */ }
+  for (const s of document.querySelectorAll("[data-theme-select]")) s.value = themePref;
+  if (save) fetch("/api/settings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ theme: themePref }) });
+}
+try { applyTheme(localStorage.getItem("pl-theme") || "auto", false); } catch (e) { applyTheme("auto", false); }
+if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener("change", () => { if (themePref === "auto") applyTheme("auto", false); });
+let hhOpen = false;
+let current = "this";      // which computer the page shows: "this" or a household device id
+let viewingRemote = false;
+const openMore = new Set();
+let lastHH = null;            // latest household view, for jobs on other computers   // items whose More panel is open, kept across refreshes
+
+const LABELS = {
+  transport: "Runs", command: "Command or address", config_file: "Config file", project: "Project",
+  powers: "Can use", secrets_in_config: "Credentials in its config (names only)", whole_home_or_disk: "Reaches whole home folder or disk",
+  pid: "Process ID", process: "Process", exe: "Program file", cmdline: "Command line", runtime: "Runtime",
+  running: "Running", ports: "Ports", listens_on_network: "Reachable from other devices", models: "Models",
+  browser: "Browser", id: "Extension ID", reads_all_sites: "Can read every site", active: "Enabled",
+  kind: "Type", path: "Location", confidence: "Confidence", processes: "Used by", guessed: "Guessed from its name",
+  name: "Name", app: "Set up in", user: "User", exe_guess: "Program file is a best guess",
+};
+
+function fmt(v) {
+  if (v === true) return "Yes";
+  if (v === false) return "No";
+  if (v === null || v === undefined || v === "") return "";
+  if (Array.isArray(v)) {
+    return v.map((x) => (x && typeof x === "object")
+      ? [x.name, x.size ? (x.size / 1e9).toFixed(1) + " GB" : null].filter(Boolean).join(" ") : String(x)).join(", ");
+  }
+  if (typeof v === "object") return JSON.stringify(v);
+  return String(v);
+}
+
+function kv(pairs) {
+  const dl = el("dl", "kv");
+  for (const [k, v, mono] of pairs) {
+    const val = fmt(v);
+    if (!val) continue;
+    dl.appendChild(el("dt", null, k));
+    dl.appendChild(el("dd", mono ? "mono" : null, val));
+  }
+  return dl;
+}
+
+function when(ts) {
+  return ts ? new Date(ts * 1000).toLocaleString([], { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "";
+}
+
+function renderMore(d) {
+  const box = el("div", "more");
+  if (d.kind === "service") {
+    const perBrowser = Object.entries(d.visits_by_browser || {}).map(([b, n]) => b + " " + n).join(", ");
+    box.appendChild(kv([["Browsers", d.browsers.length ? d.browsers : null], ["Hostnames it matches", d.hosts],
+      ["Website visits today", d.visits ? d.visits + (perBrowser ? " (" + perBrowser + ")" : "") : null],
+      ["Middleman site", d.middleman || null], ["Confidence", d.detail.confidence]]));
+    box.appendChild(el("h4", null, "Programs using it (last 24 hours)"));
+    if (!d.programs.length) box.appendChild(el("div", "muted small", "No live connections seen, only website visits."));
+    for (const p of d.programs) {
+      const card = el("div", "sub");
+      card.appendChild(el("div", "title", p.process || "unknown"));
+      card.appendChild(kv([["Browser", p.browser], ["User", p.user], ["Process IDs", p.pids],
+        [p.exe_guess ? "Program file (best guess)" : "Program file", p.exe, true],
+        ["Command line", p.cmdline, true], ["Largest send", bytes(p.largest_send)],
+        ["First seen today", when(p.first_seen)], ["Last seen", when(p.last_seen)]]));
+      box.appendChild(card);
+    }
+    if (d.addresses.length) {
+      box.appendChild(el("h4", null, "Addresses it connected to"));
+      const t = el("div", "addrs");
+      for (const a of d.addresses) {
+        const r = el("div", "addr");
+        r.append(el("span", "mono", a.address), el("span", "muted small", a.process || ""),
+          el("span", "muted small", "seen " + a.times_seen + "× · last " + ago(a.last_seen)));
+        t.appendChild(r);
+      }
+      box.appendChild(t);
+    }
+  } else {
+    const order = Object.keys(d.detail);
+    box.appendChild(kv(order.map((k) => [LABELS[k] || k, d.detail[k], ["command", "cmdline", "exe", "path", "config_file"].includes(k)])));
+  }
+  box.appendChild(kv([["First found", when(d.first_seen)], ["Last confirmed", when(d.last_seen)]]));
+  box.appendChild(el("p", "muted small", "Keys, tokens and passwords in command lines are masked (•••) before they're stored."));
+  return box;
+}
+
+function codeLine(cmd) {
+  const wrap = el("div", "code");
+  wrap.appendChild(el("code", null, cmd));
+  const b = el("button", "btn small-btn", "Copy");
+  b.type = "button";
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(cmd); b.textContent = "Copied"; }
+    catch (e) { b.textContent = "Select and copy"; }
+    setTimeout(() => { b.textContent = "Copy"; }, 2000);
+  });
+  wrap.appendChild(b);
+  return wrap;
+}
+
+function renderBlock(f, d, row) {
+  const box = el("div", "blockpanel");
+  const st = d.status || {};
+  const pill = el("span", "pill " + (st.state || "not"),
+    { blocked: "✓ Blocked", partly: "Partly blocked", not: "Not blocked yet", remote: "On that computer" }[st.state] || "");
+  const head = el("div", "bp-head");
+  head.append(el("strong", null, "How to block it"), pill);
+  box.appendChild(head);
+  if (st.text) box.appendChild(el("p", "small", st.text));
+  if (d.summary) box.appendChild(el("p", null, d.summary));
+  if (d.level) box.appendChild(el("p", "muted small", (d.level.tier === "enhanced" ? "Medium: " : "Basic: ") + d.level.text));
+  if (!viewingRemote) {
+    const vb = el("div");
+    vb.appendChild(btn("Verify the block", "", async (e) => {
+      e.target.disabled = true; e.target.textContent = "Checking…";
+      const res = await runVerify(f.kind, f.key);
+      vb.textContent = "";
+      vb.appendChild(verifyList(res));
+      loadBlocks();
+    }));
+    box.appendChild(vb);
+  }
+  for (const step of d.how || []) {
+    box.appendChild(el("p", "small", step.text));
+    if (step.cmd) box.appendChild(codeLine(step.cmd));
+  }
+  const acts = el("div", "row");
+  const msg = el("div", "msg");
+  for (const a of d.actions || []) {
+    const label = a === "disable_mcp" ? "Turn it off" : "Turn it back on";
+    acts.appendChild(btn(label, a === "disable_mcp" ? "danger" : "primary", async () => {
+      if (a === "disable_mcp" && !confirm("Turn off " + f.title + "? Frogmouth takes it out of the settings file (keeping a backup) and can put it back any time.")) return;
+      const r = await api("/api/mcp", { action: a === "disable_mcp" ? "disable" : "enable", key: f.key });
+      if (r.error) { msg.className = "msg err"; msg.textContent = r.error; return; }
+      msg.className = "msg";
+      msg.textContent = (a === "disable_mcp" ? "Turned off. " : "Turned back on. ") + "Restart " + r.app + " so it notices.";
+      setTimeout(refresh, 2500);
+    }));
+  }
+  if (acts.children.length) box.append(acts, msg);
+  if ((d.undo || []).length) {
+    for (const u of d.undo) { box.appendChild(el("p", "muted small", u.text)); if (u.cmd) box.appendChild(codeLine(u.cmd)); }
+  }
+  if ((d.caveats || []).length) {
+    const ul = el("ul", "caveats small");
+    for (const c of d.caveats) ul.appendChild(el("li", null, c));
+    box.appendChild(ul);
+  }
+  row.querySelector(".blockpanel")?.remove();
+  row.appendChild(box);
+}
+
+async function loadBlock(f, row) {
+  const dq = current === "this" ? "" : "&device=" + encodeURIComponent(current);
+  const d = await api("/api/block?kind=" + encodeURIComponent(f.kind) + "&key=" + encodeURIComponent(f.key) + dq);
+  renderBlock(f, d, row);
+}
+
+async function loadMore(f, row) {
+  const dq = current === "this" ? "" : "&device=" + encodeURIComponent(current);
+  const d = await api("/api/details?kind=" + encodeURIComponent(f.kind) + "&key=" + encodeURIComponent(f.key) + dq);
+  row.querySelector(".more")?.remove();
+  row.appendChild(renderMore(d));
+}
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined && text !== null) e.textContent = text;
+  return e;
+}
+
+async function api(path, body) {
+  const opts = body === undefined ? {} : {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  };
+  const r = await fetch(path, opts);
+  if (r.status === 401) { document.body.textContent = "Session expired. Open Frogmouth again with the link from `frogmouth url`."; throw new Error("auth"); }
+  return r.json();
+}
+
+function ago(ts) {
+  if (!ts) return "not yet";
+  const s = Math.max(0, Date.now() / 1000 - ts);
+  if (s < 60) return "just now";
+  if (s < 3600) return Math.round(s / 60) + " min ago";
+  if (s < 86400) return Math.round(s / 3600) + " h ago";
+  return Math.round(s / 86400) + " days ago";
+}
+
+function bytes(n) {
+  if (!n) return null;
+  if (n < 1024) return n + " B";
+  if (n < 1048576) return (n / 1024).toFixed(1) + " KB";
+  return (n / 1048576).toFixed(1) + " MB";
+}
+
+function choiceControl(f) {
+  const wrap = el("div", "seg");
+  wrap.setAttribute("role", "group");
+  wrap.setAttribute("aria-label", "Setting for " + f.title);
+  for (const c of ["allow", "warn", "block"]) {
+    const b = el("button", c, c[0].toUpperCase() + c.slice(1));
+    b.type = "button";
+    b.disabled = viewingRemote;
+    b.setAttribute("aria-pressed", String(f.choice === c));
+    b.addEventListener("click", async () => {
+      await api("/api/choice", { kind: f.kind, key: f.key, choice: c });
+      f.choice = c;
+      const note = wrap.parentElement && wrap.parentElement.querySelector(".choice-note");
+      if (note) note.remove();
+      const row = wrap.parentElement;
+      if (row && c !== "block") row.querySelector(".blockpanel")?.remove();
+      if (row && c === "warn") {
+        const n = el("div", "choice-note small", f.kind === "service"
+          ? "You'll get a desktop warning when this is used (at most every 30 minutes)."
+          : "You'll get a desktop warning if this comes back, starts running or gets new powers.");
+        n.setAttribute("role", "status");
+        row.appendChild(n);
+      }
+      if (row && c === "block") loadBlock(f, row);
+      for (const sib of wrap.children) sib.setAttribute("aria-pressed", String(sib === b));
+    });
+    wrap.appendChild(b);
+  }
+  return wrap;
+}
+
+function item(f, extraDetail) {
+  const row = el("div", "item " + (f.severity || ""));
+  const body = el("div", "body");
+  const title = el("div", "title", f.title);
+  if (f.severity === "high") title.appendChild(el("span", "badge high", "Check this"));
+  else if (f.severity === "medium") title.appendChild(el("span", "badge medium", "Worth knowing"));
+  if (f.detail && f.detail.meaning && f.detail.meaning.startsWith("A middleman")) title.appendChild(el("span", "badge", "middleman"));
+  if (f.detail && f.detail.confidence === "possible" && !f.detail.guessed) title.appendChild(el("span", "badge", "possible"));
+  if (f.detail && f.detail.guessed) title.appendChild(el("span", "badge", "not in the list yet"));
+  body.appendChild(title);
+  if (f.detail && f.detail.connects_to) title.appendChild(el("span", "badge", "→ " + f.detail.connects_to));
+  if (f.detail && f.detail.middleman) title.appendChild(el("span", "badge high", "middleman: " + f.detail.middleman));
+  if (f.detail && f.detail.meaning) body.appendChild(el("div", "meaning", f.detail.meaning));
+  if (f.detail && f.detail.warning) body.appendChild(el("div", "warning", f.detail.warning));
+  const bits = (extraDetail || []).filter(Boolean);
+  if (bits.length) body.appendChild(el("div", "detail", bits.join(" · ")));
+  const id = current + "|" + f.kind + "|" + f.key;
+  const more = el("button", "linkish", openMore.has(id) ? "Less ▴" : "More ▾");
+  more.type = "button";
+  more.setAttribute("aria-expanded", String(openMore.has(id)));
+  more.addEventListener("click", async () => {
+    if (openMore.has(id)) {
+      openMore.delete(id);
+      row.querySelector(".more")?.remove();
+      more.textContent = "More ▾";
+    } else {
+      openMore.add(id);
+      more.textContent = "Less ▴";
+      await loadMore(f, row);
+    }
+    more.setAttribute("aria-expanded", String(openMore.has(id)));
+  });
+  body.appendChild(more);
+  row.appendChild(body);
+  row.appendChild(choiceControl(f));
+  if (openMore.has(id)) loadMore(f, row);
+  if (f.choice === "block" || (f.detail && f.detail.disabled)) loadBlock(f, row);
+  return row;
+}
+
+function fill(listId, rows, emptyText) {
+  const list = $(listId);
+  list.replaceChildren();
+  if (!rows.length) { list.appendChild(el("div", "empty", emptyText)); return; }
+  for (const r of rows) list.appendChild(r);
+}
+
+function details(f, act) {
+  const d = f.detail || {};
+  switch (f.kind) {
+    case "service": {
+      const a = act[f.key] || {};
+      return [
+        a.browsers && a.browsers.length ? "in " + a.browsers.join(", ") : null,
+        a.minutes_active ? "active about " + a.minutes_active + " min today" : null,
+        a.visits ? a.visits + " website visits" : null,
+        (a.processes || d.processes || []).length ? "used by " + (a.processes || d.processes).join(", ") : null,
+        bytes(a.largest_upload_bytes) ? "largest send " + bytes(a.largest_upload_bytes) : null,
+        Date.now() / 1000 - (a.last_seen || 0) < 60 ? "in use now" : "last seen " + ago(a.last_seen || f.last_seen),
+      ];
+    }
+    case "mcp":
+      return [d.transport, d.config_file, d.project ? "project " + d.project : null,
+              (d.powers || []).length ? "can use: " + d.powers.join(", ") : null, d.command || d.cmdline];
+    case "local_model":
+      return [d.running ? "running" : "not running",
+              (d.ports || []).length ? "port " + d.ports.join(", ") : null,
+              d.models ? d.models.length + " models: " + d.models.map((m) => m.name).join(", ") : null];
+    case "extension":
+      return [d.browser, d.reads_all_sites ? "can read all sites" : "limited sites", d.active === false ? "disabled" : null];
+    case "app":
+      return [d.kind, d.path];
+    default:
+      return [];
+  }
+}
+
+function btn(label, cls, onClick) {
+  const b = el("button", "btn " + (cls || ""), label);
+  b.type = "button";
+  b.addEventListener("click", onClick);
+  return b;
+}
+
+async function hhAction(body, msgEl) {
+  const r = await api("/api/household", body);
+  if (r.error) { if (msgEl) { msgEl.className = "msg err"; msgEl.textContent = r.error; } return false; }
+  await refresh();
+  return r;
+}
+
+function renderHousehold(h) {
+  lastHH = h;
+  document.querySelector(".hh-toggle")?.remove();
+  const body = $("hh-body");
+  const status = $("hh-status");
+  body.replaceChildren();
+  status.textContent = "";
+  const msg = el("div", "msg");
+  if (h.error) { msg.className = "msg err"; msg.textContent = h.error; }
+
+  // Computer switcher (hub only)
+  const sel = $("device");
+  if (h.role === "hub") {
+    $("switcher").hidden = false;
+    const want = ["this", ...h.computers.filter((c) => c.id !== "this").map((c) => c.id)];
+    if (!want.includes(current)) current = "this";
+    sel.replaceChildren(...h.computers.map((c) => {
+      const o = el("option", null, c.id === "this" ? "This PC" : c.name);
+      o.value = c.id;
+      o.selected = c.id === current;
+      return o;
+    }));
+  } else {
+    $("switcher").hidden = true;
+    current = "this";
+  }
+
+  // Say plainly where data goes: it changes once a computer is in a household
+  const privacy = $("privacy");
+  const strong = el("strong");
+  if (h.role === "member") {
+    strong.textContent = "Everything stays in your home.";
+    privacy.replaceChildren(strong, document.createTextNode(" This computer shares what it sees with your household hub (" +
+      (h.hub_name || "the hub") + ") over an encrypted connection. Your data never goes to the internet; see What's shared."));
+  } else if (h.role === "hub") {
+    strong.textContent = "Everything stays in your home.";
+    privacy.replaceChildren(strong, document.createTextNode(" The other computers in your household send what they see to this one over an encrypted connection. Their data never goes to the internet; see What's shared."));
+  } else {
+    strong.textContent = "Everything stays on this computer.";
+    privacy.replaceChildren(strong, document.createTextNode(" Frogmouth never sends your data anywhere; see What's shared."));
+  }
+
+  status.className = "muted small";
+  if (h.role === "none") {
+    status.textContent = "This computer is on its own.";
+    const toggle = btn(hhOpen ? "Hide" : "Set up a household", hhOpen ? "quiet" : "", () => { hhOpen = !hhOpen; renderHousehold(h); });
+    toggle.setAttribute("aria-expanded", String(hhOpen));
+    toggle.classList.add("hh-toggle", "small-btn");
+    status.parentElement.appendChild(toggle);
+    if (!hhOpen && !h.error) return;
+    const cols = el("div", "hh-cols");
+    const a = el("div");
+    a.appendChild(el("h3", null, "Make this the hub"));
+    a.appendChild(el("p", "muted small", "The other computers at home send what they see to this one, so you can check them all here. Best on a computer that's usually on."));
+    const r1 = el("div", "row");
+    r1.appendChild(btn("Make this the household hub", "primary", () => hhAction({ action: "enable_hub" }, msg)));
+    a.appendChild(r1);
+    const b = el("div");
+    b.appendChild(el("h3", null, "Join a household"));
+    b.appendChild(el("p", "muted small", "Paste the join code from the hub (it starts with FM1. and works from any network), or type the short code and Frogmouth finds a hub on this network by itself."));
+    const code = el("input", "code");
+    code.type = "text"; code.placeholder = "FM1.… or K7QM-3XRD-9PWB"; code.autocomplete = "off"; code.setAttribute("aria-label", "Join code");
+    const addr = el("input");
+    addr.type = "text"; addr.placeholder = "Hub address (only with a short code)"; addr.setAttribute("aria-label", "Hub address (optional)");
+    const proxy = el("input");
+    proxy.type = "text"; proxy.placeholder = "Proxy, e.g. http://proxy:3128 (optional)"; proxy.setAttribute("aria-label", "Proxy (optional)");
+    const adv = el("details", "adv");
+    adv.appendChild(el("summary", "small", "Through a company proxy or ZTNA connector?"));
+    adv.appendChild(proxy);
+    const r2 = el("div", "row");
+    const joinBtn = btn("Join", "primary", async () => {
+      joinBtn.disabled = true; msg.className = "msg"; msg.textContent = "Connecting to the hub…";
+      const ok = await hhAction({ action: "join", code: code.value, address: addr.value, proxy: proxy.value }, msg);
+      joinBtn.disabled = false;
+      if (ok) { msg.textContent = "Joined. This computer now shows up on the hub."; }
+    });
+    r2.append(code, addr, joinBtn);
+    b.append(r2, adv);
+    cols.append(a, b);
+    body.append(cols, msg);
+    return;
+  }
+
+  if (h.role === "member") {
+    status.textContent = "Part of the household on " + (h.hub_name || "the hub") + " · last synced " + ago(h.last_sync);
+    const p = el("p", "muted small", "Everything is recorded on this computer first, then sent to the hub about once a minute. If the hub is off, it catches up later.");
+    const auto = el("label", "toggle");
+    const cb = el("input");
+    cb.type = "checkbox"; cb.checked = h.auto_update;
+    cb.addEventListener("change", () => hhAction({ action: "auto_update", on: cb.checked }, msg));
+    auto.append(cb, document.createTextNode(" Install Frogmouth updates from the hub automatically"));
+    const prox = el("p", "muted small", "Reached at " + (h.hub_address || "?") + (h.proxy ? " through " + h.proxy : "") + ".");
+    body.append(prox);
+    const remote = el("label", "toggle");
+    const rc = el("input");
+    rc.type = "checkbox"; rc.checked = h.allow_remote;
+    rc.addEventListener("change", () => hhAction({ action: "allow_remote", on: rc.checked }, msg));
+    remote.append(rc, document.createTextNode(" Let the hub rescan, update and reset this computer"));
+    body.append(remote);
+    if (h.last_remote) {
+      body.append(el("p", "muted small", "Last job from the hub: " + h.last_remote.label + ", " + ago(h.last_remote.at) +
+        (h.last_remote.status === "refused" ? " (refused, because this is switched off)" : " (done)")));
+    }
+    const row = el("div", "row");
+    row.append(btn("Sync now", "", () => hhAction({ action: "sync_now" }, msg)),
+      btn("Leave household", "quiet danger", () => {
+        if (confirm("Leave the household? This computer keeps watching on its own, and the hub stops getting updates from it.")) hhAction({ action: "leave" }, msg);
+      }));
+    body.append(p, auto, row, msg);
+    return;
+  }
+
+  // Hub
+  const n = h.computers.length;
+  const behind = h.computers.filter((c) => c.behind).length, sensOld = h.computers.filter((c) => c.sensor_behind).length;
+  status.textContent = "This computer is the hub · " + n + " computer" + (n === 1 ? "" : "s") + " · " +
+    (behind ? behind + " out of date" : "all on the newest version" + (n ? " (v" + h.computers[0].newest + ")" : "")) +
+    (sensOld ? " · " + sensOld + " sensor" + (sensOld === 1 ? "" : "s") + " need updating" : "");
+  status.className = "muted small" + (behind || sensOld ? " warn-text" : "");
+  // Pick computers, then act on them all at once (the same pattern a company console needs)
+  const picked = window.hhPicked || (window.hhPicked = new Set());
+  for (const id of [...picked]) if (!h.computers.some((c) => c.id === id)) picked.delete(id);
+  const bar = el("div", "fleet-bar");
+  const count = el("span", "small", "");
+  const upd = btn("Update selected", "primary", async () => {
+    const ids = [...picked];
+    if (!ids.length) return;
+    upd.disabled = true;
+    msg.className = "msg"; msg.textContent = "Sending the update to " + ids.length + " computer" + (ids.length === 1 ? "" : "s") + "…";
+    for (const id of ids) await api("/api/household", { action: "remote", id, command: "update" });
+    msg.textContent = "Sent. Each computer installs the signed update on its next sync (about a minute) and restarts Frogmouth. Watch the version column change.";
+    upd.disabled = false;
+    setTimeout(() => api("/api/household").then(renderHousehold).catch(() => {}), 1500);
+  });
+  const sync = () => {
+    count.textContent = picked.size ? picked.size + " selected" : "Tick computers to act on them";
+    upd.disabled = !picked.size;
+    for (const cb of list.querySelectorAll("input.pick")) cb.checked = picked.has(cb.value);
+  };
+  const pickWhere = (fn) => { picked.clear(); for (const c of h.computers) if (fn(c)) picked.add(c.id); sync(); };
+  bar.append(el("span", "small muted", "Select:"),
+    btn("All", "small-btn", () => pickWhere(() => true)),
+    btn("Out of date", "small-btn", () => pickWhere((c) => c.behind)),
+    btn("None", "small-btn", () => pickWhere(() => false)), count, upd);
+  const list = el("div", "pcs");
+  for (const c of h.computers) {
+    const row = el("div", "pc" + (c.id === current ? " sel" : ""));
+    const pick = el("input", "pick");
+    pick.type = "checkbox"; pick.value = c.id; pick.checked = picked.has(c.id);
+    pick.setAttribute("aria-label", "Select " + c.name);
+    pick.addEventListener("change", () => { pick.checked ? picked.add(c.id) : picked.delete(c.id); sync(); });
+    row.appendChild(pick);
+    const dot = el("span", "dot rag-" + (c.rag || (c.online ? "green" : "red")));
+    dot.title = (c.reasons && c.reasons.length) ? c.reasons.join(", ") : "All good";
+    row.appendChild(dot);
+    const nm = el("div");
+    nm.appendChild(el("div", "name", c.name));
+    if (c.reasons && c.reasons.length) nm.appendChild(el("div", "small rag-why rag-" + c.rag, c.reasons.join(" · ")));
+    const a = c.agent || {};
+    const vline = el("div", "muted small");
+    const vtag = el("span", "vtag" + (c.behind ? " behind" : " ok"), "v" + (c.version || "?") + (c.behind ? " · behind (v" + c.newest + ")" : " · current"));
+    vline.append(vtag, document.createTextNode(" · " + (a.level === "enhanced" ? "Medium" : "Basic") +
+      (a.sensor_version ? " · sensor v" + a.sensor_version + (c.sensor_behind ? " (old)" : "") : "") +
+      (a.os ? " · " + a.os : "") + " · " + (c.id === "this" ? "here" : "last seen " + ago(c.last_seen))));
+    nm.appendChild(vline);
+    if (c.behind && c.update_how) nm.appendChild(el("div", "small vhow", c.update_how));
+    if (c.sensor_behind) nm.appendChild(el("div", "small vhow", (a.sensor_note || "Sensor out of date.") +
+      (c.id === "this" ? "" : " The sensor needs a password, so do this at that computer: Home › Update the sensor.")));
+    const job = (c.commands || []).slice().reverse().find((j) => j.action === "update");
+    if (job && Date.now() / 1000 - job.created < 3 * 86400) nm.appendChild(el("div", "small muted",
+      "Update " + ({ waiting: "waiting to be sent", sent: "sent, installing on next sync", done: "done", refused: "refused: that computer doesn't let the hub run jobs" }[job.status] || job.status) + " · " + ago(job.created)));
+    row.appendChild(nm);
+    row.appendChild(el("div", "stat" + (c.high ? " warn" : ""), c.high + " to check"));
+    row.appendChild(el("div", "stat", c.services_today + " AI services today"));
+    row.appendChild(el("div", "stat", c.mcp + " MCP tools"));
+    const btns = el("div", "btns");
+    btns.appendChild(btn(c.id === current ? "Showing" : "View", "", () => { current = c.id; refresh(); }));
+    if (c.id !== "this") {
+      btns.appendChild(btn("Remove", "quiet danger", () => {
+        if (confirm("Remove " + c.name + " from the household? It stops syncing straight away. To add it back you'll need a new code.")) hhAction({ action: "remove", id: c.id }, msg);
+      }));
+    }
+    row.appendChild(btns);
+    list.appendChild(row);
+  }
+  body.append(bar, list);
+  sync();
+  const row = el("div", "row");
+  row.append(btn("Add a computer", "primary", () => hhAction({ action: "new_code" }, msg)),
+    btn("Stop being the hub", "quiet", () => {
+      if (confirm("Stop being the hub? Joined computers keep recording and catch up if you turn it back on.")) hhAction({ action: "disable_hub" }, msg);
+    }));
+  body.appendChild(row);
+  // How other networks reach this hub (cloud, another office, a VPN)
+  const pub = el("div", "row");
+  const pubIn = el("input");
+  pubIn.type = "text"; pubIn.value = h.public || ""; pubIn.placeholder = "e.g. hub.example.com:8766 or 100.101.102.103";
+  pubIn.setAttribute("aria-label", "Address other networks use");
+  pub.append(el("span", "small", "Reached from other networks at"), pubIn,
+    btn("Save", "small-btn", () => hhAction({ action: "set_public", address: pubIn.value }, msg)));
+  body.appendChild(pub);
+  body.appendChild(el("p", "muted small", "Leave empty if every computer is on this network. For computers elsewhere (a cloud VM, another office), use a VPN or Tailscale address, or a public name with port " + h.port + " open only to them. Listening on " + h.bind + ":" + h.port + "."));
+  if (h.code) {
+    const box = el("div", "codebox");
+    box.appendChild(el("div", "muted small", "Pairing code (one use, until " + new Date(h.code_expires * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + ")"));
+    box.appendChild(el("div", "big", h.code));
+    for (const t of h.tokens || []) {
+      box.appendChild(el("p", "small", "Join code for computers reaching the hub at " + t.address + " (" + t.label + "). Paste it into Household › Join, or run:"));
+      box.appendChild(codeLine("frogmouth join " + t.token));
+    }
+    box.appendChild(el("p", "muted small", "A join code carries the hub's address and the fingerprint of its certificate, so the other computer checks it's really this hub before sending anything. It works once, for 10 minutes."));
+    body.appendChild(box);
+  }
+  body.appendChild(msg);
+}
+
+// ---- AI activity (Live): timeline, by provider, by source
+let liveOn = false, liveTimer = null, liveData = null, liveView = "timeline", liveHours = 24;
+const liveCats = new Set();
+const openCalls = new Set(), openGroups = new Set();
+const CAT_LABEL = { chat: "Chat", api: "API", coding: "Coding", cloud: "Cloud AI", "self-hosted": "Self-hosted",
+  local: "On this PC", middleman: "Middleman", media: "Image/voice", models: "Model downloads", tooling: "Tracing",
+  writing: "Writing", other: "Other" };
+const catOf = (c) => c.category || (c.local ? "local" : "other");
+const whoOf = (c) => {
+  if (c.source && c.source !== "this computer") return c.source;
+  const name = c.browser || c.process || "unknown program";
+  return name + (c.browser && c.process && !c.browser.toLowerCase().startsWith(String(c.process).toLowerCase()) ? " (" + c.process + ")" : "");
+};
+
+function evBadge(c) {
+  const map = { "TLS name": "name from the connection", "DNS answer": "name from DNS", "known address": "known address",
+    "probed server": "server identified itself", "plain HTTP request": "request seen", "local model port": "local model port",
+    "incoming connection": "incoming" };
+  return c.evidence ? el("span", "badge ev", map[c.evidence] || c.evidence) : null;
+}
+
+function callRow(c, isOpen) {
+  const kind = c.kind || "call";
+  const vm = c.source && c.source !== "this computer";
+  const row = el("div", "call" + (isOpen ? " open" : "") + (vm ? " vm" : ""));
+  row.appendChild(el("span", "when", fmtTime(isOpen ? c.first_seen : c.ts)));
+  const who = el("span", "who");
+  if (kind !== "call") who.appendChild(el("span", "kind", kind));
+  who.appendChild(typeof exLink === "function" ? exLink("program", whoOf(c), whoOf(c), "strong") : document.createTextNode(whoOf(c)));
+  if (c.count > 1) who.appendChild(document.createTextNode(" · " + c.count + " connections"));
+  if (vm && c.source_kind) who.appendChild(el("div", "src small", c.source_kind));
+  row.appendChild(who);
+  const where = el("span", "where");
+  if (kind === "request") {
+    where.appendChild(document.createTextNode((c.method || "") + " " + (c.path || "") + (c.model ? " · model " + c.model : "") + " → " + (c.host || c.remote)));
+    where.appendChild(el("div", "why", "a request to an AI server on your network, seen in plain HTTP (the prompt itself isn't kept)"));
+  } else if (kind === "lookup") {
+    where.appendChild(document.createTextNode("looked up " + (c.name || c.service) + " (" + c.service + ")"));
+    if (c.purpose) where.appendChild(el("div", "why", c.purpose));
+  } else {
+    const ab = ((liveData && liveData.context && liveData.context.about) || {})[c.service];
+    where.appendChild(document.createTextNode("→ "));
+    where.appendChild(typeof exLink === "function" ? exLink("service", c.service, c.service, "strong") : document.createTextNode(c.service));
+    where.appendChild(document.createTextNode((ab && ab.country ? " (" + ab.country + ")" : "") + (c.hosts && c.hosts.length ? " · " + c.hosts.join(", ") : "")));
+    const why = el("div", "why", (c.purpose || "") + (c.models && c.models.length ? " · models: " + c.models.slice(0, 4).join(", ") : ""));
+    if (why.textContent) where.appendChild(why);
+  }
+  const b = evBadge(c);
+  if (b) where.appendChild(b);
+  if (c.middleman || c.category === "middleman") where.appendChild(el("span", "badge high ev", "middleman"));
+  if (isNewService(c)) where.appendChild(el("span", "badge new ev", "new"));
+  const ctx = (liveData && liveData.context) || {};
+  if (ctx.read_history && c.browser && !(ctx.visits || {})[c.service]) where.appendChild(el("span", "badge ev", "not in your history"));
+  row.appendChild(where);
+  const id = kind + "|" + (c.pid || c.process || c.source) + "|" + (c.remote || c.name) + "|" + (c.first_seen || c.ts);
+  const more = el("button", "linkish", openCalls.has(id) ? "Less ▴" : "More ▾");
+  more.type = "button";
+  const panel = () => {
+    const box = el("div", "more");
+    box.appendChild(kv([["Kind", CAT_LABEL[catOf(c)] || catOf(c)], ["From", c.source && c.source !== "this computer" ? c.source : null],
+      ["Command", c.cmdline, true], ["Program file", c.exe, true], ["Process ID", c.pid], ["User", c.user],
+      ["Address", c.remote, true], ["Addresses (DNS)", c.addresses], ["Transport", c.transport],
+      ["Model", c.model], ["Models on the server", c.models], ["Server", c.server], ["Client", c.user_agent],
+      ["How Frogmouth knows", c.evidence], ["Name hidden by the browser (ECH)", c.encrypted_name ? "yes" : null],
+      ["Sent (largest)", c.bytes_sent ? bytes(c.bytes_sent) : null],
+      ["Still open", isOpen ? "yes, since " + ago(c.first_seen) : null],
+      ["Started by", c.parent],
+      ["Confidence", c.confidence === "possible" ? "possible (shared servers)" : (c.guessed ? "guessed from its name" : null)]]));
+    const why = el("div", "why-box");
+    why.appendChild(el("h5", null, "Why did this happen?"));
+    for (const [k, v] of whyHappened(c)) { const p = el("p", "small"); p.append(el("b", null, k + ": "), document.createTextNode(v)); why.appendChild(p); }
+    box.appendChild(why);
+    return box;
+  };
+  more.addEventListener("click", () => {
+    if (openCalls.has(id)) { openCalls.delete(id); row.querySelector(".more")?.remove(); more.textContent = "More ▾"; }
+    else { openCalls.add(id); row.appendChild(panel()); more.textContent = "Less ▴"; }
+  });
+  row.appendChild(more);
+  if (openCalls.has(id)) row.appendChild(panel());
+  return row;
+}
+
+function matches(c, q) {
+  if (liveCats.size && !liveCats.has(catOf(c))) return false;
+  if (typeof fmCountry !== "undefined" && fmCountry && countryOf(c) !== fmCountry) return false;
+  return !q || [c.process, c.browser, c.service, (c.hosts || []).join(" "), c.remote, c.cmdline, c.purpose, c.source,
+    c.model, (c.models || []).join(" "), c.name, c.path].some((v) => v && String(v).toLowerCase().includes(q));
+}
+
+function groupCard(key, title, items, kindLine) {
+  const box = el("div", "group");
+  const top = el("div", "group-top");
+  const name = el("div");
+  const typ = key.startsWith("p|") ? "service" : key.startsWith("s|") ? "program" : null;
+  name.appendChild(typ && typeof exLink === "function" ? exLink(typ, title, title, "gname") : el("span", "gname", title));
+  const cats = [...new Set(items.map(catOf))];
+  for (const c of cats) name.appendChild(el("span", "badge" + (c === "middleman" ? " high" : ""), " " + (CAT_LABEL[c] || c)));
+  top.appendChild(name);
+  const calls = items.filter((i) => (i.kind || "call") === "call").length;
+  const stats = el("div", "stats");
+  stats.append(el("span", null, calls + " call" + (calls === 1 ? "" : "s")),
+    el("span", null, items.length - calls + " lookups/requests"), el("span", null, "last " + ago(Math.max(...items.map((i) => i.ts)))));
+  top.appendChild(stats);
+  box.appendChild(top);
+  const cols = el("div", "cols");
+  const list = (head, vals) => {
+    if (!vals.length) return;
+    const d = el("div");
+    d.appendChild(el("h5", null, head));
+    const ul = el("ul");
+    for (const [v, n] of vals.slice(0, 8)) ul.appendChild(el("li", null, v + (n > 1 ? " ×" + n : "")));
+    d.appendChild(ul);
+    cols.appendChild(d);
+  };
+  const tally = (fn) => Object.entries(items.reduce((m, i) => { for (const v of [].concat(fn(i) || [])) if (v) m[v] = (m[v] || 0) + 1; return m; }, {})).sort((a, b) => b[1] - a[1]);
+  kindLine(list, tally);
+  box.appendChild(cols);
+  const toggle = el("button", "linkish", openGroups.has(key) ? "Hide the calls ▴" : "Show the calls ▾");
+  toggle.type = "button";
+  const callsBox = el("div", "calls");
+  const fill = () => callsBox.replaceChildren(...items.slice(0, 50).map((c) => callRow(c, false)));
+  toggle.addEventListener("click", () => {
+    if (openGroups.has(key)) { openGroups.delete(key); callsBox.replaceChildren(); toggle.textContent = "Show the calls ▾"; }
+    else { openGroups.add(key); fill(); toggle.textContent = "Hide the calls ▴"; }
+  });
+  box.append(toggle, callsBox);
+  if (openGroups.has(key)) fill();
+  return box;
+}
+
+function renderLive() {
+  if (!liveData) return;
+  const q = $("live-filter").value.trim().toLowerCase();
+  const all = liveData.events || liveData.recent || [];
+  // Category chips, only for kinds actually seen
+  const counts = {};
+  for (const c of all) counts[catOf(c)] = (counts[catOf(c)] || 0) + 1;
+  $("live-cats").replaceChildren(...Object.keys(CAT_LABEL).filter((k) => counts[k]).map((k) => {
+    const b = el("button", "chip");
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(liveCats.has(k)));
+    b.append(document.createTextNode(CAT_LABEL[k]), el("span", "c", String(counts[k])));
+    b.addEventListener("click", () => { liveCats.has(k) ? liveCats.delete(k) : liveCats.add(k); renderLive(); });
+    return b;
+  }));
+  const rows = all.filter((c) => matches(c, q));
+  const providers = new Set(rows.map((r) => r.service)), sources = new Set(rows.map(whoOf));
+  $("live-summary").textContent = rows.length ? rows.length + " records · " + providers.size + " AI services · " + sources.size + " programs, VMs or containers" : "";
+  // Open right now (grouped per program and destination)
+  const grouped = {};
+  for (const c of (liveData.open || []).filter((c) => matches(c, q))) {
+    const k = [c.pid || c.process, c.service, (c.hosts || []).join(",")].join("|");
+    if (!grouped[k]) grouped[k] = { ...c, count: 0, remotes: [] };
+    grouped[k].count += 1;
+    grouped[k].first_seen = Math.min(grouped[k].first_seen, c.first_seen);
+    if (!grouped[k].remotes.includes(c.remote)) grouped[k].remotes.push(c.remote);
+    grouped[k].remote = grouped[k].remotes.join(", ");
+  }
+  const open = Object.values(grouped).sort((a, b) => b.first_seen - a.first_seen);
+  $("live-open-h").hidden = !open.length || liveView !== "timeline";
+  $("live-open").replaceChildren(...(liveView === "timeline" ? open.map((c) => callRow(c, true)) : []));
+  // Main list
+  let nodes;
+  if (liveView === "provider") {
+    const by = {};
+    for (const r of rows) (by[r.service] ||= []).push(r);
+    nodes = Object.entries(by).sort((a, b) => b[1].length - a[1].length).map(([svc, items]) =>
+      groupCard("p|" + svc, svc, items, (list, tally) => {
+        list("Used by", tally(whoOf));
+        list("Addresses and what they're for", tally((i) => (i.hosts || [i.name]).filter(Boolean).map((h) => h + (i.purpose ? " — " + i.purpose : ""))));
+        list("Models", tally((i) => i.model || i.models));
+        list("How Frogmouth knows", tally((i) => i.evidence));
+      }));
+  } else if (liveView === "source") {
+    const by = {};
+    for (const r of rows) (by[whoOf(r)] ||= []).push(r);
+    nodes = Object.entries(by).sort((a, b) => b[1].length - a[1].length).map(([who, items]) =>
+      groupCard("s|" + who, who, items, (list, tally) => {
+        list("AI services", tally((i) => i.service));
+        list("Commands", tally((i) => i.cmdline));
+        list("Models", tally((i) => i.model || i.models));
+        list("Program file", tally((i) => i.exe));
+      }));
+  } else if (liveView === "map") {
+    nodes = mapView(rows);
+  } else if (liveView === "world") {
+    nodes = worldView(rows);
+  } else {
+    nodes = dayTimeline(rows);
+  }
+  $("live-recent-h").textContent = { timeline: "Timeline by day (" + tzName() + ")", provider: "By provider", source: "By program, VM or container", map: "Map: what touches what, and where your data goes", world: "World: where your AI data goes" }[liveView];
+  if (typeof fmCountry !== "undefined" && fmCountry) {
+    const chip = el("button", "chip", "Only: " + fmCountry + " ✕");
+    chip.type = "button";
+    chip.setAttribute("aria-pressed", "true");
+    chip.addEventListener("click", () => { fmCountry = null; renderLive(); });
+    $("live-summary").appendChild(document.createTextNode(" "));
+    $("live-summary").appendChild(chip);
+  }
+  $("live-recent").replaceChildren(...(nodes.length ? nodes : [el("div", "empty", q || liveCats.size ? "Nothing matches those filters."
+    : (liveData.remote ? "Nothing synced from that computer in this period." : "No AI activity seen in this period yet. Press Watch live, then use an AI app to see it appear."))]));
+  $("live-pill").hidden = !liveOn;
+  if (typeof setTabCount === "function") setTabCount("activity", all.length || "");
+  // Overview: the World picture of the last 24 hours, whatever view the activity page is on
+  const ow = $("ov-world");
+  if (ow && typeof worldView === "function") {
+    const day = all.filter((c) => Date.now() / 1000 - c.ts < 86400);
+    ow.replaceChildren(...(day.length ? worldView(day) : [el("p", "muted small", "No AI activity in the last 24 hours.")]));
+  }
+  const sp = $("live-sensor");
+  sp.textContent = liveData.sensor ? "sensor on" : "";
+  sp.className = "pill" + (liveData.sensor ? " blocked" : "");
+  sp.hidden = !liveData.sensor;
+  const dq = current === "this" ? "" : "&device=" + encodeURIComponent(current);
+  $("live-export").href = "/api/export?hours=" + liveHours + dq;
+}
+
+async function loadLive() {
+  const dq = current === "this" ? "" : "&device=" + encodeURIComponent(current);
+  liveData = await api("/api/live?hours=" + liveHours + dq);
+  renderLive();
+  if (typeof renderHome === "function" && typeof currentPage !== "undefined" && currentPage === "overview") renderHome();
+}
+
+function setLive(on) {
+  liveOn = on;
+  $("live-toggle").textContent = on ? "Stop watching" : "Watch live";
+  $("live-toggle").classList.toggle("primary", !on);
+  clearInterval(liveTimer);
+  if (on) { loadLive(); liveTimer = setInterval(loadLive, 3000); }
+  renderLive();
+}
+
+// ---- What Frogmouth can see: the three levels, and moving between them ----
+let tierPoll = null;
+function renderRights(r) {
+  const box = $("tiers"), pill = $("tier-pill"), msg = $("tier-msg");
+  box.textContent = "";
+  const now = r.tiers.find((t) => t.current);
+  pill.textContent = r.remote ? "changed on that computer" : (now ? now.name : "");
+  pill.className = "pill" + (r.current === "enhanced" ? " blocked" : "");
+  $("tier-lead").textContent = r.remote
+    ? "Each computer picks its own level. To change it, open Frogmouth on that computer."
+    : "Three levels. You choose, and you can move up or back at any time. Your system asks for the admin password, never Frogmouth.";
+  const job = r.job || {};
+  const busy = job.state === "running";
+  for (const t of r.tiers) {
+    const fullOn = t.id === "full" && r.full && r.full.on;
+    const c = el("div", "tier" + (t.current || fullOn ? " now" : "") + (t.available ? "" : " off"));
+    const h = el("h3", null, t.name);
+    if (t.current) h.appendChild(el("span", "badge", "this computer"));
+    if (fullOn) h.appendChild(el("span", "badge", "on"));
+    if (!t.available) h.appendChild(el("span", "badge", "planned · switched off"));
+    c.appendChild(h);
+    c.appendChild(el("div", "needs muted", t.rights));
+    c.appendChild(el("div", "sub", "Sees"));
+    const ul = el("ul"); for (const x of t.sees) ul.appendChild(el("li", null, x)); c.appendChild(ul);
+    c.appendChild(el("div", "sub", "Limits"));
+    const ul2 = el("ul"); for (const x of t.limits) ul2.appendChild(el("li", null, x)); c.appendChild(ul2);
+    const act = el("div", "act");
+    if (!r.remote && t.id === "enhanced" && r.current === "standard") {
+      if (r.can_upgrade) act.appendChild(btn(busy ? "Waiting for your password…" : "Move up to Medium", "primary", () => tierAction("upgrade")));
+      else act.appendChild(codeLine(r.manual.upgrade));
+    } else if (!r.remote && t.id === "standard" && r.sensor.installed) {
+      if (r.can_downgrade) act.appendChild(btn(busy ? "Waiting for your password…" : "Back to Basic", "", () => tierAction("downgrade")));
+      else act.appendChild(codeLine(r.manual.downgrade));
+    } else if (t.id === "enhanced" && r.sensor_behind) {
+      act.appendChild(el("div", "small warn-text", (r.sensor_note || "The sensor is on v" + r.sensor.version + ", older than Frogmouth.") + " It's admin-owned, so it needs your password."));
+      if (r.can_update_sensor) act.appendChild(btn(busy ? "Waiting for your password…" : "Update the sensor", "primary", () => tierAction("update_sensor")));
+      else act.appendChild(codeLine(r.manual.upgrade));
+    } else if (!r.remote && t.id === "full") {
+      const go = el("a", "btn" + (fullOn ? "" : " primary"), fullOn ? "See conversations or turn off" : "Switch on Full…");
+      go.href = "#sec-full";
+      act.appendChild(go);
+    } else if (!t.available) {
+      act.appendChild(el("div", "muted small", "Not in this version. It would only ever be turned on by you, with everyone in the house agreeing."));
+    }
+    for (const b of act.querySelectorAll("button")) b.disabled = busy;
+    if (act.childNodes.length) c.appendChild(act);
+    box.appendChild(c);
+  }
+  if (r.old_sensor && !r.remote) {
+    const n = el("div", "banner");
+    n.appendChild(el("span", null, "The old Porchlight sensor is still installed. Use Move up to Medium to swap it for Frogmouth's: that removes the old one."));
+    box.prepend(n);
+  }
+  if (r.choices && !r.remote) {
+    const f = document.querySelector("footer span");
+    if (f) f.textContent = [r.choices.allow, r.choices.warn, r.choices.block, r.choices.never].join(" ");
+  }
+  const nv = $("never"); nv.textContent = "";
+  for (const x of r.never) nv.appendChild(el("li", null, x));
+  msg.textContent = "";
+  if (job.state && job.state !== "idle" && !r.remote) {
+    const fresh = Date.now() / 1000 - (job.finished || job.started) < 600;
+    if (busy || fresh) {
+      msg.appendChild(el("span", null, job.message || ""));
+      if (job.state === "failed") msg.appendChild(codeLine(r.manual[job.action] || ""));
+    }
+  }
+  clearTimeout(tierPoll);
+  if (busy) tierPoll = setTimeout(loadRights, 3000);
+}
+
+async function loadRights() {
+  const dq = current === "this" ? "" : "?device=" + encodeURIComponent(current);
+  try { renderRights(await api("/api/rights" + dq)); } catch (e) { /* shown on next refresh */ }
+}
+
+async function tierAction(action) {
+  const r = await api("/api/tier", { action });
+  if (r.error) {
+    $("tier-msg").textContent = r.error + " ";
+    if (r.manual) $("tier-msg").appendChild(codeLine(r.manual));
+    return;
+  }
+  loadRights();
+}
+
+async function refresh() {
+  const hh = await api("/api/household");
+  renderHousehold(hh);
+  const dq = current === "this" ? "" : "device=" + encodeURIComponent(current);
+  const [sum, findings, actList, removed] = await Promise.all([
+    api("/api/summary" + (dq ? "?" + dq : "")), api("/api/findings" + (dq ? "?" + dq : "")),
+    api("/api/activity?hours=24" + (dq ? "&" + dq : "")), api("/api/removed" + (dq ? "?" + dq : ""))]);
+  viewingRemote = !!sum.remote;
+  // Frogmouth was updated while this page was open: reload so the new version shows, no click needed
+  if (!viewingRemote) {
+    if (window.fmVersion && sum.version && window.fmVersion !== sum.version) { location.reload(); return; }
+    window.fmVersion = sum.version;
+  }
+  if (!liveOn) loadLive();
+  loadRights();
+  renderShareBadge(sum.sharing);
+  loadData();
+  loadUpdates();
+  loadBlocks();
+  for (const b of document.querySelectorAll(".seg button")) b.disabled = viewingRemote;
+  $("viewing").hidden = !viewingRemote;
+  // Troubleshooting works on whichever computer is showing; for another one the hub sends it a job
+  const target = viewingRemote && lastHH ? (lastHH.computers || []).find((c) => c.id === current) : null;
+  $("trouble-for").textContent = target ? "for " + target.name + " (sent from the hub, done on its next check-in)" : "";
+  const jobs = $("jobs");
+  jobs.hidden = !(target && target.commands && target.commands.length);
+  if (target && target.commands) {
+    const words = { waiting: "waiting for it to check in", sent: "sent, waiting for it to finish", done: "done", refused: "refused (it has hub jobs switched off)" };
+    jobs.replaceChildren(el("h4", null, "Recent jobs for " + target.name), ...target.commands.slice().reverse().map((c) => {
+      const r = el("div", "job " + c.status);
+      r.append(el("span", null, c.label), el("span", "muted small", words[c.status] + " · asked " + ago(c.created)));
+      return r;
+    }));
+  }
+  const kindLabel = { mcp: "MCP tool", app: "AI app or tool", extension: "browser extension", local_model: "local AI model" };
+  $("sec-gone").hidden = !removed.length;
+  $("list-gone").replaceChildren(...removed.map((r) => {
+    const row = el("div", "item gone");
+    const b = el("div", "body");
+    b.appendChild(el("div", "title", r.title));
+    b.appendChild(el("div", "detail", (kindLabel[r.kind] || r.kind) + " · " + (r.stopped ? "stopped running " : "no longer found ") + ago(r.ts)));
+    row.appendChild(b);
+    return row;
+  }));
+  if (viewingRemote) {
+    $("viewing").textContent = "Showing " + sum.hostname + ", last synced " + ago(sum.last_sync) +
+      ". Allow, Warn and Block for that computer are changed on that computer for now.";
+  }
+  $("host").textContent = sum.hostname;
+  $("ver").textContent = "v" + sum.version;
+  const vp = $("ver-pill");
+  vp.textContent = sum.remote ? "v" + sum.version + " on that computer" : "v" + sum.version + (sum.update_line ? " · " + sum.update_line : "");
+  vp.className = "ver-pill" + (sum.update && !sum.remote ? " up" : "");
+  $("lastscan").textContent = "Last full scan " + ago(sum.last_discovery) + " · network checked " + ago(sum.last_connection_scan);
+  $("history").checked = sum.read_history;
+  if (sum.theme && sum.theme !== themePref && THEMES.includes(sum.theme)) applyTheme(sum.theme, false);
+  const sen = sum.sensor || {}, pill = $("sensor-pill"), stext = $("sensor-text");
+  if (sen.running) {
+    const old = sen.version && sen.version !== sum.version;
+    pill.textContent = old ? "running · needs update" : "running"; pill.className = "pill " + (old ? "partly" : "blocked");
+    stext.textContent = "Seeing exact names, VMs and containers. " + (sen.recorded || 0) + " AI records since it started." +
+      (old ? " It's on v" + sen.version + ": run  sudo ./install-sensor.sh  from the new package to update it (tray updates don't touch it, on purpose)." : "");
+  } else {
+    pill.textContent = sen.installed ? "stopped" : "not installed"; pill.className = "pill " + (sen.installed ? "not" : "");
+    stext.textContent = (sen.installed ? "It's installed but not running. Try Back to Basic and Move up to Medium again. " : "") +
+      "Optional: it's what Medium adds. See What Frogmouth can see, above, to move up.";
+  }
+  const auto = sum.autostart || {};
+  for (const [id, kind] of [["auto-service", "service"], ["auto-tray", "tray"]]) {
+    $(id).checked = !!auto[kind];
+    $(id).disabled = auto[kind] === null || auto[kind] === undefined;
+  }
+
+  const act = {};
+  for (const a of actList) act[a.service] = a;
+  const byKind = (k) => findings.filter((f) => f.kind === k);
+
+  // Services: anything with activity in the last 24 h, plus visit-only sightings
+  const svcKeys = new Set(actList.map((a) => a.service));
+  const svc = byKind("service").filter((f) => svcKeys.has(f.key));
+  for (const a of actList) {
+    if (!svc.some((f) => f.key === a.service)) {
+      svc.push({ kind: "service", key: a.service, title: a.service, severity: "low", choice: "allow",
+                 detail: { meaning: "Visited in a web browser today." } });
+    }
+  }
+  const high = findings.filter((f) => f.severity === "high");
+
+  const tiles = [
+    ["Things to check", high.length, high.length ? "warn" : "", high.length ? "#sec-check" : "#sec-svc"],
+    ["AI services today", svc.length, "", "#sec-svc"],
+    ["MCP tools", byKind("mcp").length, "", "#sec-mcp"],
+    ["Local models", byKind("local_model").length, "", "#sec-local"],
+    ["AI extensions", byKind("extension").length, "", "#sec-ext"],
+    ["AI apps and tools", byKind("app").length, "", "#sec-app"],
+  ];
+  $("tiles").replaceChildren(...tiles.map(([label, n, cls, href]) => {
+    const t = el("a", "tile " + (cls || ""));
+    t.href = href;
+    t.appendChild(el("div", "n", String(n)));
+    t.appendChild(el("div", "muted small", label));
+    return t;
+  }));
+
+  $("sec-check").hidden = !high.length;
+  if (typeof setTabCount === "function") {
+    setTabCount("overview", high.length || "", high.length > 0);
+    setTabCount("apps", byKind("mcp").length + byKind("local_model").length + byKind("extension").length + byKind("app").length + svc.length);
+  }
+  fill("list-check", high.map((f) => item(f, details(f, act))), "");
+  fill("list-svc", svc.map((f) => item(f, details(f, act))), "No AI services seen in the last 24 hours.");
+  // MCP tools grouped by the app they're set up in
+  const mcpRows = [];
+  const groups = {};
+  for (const f of byKind("mcp")) (groups[f.detail.app || "Running, not in any config"] ||= []).push(f);
+  for (const [app, list] of Object.entries(groups).sort()) {
+    const remote = list.filter((f) => (f.detail.transport || "").startsWith("remote")).length;
+    mcpRows.push(el("div", "group-head", app + " · " + list.length + " tool" + (list.length === 1 ? "" : "s") +
+      (remote ? " (" + remote + " on the internet)" : "")));
+    for (const f of list) mcpRows.push(item(f, details(f, act)));
+  }
+  fill("list-mcp", mcpRows, "No MCP tools found in any app's settings.");
+  fill("list-local", byKind("local_model").map((f) => item(f, details(f, act))), "No local AI models found.");
+  fill("list-ext", byKind("extension").map((f) => item(f, details(f, act))), "No AI browser extensions found.");
+  fill("list-app", byKind("app").map((f) => item(f, details(f, act))), "No AI apps or command-line tools found.");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  $("scan").addEventListener("click", async () => {
+    if (viewingRemote) {   // from the hub: ask that computer to scan
+      await api("/api/household", { action: "remote", id: current, command: "scan" });
+      $("lastscan").textContent = "Scan sent, it runs when that computer next checks in";
+      refresh();
+      return;
+    }
+    $("scan").disabled = true;
+    await api("/api/scan", {});
+    setTimeout(async () => { await refresh(); $("scan").disabled = false; }, 4000);
+  });
+  $("history").addEventListener("change", (e) => api("/api/settings", { read_history: e.target.checked }));
+  for (const [id, kind] of [["auto-service", "service"], ["auto-tray", "tray"]]) {
+    $(id).addEventListener("change", (e) => api("/api/settings", { ["autostart_" + kind]: e.target.checked }));
+  }
+  $("live-toggle").addEventListener("click", () => setLive(!liveOn));
+  $("live-filter").addEventListener("input", renderLive);
+  $("live-hours").addEventListener("change", (e) => { liveHours = Number(e.target.value); loadLive(); });
+  for (const b of document.querySelectorAll("[data-live-view]")) {
+    b.addEventListener("click", () => {
+      liveView = b.dataset.liveView;
+      for (const x of document.querySelectorAll("[data-live-view]")) x.setAttribute("aria-pressed", String(x === b));
+      renderLive();
+    });
+  }
+  document.addEventListener("visibilitychange", () => { if (document.hidden && liveOn) setLive(false); });
+  for (const s of document.querySelectorAll("[data-theme-select]")) {
+    s.value = themePref;
+    s.addEventListener("change", () => applyTheme(s.value, true));
+  }
+  applyTheme(themePref, false);
+  if (location.hash === "#household") hhOpen = true;
+  $("device").addEventListener("change", (e) => { current = e.target.value; refresh(); });
+  const resetAsk = {
+    history: "Clear the history and logs? Your Allow/Warn/Block choices and household are kept.",
+    all: "Reset Frogmouth to how it was when first installed? Your choices and settings are cleared; household membership is kept.",
+  };
+  for (const b of document.querySelectorAll("[data-reset]")) {
+    b.addEventListener("click", async () => {
+      const level = b.dataset.reset;
+      const who = viewingRemote && lastHH ? ((lastHH.computers || []).find((c) => c.id === current) || {}).name : null;
+      if (resetAsk[level] && !confirm((who ? "On " + who + ": " : "") + resetAsk[level])) return;
+      if (viewingRemote) {
+        const r = await api("/api/household", { action: "remote", id: current, command: level });
+        $("reset-msg").className = r.error ? "msg err" : "msg";
+        $("reset-msg").textContent = r.error || "Sent. It runs when that computer next checks in (within a minute).";
+        refresh();
+        return;
+      }
+      for (const x of document.querySelectorAll("[data-reset]")) x.disabled = true;
+      $("reset-msg").textContent = "Scanning again…";
+      await api("/api/reset", { level });
+      setTimeout(async () => {
+        await refresh();
+        $("reset-msg").textContent = "Done. What's listed now is what's on this computer right now.";
+        for (const x of document.querySelectorAll("[data-reset]")) x.disabled = false;
+      }, 5000);
+    });
+  }
+  // #pc=<id> opens straight onto one computer (hub only)
+  const m = location.hash.match(/^#pc=([0-9a-f]+)$/);
+  if (m) current = m[1];
+  wireData();
+  refresh();
+  setInterval(refresh, 15000);
+});

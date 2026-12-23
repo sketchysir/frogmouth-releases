@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "released": "2026-12-23",
-  "file": "frogmouth-0.10.0.tar.gz",
-  "size": 592562,
-  "sha256": "3c3ea8ed5565bd3ad406eac965846da4ab22f46f8652dc973dc753c265754c38",
-  "notes": "### New\n- **Make a rule from anything you click.** Open any AI company and pick Block, Allow or Warn me, then where: everywhere on this computer, one browser, one app, or one website's tabs (with the browser add-on). Blocks stop only that AI; the browser and other websites keep working.\n- **Policies** (Policies and blocks page): Ask before any new AI (desktop warning plus Allow/Block on Home), Approved AI only, No middlemen, Keep AI in these countries, No AI in a browser. One switch each, all undoable.\n- **Change history**: who changed a rule, policy or sign-in setting, on which computer, when, and how (dashboard or terminal). A household hub sees its computers' changes too.\n- **Sign-in codes (MFA)** for the dashboard with any authenticator app: scan a QR code, keep 8 one-use recovery codes. Required on a household hub, optional elsewhere. Sessions last 12 hours; wrong codes lock sign-in for a while. Lost your phone? `frogmouth mfa reset` on that computer.\n- **Feedback box** in Settings, sent on GitHub; each note is also kept on your computer.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.10.0.tar.gz"
+  "file": "frogmouth-0.11.0.tar.gz",
+  "size": 597850,
+  "sha256": "2d4cb66a03ffbe4d25259d477cf5d7eb110ac1431526070bc56ace098d99d2c1",
+  "notes": "### New\n- **Update the computers you pick (hub).** Tick computers, or use Select: All / Out of date, then **Update selected**. Each installs the signed update on its next sync (about a minute), even if automatic hub updates are off there, as long as it lets the hub run jobs. Each row shows the job: sent, done or refused.\n- **Sensor version, explained.** Shows the version that's running and the version installed on disk, and says why it's out of date (for example: newer files installed but the old sensor never restarted). A sensor that isn't running now counts too. Update the sensor fixes each case.\n- **Theme dropdown** (Auto, Light, Dark, Random) instead of clicking through.\n- **Online demo** (tools/build_demo.py): the real dashboard with made-up sample data, labelled DEMO, nothing installed.\n\n### Fixed\n- **Links that did nothing.** A link to the place you were already on (several What's new cards, some buttons) didn't respond. All in-page links now always go where they say.\n- **Hub showed \"Full is on\" and old sensors for every computer.** Computers' true/false settings were stored as text, so \"False\" read as yes. Fixed, including values already stored.\n- The hub's own row uses the name you gave this computer.\n- **Update the sensor did nothing on Linux** (\"no new privileges\" in the terminal). Frogmouth's background service is locked down so it can never gain admin rights, and the password prompt it started inherited that. The prompt now opens from your desktop session instead; the service stays locked down.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.11.0.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "4e9f3ef307f7a17fa69bf716b4e4b119a922c36d0f2288a38ac21ca3eded4c0a356604959fc5711d995c39081813e3f36f567badbb047e261107acc40e31450c"
+ "sig": "cdb7ecaa481f13f95c42b56f9b79d6cae0ca7fcf0159f36e7735fccd470daaf619cd19e4b77f7b36eee15edace93b7d381e2f81a7f85330e30510adcff53ba09"
 }

@@ -1,0 +1,105 @@
+// Frogmouth pages: one screen at a time instead of one long scroll. A tab bar under the header
+// says what's on each page, with a count, and every old link (#sharing, #updates, #household…)
+// still lands on the right page.
+const PAGES = [
+  { id: "overview", label: "Home", parts: ["scene", "home-pending", "home", "sec-check", "ov"] },
+  { id: "activity", label: "AI activity", parts: ["sec-live", "sec-tabs"] },
+  { id: "full", label: "Conversations", parts: ["sec-full"] },
+  { id: "apps", label: "Apps and tools", parts: ["tiles", "sec-svc", "sec-mcp", "sec-local", "sec-ext", "sec-app", "sec-gone"] },
+  { id: "blocks", label: "Policies and blocks", parts: ["sec-policies", "sec-locks", "sec-changes", "blocks", "blocks-empty", "legend"] },
+  { id: "data", label: "Your data", parts: ["privacy-banner", "sharing", "sec-data"] },
+  { id: "household", label: "Computers", parts: ["household"] },
+  { id: "settings", label: "Settings", parts: ["updates", "sec-rights", "sec-mfa", "sec-addon", "sec-uploads", "settings-two", "feedback"] },
+];
+// Which page each old anchor lives on
+const ANCHOR_PAGE = { sharing: "data", "sec-data": "data", data: "data", updates: "settings", feedback: "settings",
+  rights: "settings", "sec-rights": "settings", household: "household", "sec-check": "overview", "sec-svc": "apps",
+  "sec-mcp": "apps", "sec-local": "apps", "sec-ext": "apps", "sec-app": "apps", blocks: "blocks", "sec-live": "activity",
+  "sec-full": "full", conversations: "full", "sec-tabs": "activity", "sec-addon": "settings", "sec-uploads": "settings", "sec-mfa": "settings", "sec-policies": "blocks" };
+let currentPage = "overview";
+
+function showPage(id, anchor) {
+  if (!PAGES.some((p) => p.id === id)) id = "overview";
+  currentPage = id;
+  for (const p of PAGES) {
+    for (const part of p.parts) {
+      const e = document.getElementById(part);
+      if (e) e.style.display = p.id === id ? "" : "none";
+    }
+    const tab = document.getElementById("tab-" + p.id);
+    if (tab) tab.setAttribute("aria-current", p.id === id ? "page" : "false");
+  }
+  if (anchor && anchor !== id) {
+    const t = document.getElementById(anchor);
+    if (t) setTimeout(() => t.scrollIntoView({ block: "start" }), 50);
+  } else {
+    window.scrollTo(0, 0);
+  }
+  const want = "#" + (anchor || id);
+  if (location.hash !== want) history.replaceState(null, "", want);
+}
+
+function setTabCount(id, text, warn) {
+  const c = document.getElementById("tabc-" + id);
+  if (!c) return;
+  c.textContent = text == null || text === "" ? "" : String(text);
+  c.className = "tc" + (warn ? " warn" : "");
+}
+
+function pageFromHash() {
+  const h = location.hash.replace(/^#/, "");
+  if (!h || h.startsWith("pc=")) return ["overview", null];
+  if (PAGES.some((p) => p.id === h)) return [h, null];
+  return [ANCHOR_PAGE[h] || "overview", h];
+}
+
+// The menu sits just below the header, however tall the header gets (it wraps on smaller windows)
+function fitMenu() {
+  const top = document.querySelector(".topbar");
+  if (top) document.documentElement.style.setProperty("--topbar-h", Math.ceil(top.getBoundingClientRect().height) + "px");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  fitMenu();
+  window.addEventListener("resize", fitMenu);
+  if (window.ResizeObserver && document.querySelector(".topbar")) new ResizeObserver(fitMenu).observe(document.querySelector(".topbar"));
+  const bar = document.getElementById("pages");
+  const GROUP = { overview: "", activity: "See", blocks: "Control", data: "Manage" };
+  for (const p of PAGES) {
+    if (GROUP[p.id]) bar.appendChild(el("div", "pgroup", GROUP[p.id]));
+    const a = document.createElement("a");
+    a.href = "#" + p.id;
+    a.id = "tab-" + p.id;
+    a.className = "ptab";
+    a.append(document.createTextNode(p.label));
+    const c = document.createElement("span");
+    c.id = "tabc-" + p.id;
+    c.className = "tc";
+    a.appendChild(c);
+    a.addEventListener("click", (e) => { e.preventDefault(); showPage(p.id); });
+    bar.appendChild(a);
+  }
+  // Any in-page link to an old anchor switches page first
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[href^='#']");
+    if (!a || a.classList.contains("ptab")) return;
+    const h = a.getAttribute("href").slice(1);
+    if (ANCHOR_PAGE[h]) { e.preventDefault(); showPage(ANCHOR_PAGE[h], h); }
+  });
+  window.addEventListener("hashchange", () => { const [p, a] = pageFromHash(); if (p !== currentPage || a) showPage(p, a); });
+  // A link to where the page already is doesn't change the address, so the browser does nothing.
+  // Handle every in-page link here instead, so it always goes (and scrolls) where it says.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
+    const h = a.getAttribute("href").slice(1);
+    if (!h) return;
+    const [p, anc] = PAGES.some((x) => x.id === h) ? [h, null] : [ANCHOR_PAGE[h] || null, h];
+    if (!p && !document.getElementById(h)) return;
+    e.preventDefault();
+    if (typeof closeExplore === "function" && document.getElementById("explore")?.classList.contains("open")) closeExplore();
+    showPage(p || currentPage, anc);
+  });
+  const [p, a] = pageFromHash();
+  showPage(p, a);
+});

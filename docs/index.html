@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Frogmouth DEMO (sample data)</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<script src="demo-data.js"></script>
+<script src="demo.js"></script>
+<script src="scenes.js" defer></script>
+<script src="app.js" defer></script>
+<script src="data.js" defer></script>
+<script src="visual.js" defer></script>
+<script src="world.js" defer></script>
+<script src="pages.js" defer></script>
+<script src="home.js" defer></script>
+<script src="full.js" defer></script>
+<script src="explore.js" defer></script>
+<script src="policies.js" defer></script>
+<script src="mfa.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <svg class="logo" width="38" height="38" viewBox="0 0 32 32" aria-hidden="true">  <g transform="translate(3 0)"><g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M2.8 28.6 H21.5" stroke="#5a3d26" stroke-width="2.4"/>
+    <path d="M13 2.6 C19.6 2.6 22.4 7.4 21.9 12.6 C21.4 18.2 18.6 23.4 15.6 28 L10.4 28 C7.4 23.4 4.6 18.2 4.1 12.6 C3.6 7.4 6.4 2.6 13 2.6 Z" fill="#a08c72" stroke="#1d1a16" stroke-width="1.2"/>
+    <path d="M13 2.6 C17.4 2.6 19.6 4.4 20.6 6.8 C17.6 5.6 15.2 5.8 13 7.2 C10.8 5.8 8.4 5.6 5.4 6.8 C6.4 4.4 8.6 2.6 13 2.6 Z" fill="#7d6a54"/>
+    <path d="M8.6 18.8 L10 22 M12.4 20 L13 23.6 M16.6 18.8 L15.8 22 M10.4 24.2 L11 26.4 M15.4 24.4 L14.8 26.6" stroke="#4e4234" stroke-width="1"/>
+    <path d="M6.8 14.2 C9.2 17.6 16.8 17.6 19.2 14.2 C16.8 15.4 9.2 15.4 6.8 14.2 Z" fill="#e3cf9f" stroke="#1d1a16" stroke-width="0.9"/>
+    <circle cx="9.3" cy="10.2" r="3" fill="#ffb627" stroke="#1d1a16" stroke-width="1"/>
+    <circle cx="16.7" cy="10.2" r="3" fill="#ffb627" stroke="#1d1a16" stroke-width="1"/>
+    <circle cx="9.5" cy="10.3" r="1.3" fill="#1d1a16"/>
+    <circle cx="16.9" cy="10.3" r="1.3" fill="#1d1a16"/>
+    <circle cx="10" cy="9.7" r="0.45" fill="#fff"/>
+    <circle cx="17.4" cy="9.7" r="0.45" fill="#fff"/>
+  </g></g>
+</svg>
+      <div>
+        <div class="name">Frogmouth <a class="ver-pill" id="ver-pill" href="#updates" title="Version and updates"></a></div>
+        <div class="sub">See what AI is doing on <strong id="host">this computer</strong></div>
+      </div>
+    </div>
+    <div class="actions">
+      <label class="switcher" id="switcher" hidden><span>Showing</span>
+        <select id="device" aria-label="Which computer to show"></select>
+      </label>
+      <a class="share-pill" id="share-pill" href="#sharing" title="What leaves this computer">Sharing: …</a>
+      <span class="muted small lastscan" id="lastscan">Starting up…</span>
+      <button type="button" id="scan" class="btn">Scan now</button>
+      <label class="theme-pick"><span class="sr-only">Theme</span>
+        <select id="theme-select" data-theme-select aria-label="Theme">
+          <option value="auto">◐ Auto (match my computer)</option>
+          <option value="light">☀ Light</option>
+          <option value="dark">☾ Dark</option>
+          <option value="random">✦ Random</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</header>
+
+<nav class="pages" id="pages" aria-label="Pages"></nav>
+<main class="wrap" id="main">
+  <div class="scene" id="scene" aria-hidden="true"></div>
+  <section class="banner" aria-label="Privacy" id="privacy-banner">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>
+    <div id="privacy"><strong>Everything stays on this computer.</strong> Frogmouth never sends your data anywhere; see What's shared.</div>
+  </section>
+
+  <section id="household" aria-labelledby="h-hh" class="card hh">
+    <div class="hh-head">
+      <h2 id="h-hh">Household</h2>
+      <span class="muted small" id="hh-status"></span>
+    </div>
+    <div id="hh-body"></div>
+  </section>
+
+  <div class="viewing" id="viewing" role="status" hidden></div>
+
+  <section id="home-pending" class="card attention" hidden aria-live="polite"></section>
+  <section id="home" aria-label="At a glance"><p class="muted">Looking…</p></section>
+  <section class="card ov" id="ov" aria-labelledby="h-ov">
+    <h2 id="h-ov">Where your AI data went <span class="muted small">last 24 hours</span></h2>
+    <div id="ov-world"><p class="muted small">Looking…</p></div>
+  </section>
+  <nav class="tiles" aria-label="Summary" id="tiles"></nav>
+
+  <section aria-labelledby="h-check" id="sec-check" hidden>
+    <h2 id="h-check">Worth a look</h2>
+    <div class="list" id="list-check"></div>
+  </section>
+
+  <section aria-labelledby="h-tabs" id="sec-tabs" class="card">
+    <h2 id="h-tabs">Browser tabs using AI <span class="muted small">last 24 hours, from the browser add-on</span></h2>
+    <div id="tabs-list"><p class="muted small">Looking…</p></div>
+  </section>
+
+  <section aria-labelledby="h-live" id="sec-live">
+    <h2 id="h-live">AI activity <span class="pill live-pill" id="live-pill" hidden>● watching</span> <span class="pill" id="live-sensor"></span></h2>
+    <p class="muted small lead">Every AI interaction this computer can see: which program, VM or container, where it went, what that address is for, and how Frogmouth knows. What's inside encrypted requests (prompts, answers) is never read.</p>
+    <div class="row live-bar">
+      <button type="button" class="btn primary" id="live-toggle">Watch live</button>
+      <div class="seg" role="group" aria-label="View">
+        <button type="button" data-live-view="timeline" aria-pressed="true">Timeline</button>
+        <button type="button" data-live-view="provider">By provider</button>
+        <button type="button" data-live-view="source">By source</button>
+        <button type="button" data-live-view="map">Map</button>
+        <button type="button" data-live-view="world">World</button>
+      </div>
+      <select id="live-hours" aria-label="How far back">
+        <option value="1">Last hour</option><option value="24" selected>Last 24 hours</option>
+        <option value="168">Last 7 days</option><option value="720">Last 30 days</option>
+      </select>
+      <select id="live-tz" aria-label="Time zone for times shown"></select>
+      <input type="text" id="live-filter" placeholder="Filter: program, service, address, model…" aria-label="Filter">
+      <a class="btn" id="live-export" href="/api/export?hours=24" download>Export (OCSF)</a>
+    </div>
+    <div class="chips" id="live-cats" role="group" aria-label="Kinds of AI"></div>
+    <div class="live-summary muted small" id="live-summary"></div>
+    <h4 id="live-open-h" hidden>Open right now</h4>
+    <div class="calls" id="live-open"></div>
+    <h4 id="live-recent-h">Timeline</h4>
+    <div class="calls" id="live-recent"></div>
+  </section>
+
+  <section aria-labelledby="h-full" id="sec-full" class="card">
+    <h2 id="h-full">Conversations <span class="pill" id="full-pill"></span></h2>
+    <div id="full-body"><p class="muted">Looking…</p></div>
+  </section>
+
+  <section aria-labelledby="h-gone" id="sec-gone" hidden>
+    <h2 id="h-gone">No longer found <span class="muted small">last 24 hours</span></h2>
+    <p class="muted small lead">These were here earlier and weren't at the latest scan, so they've been uninstalled or removed.</p>
+    <div class="list" id="list-gone"></div>
+  </section>
+
+  <section aria-labelledby="h-svc" id="sec-svc">
+    <h2 id="h-svc">AI services <span class="muted small">last 24 hours</span></h2>
+    <div class="list" id="list-svc"></div>
+  </section>
+
+  <section aria-labelledby="h-mcp" id="sec-mcp">
+    <h2 id="h-mcp">MCP tools your AI apps can use</h2>
+    <p class="muted small lead">From the settings files of Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, Zed, Gemini CLI and Codex. Connectors you add in your online account (for example on claude.ai or in ChatGPT) live in that company's cloud, so they can't show here; check them in the app's Settings › Connectors.</p>
+    <div class="list" id="list-mcp"></div>
+  </section>
+
+  <section aria-labelledby="h-local" id="sec-local">
+    <h2 id="h-local">Local AI models</h2>
+    <div class="list" id="list-local"></div>
+  </section>
+
+  <section aria-labelledby="h-ext" id="sec-ext">
+    <h2 id="h-ext">AI browser extensions</h2>
+    <div class="list" id="list-ext"></div>
+  </section>
+
+  <section aria-labelledby="h-app" id="sec-app">
+    <h2 id="h-app">AI apps and command-line tools</h2>
+    <div class="list" id="list-app"></div>
+  </section>
+
+  <section aria-labelledby="h-blocks" id="blocks" class="card" hidden>
+    <h2 id="h-blocks">Blocks <span class="muted small" id="blocks-for"></span></h2>
+    <p class="muted small lead">Everything set to Block, and whether the block really works on this computer. Verify tests it now. Green: every check passes. Amber: partly blocked or there's a way around it. Red: it can still get through.</p>
+    <div class="scroll"><table class="blocks stack" id="blocks-table"><thead><tr><th>Item</th><th>Status</th><th>Checks</th><th>Last verified</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="data-actions"><button type="button" class="btn" id="verify-all">Verify all</button></div>
+  </section>
+
+  <section aria-labelledby="h-pol" id="sec-policies" class="card">
+    <h2 id="h-pol">Policies</h2>
+    <p class="muted small lead">Ready-made rules for this computer. They only ever block AI, never whole websites or browsers, and each one switches off with one click. What they stop shows up under AI lockdowns below.</p>
+    <p class="small warn-text" id="pol-note" role="status"></p>
+    <div id="pol-list" class="pol-grid"></div>
+  </section>
+  <section aria-labelledby="h-changes" id="sec-changes" class="card">
+    <h2 id="h-changes">Change history</h2>
+    <p class="muted small lead">Who changed a rule, policy or sign-in setting, on which computer, and when. Last 30 days.</p>
+    <div id="changes-list"></div>
+  </section>
+  <section aria-labelledby="h-locks" id="sec-locks" class="card">
+    <h2 id="h-locks">AI lockdowns</h2>
+    <p class="muted small lead">Lock down AI for a company, an app, a browser, a website's tabs or a country: click any of them anywhere in Frogmouth and choose AI lockdown. Only AI is blocked; everything else keeps working.</p>
+    <div id="locks-list"></div>
+  </section>
+  <p class="empty" id="blocks-empty">Nothing is set to Block yet. On any AI service, app or tool, choose <b>Block</b> to get the steps, then come back here to check it worked.</p>
+
+  <section aria-labelledby="h-updates" id="updates" class="card">
+    <h2 id="h-updates">Updates <span class="pill" id="upd-pill"></span></h2>
+    <div class="setting">
+      <div><div class="label">Updates from Antlia</div><div class="muted small" id="upd-text">Checks Antlia's public releases page once a day. Only installs releases signed by Antlia. A check sends nothing about you.</div></div>
+      <div class="seg" role="group" aria-label="Updates" id="upd-mode">
+        <button type="button" data-mode="notify">Tell me</button>
+        <button type="button" data-mode="auto">Install</button>
+        <button type="button" data-mode="off">Off</button>
+      </div>
+    </div>
+    <div class="data-actions"><button type="button" class="btn" id="upd-check">Check now</button><button type="button" class="btn primary" id="upd-install" hidden></button></div>
+    <div class="msg" id="upd-msg" role="status"></div>
+    <h3 class="wn-title">What you can do now</h3>
+    <div class="wn-grid" id="wn-highlights"></div>
+    <details class="changelog" id="changelog-box"><summary>Every change, version by version</summary><div id="changelog"></div></details>
+  </section>
+
+  <section aria-labelledby="h-rights" id="sec-rights" class="card">
+    <h2 id="h-rights">What Frogmouth can see <span class="pill" id="tier-pill">checking…</span></h2>
+    <p class="muted small lead" id="tier-lead">Three levels. You choose; you can move up or back at any time.</p>
+    <div class="tiers" id="tiers"></div>
+    <div class="msg" id="tier-msg" role="status"></div>
+    <details class="never"><summary>What Frogmouth never does, at any level</summary><ul id="never"></ul></details>
+  </section>
+
+  <section aria-labelledby="h-data" id="sec-data" class="card">
+    <h2 id="h-data">Your data <span class="muted small" id="iid"></span></h2>
+    <p class="muted small lead">Everything Frogmouth keeps stays on this computer, in <code id="data-where"></code>. No name or email is ever asked for. Each delete gives you a signed receipt you can download as a PDF.</p>
+    <div class="data-grid" id="data-cats"></div>
+    <div class="data-actions">
+      <a class="btn" id="export" href="/api/data/export">Export all (JSON)</a>
+      <button type="button" class="btn" data-del="history">Delete history…</button>
+      <button type="button" class="btn" data-del="choices">Delete choices…</button>
+      <button type="button" class="btn danger" data-del="everything">Delete everything…</button>
+    </div>
+    <div class="setting rename">
+      <div><div class="label">This computer's name in Frogmouth</div><div class="muted small">Shown here and to your household hub. Leave empty to use the computer's own name.</div></div>
+      <form id="rename-form" class="inline"><input id="rename" type="text" maxlength="48" autocomplete="off" aria-label="Name for this computer"><button class="btn" type="submit">Save</button></form>
+    </div>
+    <div class="confirm" id="del-confirm" hidden role="dialog" aria-labelledby="del-title">
+      <strong id="del-title"></strong>
+      <p class="small" id="del-text"></p>
+      <div class="data-actions"><button type="button" class="btn danger" id="del-yes">Delete</button><button type="button" class="btn quiet" id="del-no">Cancel</button></div>
+    </div>
+    <div class="msg" id="data-msg" role="status"></div>
+    <details class="receipts" id="receipts-box"><summary>Receipts (<span id="receipt-count">0</span>)</summary><div id="receipts"></div></details>
+  </section>
+
+  <section aria-labelledby="h-sharing" id="sharing" class="card">
+    <h2 id="h-sharing">What's shared <span class="pill" id="share-state"></span></h2>
+    <p class="muted small lead">Everything that leaves this computer because of Frogmouth, and where it goes. <a href="/api/shared.pdf" id="shared-pdf">Download as a PDF</a></p>
+    <div class="dest" id="share-dests"></div>
+    <h3 class="sub-h">Sharing with Antlia <span class="muted small">optional, off unless you choose</span></h3>
+    <p class="muted small">Helps Antlia see how Frogmouth is used. Pick a level to see exactly what it would send. Nothing is sent yet: Antlia's collector isn't running, and this preview is so you can decide.</p>
+    <div class="levels" id="share-levels" role="radiogroup" aria-label="Sharing with Antlia"></div>
+    <pre class="preview" id="share-preview"></pre>
+    <div id="hub-erase"></div>
+  </section>
+
+
+  <section aria-labelledby="h-addon" id="sec-addon" class="card">
+    <h2 id="h-addon">Browser add-on <span class="pill" id="addon-pill"></span></h2>
+    <p class="muted small lead">Shows which tab and site talks to AI, and how much you paste or upload. It never reads what you type, and only talks to Frogmouth on this computer.</p>
+    <div id="addon-body"></div>
+  </section>
+
+  <section aria-labelledby="h-uploads" id="sec-uploads" class="card">
+    <h2 id="h-uploads">Big upload warnings</h2>
+    <div class="setting">
+      <div><div class="label">Warn me when something sends more than this to an AI service</div>
+        <div class="muted small" id="upl-note">Counts what each connection sends. On Linux this works at every level; on Mac and Windows it needs Full or the browser add-on. 0 turns it off.</div></div>
+      <div class="upl"><input type="number" id="upl-mb" min="0" max="1024" step="1" inputmode="decimal" aria-label="Megabytes"> <span>MB</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-mfa" id="sec-mfa" class="card">
+    <h2 id="h-mfa">Sign-in codes (MFA)</h2>
+    <p class="muted small lead">A code from an authenticator app on your phone, needed to open this dashboard. Required on a household hub.</p>
+    <div id="mfa-card"><p class="muted">Looking…</p></div>
+  </section>
+
+  <section aria-labelledby="h-feedback" id="feedback" class="card">
+    <h2 id="h-feedback">Feedback and help</h2>
+    <p class="muted small lead">Tell us what works, what doesn't, or what you'd like. Your version and system are added; nothing else. You see it all before it's sent.</p>
+    <div class="fb-form">
+      <div class="seg" role="group" aria-label="Kind of feedback" id="fb-kind">
+        <button type="button" data-kind="Something isn't right" aria-pressed="true">Something isn't right</button>
+        <button type="button" data-kind="Idea" aria-pressed="false">Idea</button>
+        <button type="button" data-kind="Question" aria-pressed="false">Question</button>
+        <button type="button" data-kind="Praise" aria-pressed="false">It's good</button>
+      </div>
+      <textarea id="fb-text" rows="4" maxlength="4000" aria-label="Your feedback" placeholder="What happened, or what would you like? Leave out names, emails and anything private."></textarea>
+      <div class="data-actions">
+        <button type="button" class="btn primary" id="fb-email">Send by email</button>
+        <button type="button" class="btn" id="fb-github">Send on GitHub</button>
+      </div>
+      <p class="small muted" id="fb-note">Email opens your own email app, so we'll see your email address. GitHub is public and needs a free account, but you stay anonymous apart from your GitHub name. Each note is also kept on this computer under Your data.</p>
+    </div>
+    <p class="small muted">Or use a GitHub form:</p>
+    <div class="data-actions">
+      <a class="btn" data-fb="bug.yml" href="#">Something isn't right</a>
+      <a class="btn" data-fb="feature.yml" href="#">Suggest an idea</a>
+      <a class="btn" data-fb="help.yml" href="#">Ask for help</a>
+    </div>
+  </section>
+
+  <div class="two" id="settings-two">
+    <section aria-labelledby="h-settings" id="sec-settings" class="card">
+      <h2 id="h-settings">Settings <span class="muted small">this computer</span></h2>
+      <div class="setting">
+        <div><div class="label">Theme</div><div class="muted small">Auto follows your computer's light or dark mode. Random picks a new scene and colour each time you open it.</div></div>
+        <div class="theme-seg">
+          <select data-theme-select aria-label="Theme">
+          <option value="auto">◐ Auto (match my computer)</option>
+          <option value="light">☀ Light</option>
+          <option value="dark">☾ Dark</option>
+          <option value="random">✦ Random</option>
+          </select>
+        </div>
+      </div>
+      <label class="setting toggle-row">
+        <div><div class="label">Start Frogmouth when I log in</div><div class="muted small">If this is off, open Frogmouth from your apps menu when you want it watching.</div></div>
+        <input type="checkbox" id="auto-service" class="switch">
+      </label>
+      <label class="setting toggle-row">
+        <div><div class="label">Show the icon in the taskbar at login</div><div class="muted small">The little frogmouth next to the clock (menu bar on a Mac). Frogmouth works without it.</div></div>
+        <input type="checkbox" id="auto-tray" class="switch">
+      </label>
+      <div class="setting" id="sensor-row">
+        <div><div class="label">Network sensor <span class="pill" id="sensor-pill">checking…</span></div>
+          <div class="muted small" id="sensor-text">Optional. Adds the exact name of every AI connection, calls from virtual machines and containers on this computer, and the model used in calls to self-hosted AI.</div></div>
+      </div>
+      <label class="setting toggle-row">
+        <div><div class="label">Count visits to AI websites</div><div class="muted small">Reads this computer's browser history for AI sites only, and keeps just the counts. Off unless you turn it on.</div></div>
+        <input type="checkbox" id="history" class="switch">
+      </label>
+    </section>
+
+    <section aria-labelledby="h-trouble" id="sec-trouble" class="card">
+      <h2 id="h-trouble">Troubleshooting <span class="muted small" id="trouble-for"></span></h2>
+      <p class="muted small lead">Uninstalled something? It drops off at the next scan and shows under "No longer found". AI services are history, so they stay for 24 hours unless you clear it.</p>
+      <div class="resets">
+        <div><button type="button" class="btn" data-reset="rescan">Rescan from scratch</button>
+          <p class="muted small">Only what's here right now comes back. Keeps history and settings.</p></div>
+        <div><button type="button" class="btn" data-reset="history">Clear history and logs</button>
+          <p class="muted small">Also clears service history, "No longer found" and logs. Keeps your choices.</p></div>
+        <div><button type="button" class="btn danger" data-reset="all">Reset Frogmouth</button>
+          <p class="muted small">Back to first-install settings. Household membership is kept.</p></div>
+      </div>
+      <div class="msg" id="reset-msg" role="status"></div>
+      <div class="jobs" id="jobs" hidden></div>
+    </section>
+  </div>
+
+  <footer class="muted small">
+    <span id="legend"><strong>Allow</strong> does nothing. <strong>Warn</strong> gives a desktop warning. <strong>Block</strong> shows how to block it (and turns MCP tools off directly), checks it worked, and keeps warning you if it still gets through.</span>
+    <span>Frogmouth · <span id="ver"></span></span>
+  </footer>
+</main>
+</body>
+</html>
