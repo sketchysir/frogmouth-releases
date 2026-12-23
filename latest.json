@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.15.3",
+  "version": "0.16.0",
   "released": "2026-12-23",
-  "file": "frogmouth-0.15.3.tar.gz",
-  "size": 699987,
-  "sha256": "51e87ecd2e94244f74dd75109f4acd9253c171ad5ea0a66a34e082e765e34831",
-  "notes": "### New\n- **What's changed, between any two versions.** After an update, Home lists every change since the version you had (New, Fixed or Changed, one line each). Under Updates, pick any From and To version to see the summary (how many new, fixed and changed) and click any line for the detail. Same in the online demo.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.15.3.tar.gz"
+  "file": "frogmouth-0.16.0.tar.gz",
+  "size": 703930,
+  "sha256": "26c74469676551480826c286b2635858b0fce0ea02b367019ef0232ce2043674",
+  "notes": "### New\n- **What's new and Events are buttons at the top**, each with a count of what you haven't seen. What's new is about the app: a short summary of what changed since the version you had, the headline features each with Take me there, and a link to every change in detail. Events is about your computers: new AI waiting for your OK, blocked attempts, big uploads, AI seen for the first time, jobs from the hub, and setting changes (grouped into one line), each with where to act.\n- **Home is uncluttered**: the big What's new card and change list are gone from it.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.16.0.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "1b260d28d85dac7ecc5cf57b088f5ec6583f95b8e84c37e656f5145562eb0a365c99f87bb4bbb6d2f6165ee7db707816756f88e4df812784426ee5567dd6a804"
+ "sig": "07c4ded3742cf0d98e71bf2bcc3698e75a0d1a570af63d0d3126d437fe4b96b1bab2bb67d2fc066e5b309e021b88077628ba3a09448caffa771691e1492a2e0f"
 }

@@ -2,6 +2,12 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.16.0 (23 Dec 2026)
+
+### New
+- **What's new and Events are buttons at the top**, each with a count of what you haven't seen. What's new is about the app: a short summary of what changed since the version you had, the headline features each with Take me there, and a link to every change in detail. Events is about your computers: new AI waiting for your OK, blocked attempts, big uploads, AI seen for the first time, jobs from the hub, and setting changes (grouped into one line), each with where to act.
+- **Home is uncluttered**: the big What's new card and change list are gone from it.
+
 ## 0.15.3 (23 Dec 2026)
 
 ### New

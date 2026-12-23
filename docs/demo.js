@@ -143,13 +143,14 @@
       return { ok: true };
     }
     if (path === "/api/settings") return { ok: true };
+    if (path === "/api/events") { const e = REC["/api/events"]; if (e) { e.unseen = 0; e.events.forEach((x) => { x.new = false; }); } return { ok: true }; }
     if (path === "/api/connectors") {
       if (body.action === "remove") { const s = REC["/api/connectors"]; s.connectors = s.connectors.filter((c) => c.id !== body.id); return s; }
       toast("DEMO: on a real hub this " + (body.action === "add" ? "connects with your admin key (kept only on the hub) and fetches usage straight away." : "fetches the latest from the company's admin API.") + " No keys are used in the demo.");
       return REC["/api/connectors"];
     }
     if (path === "/api/feedback") return { ok: true, note: body };
-    if (path === "/api/whatsnew") return { ok: true };
+    if (path === "/api/whatsnew") { if (REC["/api/whatsnew"]) REC["/api/whatsnew"].new = []; return { ok: true }; }
     toast("DEMO: nothing here is real, so that didn't change anything. Install Frogmouth to try it for real.");
     return { ok: true, demo: true, message: "Demo: nothing was changed." };
   }

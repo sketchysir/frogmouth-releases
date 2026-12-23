@@ -608,3 +608,17 @@ table.eff td:nth-child(8){min-width:150px}
 .chg-kind.k-new{color:var(--accent);border-color:var(--accent)}
 .chg-kind.k-fixed{color:var(--warn,#d89614);border-color:var(--warn,#d89614)}
 .chg-home{margin-top:10px;max-height:320px;overflow:auto;border-top:1px solid var(--border);padding-top:6px}
+
+/* What's new and Events: buttons at the top, short summaries on click */
+.tn-btn{position:relative}
+.tn-n{display:inline-block;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:var(--danger);color:#fff;font-size:11px;font-weight:700;text-align:center;padding:0 5px;margin-left:4px}
+.tn-panel{position:fixed;top:calc(var(--topbar-h,70px) + 6px);right:16px;width:min(460px,94vw);max-height:76vh;overflow:auto;z-index:150;background:var(--surface);border:1px solid var(--border-strong);border-radius:14px;padding:14px 16px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.tn-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tn-head h3{margin:0}
+.tn-list{display:flex;flex-direction:column;gap:2px;margin:8px 0}
+.tn-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid var(--border)}
+.tn-row.unseen{background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:8px}
+.tn-t{font-size:14px;min-width:0}
+.tn-row .btn{flex:none}
+.tn-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.chg-kind.k-blocked,.chg-kind.k-upload{color:var(--danger);border-color:var(--danger)}

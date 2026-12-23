@@ -293,35 +293,7 @@ async function renderHome() {
   charge.appendChild(un);
   charge.appendChild(el("p", "muted small", "Frogmouth never asks for your name or email, never reads what you say to AI, and never blocks or changes your network traffic by itself."));
 
-  // What's new since your last look: features, not a list of changes
-  let wn = null;
-  try {
-    const w = await api("/api/whatsnew");
-    if (w.new && w.new.length) {
-      wn = el("div", "card whatsnew");
-      const h = el("div", "wn-head");
-      h.append(el("h2", "", "What's new in v" + w.version));
-      const ok = el("button", "btn quiet", "Got it");
-      ok.addEventListener("click", async () => { await api("/api/whatsnew", { action: "seen" }); wn.remove(); });
-      h.appendChild(ok);
-      wn.appendChild(h);
-      const grid = el("div", "wn-grid");
-      for (const f of w.new.slice(0, 6)) grid.appendChild(featureCard(f));
-      wn.appendChild(grid);
-      if (w.from && w.from !== w.version) {
-        // Every change since the version you had, in one short list (titles; details under Updates)
-        try {
-          if (typeof changeData === "undefined" || !changeData) changeData = await api("/api/changelog");
-          const sumBox = el("div", "chg-home");
-          wn.appendChild(sumBox);
-          renderChanges(sumBox, w.from, w.version, true);
-          const all = el("a", "small", "See every change in detail ›");
-          all.href = "#updates";
-          wn.appendChild(all);
-        } catch (e) { /* not essential */ }
-      }
-    }
-  } catch (e) { /* not essential */ }
+  let wn = null;   // What's new lives behind the button at the top now, so Home stays uncluttered
 
   // The one-page report
   const rep = el("div", "card report-row");

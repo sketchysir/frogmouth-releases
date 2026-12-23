@@ -23,6 +23,7 @@
 <script src="mfa.js" defer></script>
 <script src="reports.js" defer></script>
 <script src="connectors.js" defer></script>
+<script src="topnews.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -55,6 +56,8 @@
       </label>
       <a class="share-pill" id="share-pill" href="#sharing" title="What leaves this computer">Sharing: …</a>
       <span class="muted small lastscan" id="lastscan">Starting up…</span>
+      <button type="button" id="tn-new" class="btn tn-btn" aria-haspopup="dialog">What's new <span class="tn-n" id="tn-new-n" hidden></span></button>
+      <button type="button" id="tn-ev" class="btn tn-btn" aria-haspopup="dialog">Events <span class="tn-n" id="tn-ev-n" hidden></span></button>
       <button type="button" id="scan" class="btn">Scan now</button>
       <label class="theme-pick"><span class="sr-only">Language</span>
         <select id="lang-select" aria-label="Language" translate="no" title="Language (other than English: translated by machine, tell us if anything reads oddly)"></select>
