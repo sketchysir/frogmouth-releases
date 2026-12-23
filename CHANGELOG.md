@@ -2,6 +2,20 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.7.2 (23 Dec 2026)
+
+### Fixed
+- **Frogmouth looks after itself.** If the background watcher stops, the icon restarts it on its own, on Linux, Mac and Windows. Only if that fails twice does it tell you, with the reason.
+- **On a Mac, an update could leave the watcher stuck** ("Not running", launchd exit 78). Frogmouth now reloads it from scratch, and if macOS still won't start it, starts it directly and tells you which setting to check.
+- Opening Frogmouth when it's stopped starts it first, instead of doing nothing.
+- When an update check couldn't reach GitHub, it said "No new version yet". It now says "Couldn't check. Are you online?".
+
+### New
+- **Fix Frogmouth…** in the icon's menu, and `frogmouth doctor`: checks the watcher, start-at-login, the icon and updates, fixes what's wrong, and shows what it found.
+- **Start / Restart and Check for updates do the lot**: restart anything that's stopped, then check for a newer signed version. Every install and update ends with the same check, so it confirms it's running.
+- **Check for updates installs straight away** when the update is signed by Antlia (no extra question), then restarts everything. An unsigned file in Downloads still asks first.
+- Every start also checks for updates straight away, not only once a day.
+
 ## 0.7.1 (23 Dec 2026)
 
 ### Fixed
