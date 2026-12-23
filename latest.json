@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.16.0",
+  "version": "0.16.1",
   "released": "2026-12-23",
-  "file": "frogmouth-0.16.0.tar.gz",
-  "size": 703930,
-  "sha256": "26c74469676551480826c286b2635858b0fce0ea02b367019ef0232ce2043674",
-  "notes": "### New\n- **What's new and Events are buttons at the top**, each with a count of what you haven't seen. What's new is about the app: a short summary of what changed since the version you had, the headline features each with Take me there, and a link to every change in detail. Events is about your computers: new AI waiting for your OK, blocked attempts, big uploads, AI seen for the first time, jobs from the hub, and setting changes (grouped into one line), each with where to act.\n- **Home is uncluttered**: the big What's new card and change list are gone from it.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.16.0.tar.gz"
+  "file": "frogmouth-0.16.1.tar.gz",
+  "size": 705113,
+  "sha256": "4dbf8ecd3e58ce2bb0c9229f012d71c899bcf53a4352a60324fc910b60580716",
+  "notes": "### Fixed\n- **\"Update not installed: HTTP Error 404\".** Each release removed the previous package from GitHub, but GitHub caches the version list for a few minutes, so a computer could be told about a version whose file had just gone. Now the last few versions stay available, Frogmouth reads the version list fresh (skipping GitHub's cache), and if a download ever comes back missing it looks again and installs the newest signed version instead of failing. The same goes for every way of updating: the dashboard, the taskbar on Linux, Mac and Windows, `frogmouth update`, the hub, the one-line installer and the sensor's self-update.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.16.1.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "07c4ded3742cf0d98e71bf2bcc3698e75a0d1a570af63d0d3126d437fe4b96b1bab2bb67d2fc066e5b309e021b88077628ba3a09448caffa771691e1492a2e0f"
+ "sig": "3bce437e84267ca8ecded5e40d06600d48620e87a3ca9dcab034f646d3320bd1874181b114f482faa38d7a3939c8a279faa7ff9c5f78a1ba9b5ba28ad126640f"
 }

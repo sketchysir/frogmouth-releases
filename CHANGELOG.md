@@ -2,6 +2,11 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.16.1 (23 Dec 2026)
+
+### Fixed
+- **"Update not installed: HTTP Error 404".** Each release removed the previous package from GitHub, but GitHub caches the version list for a few minutes, so a computer could be told about a version whose file had just gone. Now the last few versions stay available, Frogmouth reads the version list fresh (skipping GitHub's cache), and if a download ever comes back missing it looks again and installs the newest signed version instead of failing. The same goes for every way of updating: the dashboard, the taskbar on Linux, Mac and Windows, `frogmouth update`, the hub, the one-line installer and the sensor's self-update.
+
 ## 0.16.0 (23 Dec 2026)
 
 ### New

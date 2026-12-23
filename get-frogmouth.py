@@ -208,10 +208,11 @@ def https_fetch(url, limit):
     return data
 
 
-def fetch_release(fetch=https_fetch):
+def fetch_release(fetch=https_fetch, _again=True):
     """Download and check the latest release. Returns (manifest, package bytes) or raises."""
     try:
-        doc = json.loads(fetch(MANIFEST_URL, MAX_MANIFEST))
+        # GitHub caches the file briefly; a unique query string gets the current one
+        doc = json.loads(fetch(MANIFEST_URL + "?t=" + str(int(time.time())), MAX_MANIFEST))
     except urllib.error.HTTPError as e:
         if e.code == 404:
             raise SystemExit("No Frogmouth release has been published yet. Try again later.")
@@ -222,7 +223,13 @@ def fetch_release(fetch=https_fetch):
     url = m.get("url") or ""
     if not url.startswith(("https://raw.githubusercontent.com/" + REPO + "/", "https://github.com/" + REPO + "/")):
         raise SystemExit("STOPPED: the release points somewhere other than Antlia's releases page.")
-    data = fetch(url, MAX_PACKAGE)
+    try:
+        data = fetch(url, MAX_PACKAGE)
+    except urllib.error.HTTPError as e:
+        if e.code == 404 and _again:   # a newer release replaced it a moment ago: look once more
+            time.sleep(3)
+            return fetch_release(fetch, _again=False)
+        raise
     if len(data) != m["size"] or hashlib.sha256(data).hexdigest() != m["sha256"]:
         raise SystemExit("STOPPED: the download doesn't match Antlia's signed fingerprint. Nothing was installed.")
     return m, data
