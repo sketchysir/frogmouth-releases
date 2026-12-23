@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "released": "2026-12-23",
-  "file": "frogmouth-0.7.2.tar.gz",
-  "size": 552956,
-  "sha256": "fdc12ae55efc901d88a2b783001c1080b58e9553388e91b80a52489e2f206bca",
-  "notes": "### Fixed\n- **Frogmouth looks after itself.** If the background watcher stops, the icon restarts it on its own, on Linux, Mac and Windows. Only if that fails twice does it tell you, with the reason.\n- **On a Mac, an update could leave the watcher stuck** (\"Not running\", launchd exit 78). Frogmouth now reloads it from scratch, and if macOS still won't start it, starts it directly and tells you which setting to check.\n- Opening Frogmouth when it's stopped starts it first, instead of doing nothing.\n- When an update check couldn't reach GitHub, it said \"No new version yet\". It now says \"Couldn't check. Are you online?\".\n\n### New\n- **Fix Frogmouth\u2026** in the icon's menu, and `frogmouth doctor`: checks the watcher, start-at-login, the icon and updates, fixes what's wrong, and shows what it found.\n- **Start / Restart and Check for updates do the lot**: restart anything that's stopped, then check for a newer signed version. Every install and update ends with the same check, so it confirms it's running.\n- **Check for updates installs straight away** when the update is signed by Antlia (no extra question), then restarts everything. An unsigned file in Downloads still asks first.\n- Every start also checks for updates straight away, not only once a day.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.7.2.tar.gz"
+  "file": "frogmouth-0.7.3.tar.gz",
+  "size": 553784,
+  "sha256": "ddbf27a02d42595347906603e42b1f29a6cd15a97100dd2a82f755624fc3915c",
+  "notes": "### Fixed\n- **Macs with Python from python.org** couldn't install or check for updates (\"CERTIFICATE_VERIFY_FAILED\"), because that Python has no certificates until you run its \"Install Certificates\" step. Frogmouth now uses the Mac's own built-in certificates instead, with the same full checks. Full uses them too.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.7.3.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "25855d82adc7188b38ac81b556985bf6e11160d9492860f3f0549fb563457de80ace4291618f81909ada3770f39de430ac07070bcb6cad723e1d3f4e7138c501"
+ "sig": "7df7b57abd2d2e12a3a51304bc3e7f588685934948146e2a153f4fb0594b13eaf36355a8f87bd264593e1756b2a75b59d1f1f0cb90f29365bdd884adb713cb0f"
 }

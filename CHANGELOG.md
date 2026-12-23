@@ -2,6 +2,11 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.7.3 (23 Dec 2026)
+
+### Fixed
+- **Macs with Python from python.org** couldn't install or check for updates ("CERTIFICATE_VERIFY_FAILED"), because that Python has no certificates until you run its "Install Certificates" step. Frogmouth now uses the Mac's own built-in certificates instead, with the same full checks. Full uses them too.
+
 ## 0.7.2 (23 Dec 2026)
 
 ### Fixed

@@ -17,6 +17,7 @@ import json
 import os
 import platform
 import shutil
+import ssl
 import subprocess
 import sys
 import tarfile
@@ -166,10 +167,36 @@ class _HTTPSOnly(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
+def system_tls_context():
+    """A TLS context that trusts this computer's own certificates. Python from python.org on a Mac
+    ships without any until you run its "Install Certificates" step, so fall back to the Mac's
+    built-in root certificates (still full verification, just a different list of who to trust)."""
+    ctx = ssl.create_default_context()
+    if sys.platform != "darwin":
+        return ctx
+    if ctx.cert_store_stats().get("x509_ca", 0) == 0:
+        try:
+            import certifi   # if it happens to be installed
+            ctx.load_verify_locations(certifi.where())
+            return ctx
+        except ImportError:
+            pass
+        pem = ""
+        for kc in ("/System/Library/Keychains/SystemRootCertificates.keychain", "/Library/Keychains/System.keychain"):
+            try:
+                pem += subprocess.run(["/usr/bin/security", "find-certificate", "-a", "-p", kc],
+                                      capture_output=True, text=True, timeout=20).stdout
+            except (OSError, subprocess.SubprocessError):
+                pass
+        if pem:
+            ctx.load_verify_locations(cadata=pem)
+    return ctx
+
+
 def https_fetch(url, limit):
     if not url.startswith("https://"):
         raise ValueError("only HTTPS downloads are allowed")
-    opener = urllib.request.build_opener(_HTTPSOnly)
+    opener = urllib.request.build_opener(_HTTPSOnly, urllib.request.HTTPSHandler(context=system_tls_context()))
     req = urllib.request.Request(url, headers={"User-Agent": "get-frogmouth"})
     with opener.open(req, timeout=60) as r:
         data = r.read(limit + 1)
