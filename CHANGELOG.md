@@ -2,6 +2,11 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.6.6 (23 Dec 2026)
+
+### Fixed
+- **"Up to date" when it couldn't check.** If the releases page couldn't be reached, or had no releases yet, Check for updates said you were up to date. It now says what actually happened ("Couldn't find any releases on Frogmouth's releases page yet", or "Couldn't reach…"), in the tray, the menu bar, the dashboard and `frogmouth update`.
+
 ## 0.6.5 (23 Dec 2026)
 
 ### New
