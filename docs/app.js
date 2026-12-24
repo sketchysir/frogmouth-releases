@@ -10,7 +10,7 @@ let themePref = "auto";
 function applyTheme(pref, save) {
   themePref = THEMES.includes(pref) ? pref : "auto";
   const enterprise = themePref === "enterprise";
-  const dark = themePref === "dark" || ((themePref === "auto" || enterprise) && darkQuery && darkQuery.matches) ||
+  const dark = themePref === "dark" || enterprise || (themePref === "auto" && darkQuery && darkQuery.matches) ||
     (themePref === "random" && Math.random() < 0.5);
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   if (enterprise) document.documentElement.dataset.chrome = "enterprise";

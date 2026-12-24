@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.22.0",
+  "version": "0.23.0",
   "released": "2026-12-24",
-  "file": "frogmouth-0.22.0.tar.gz",
-  "size": 735672,
-  "sha256": "529924a7597aebc4c6f4b53a8749d4f2dde4b64ed176bca91754cd6300afb4ff",
-  "notes": "### New\n- **Move or back up a hub.** `frogmouth hub-backup` saves the hub's identity, its TLS certificate and the member list, to an encrypted file (AES-256 via openssl, with a passphrase you choose). On a new computer, `frogmouth hub-restore <file>` rebuilds the hub with the SAME certificate fingerprint, so every member reconnects on its own with no re-joining. The backup holds the hub's private key and member tokens, so it's always encrypted; it does not include your AI history or conversations. There's a \"Move or back up this hub\" foldout on the Computers page with the steps. And if a hub is ever lost with no backup, members still aren't stuck: each can leave and join a fresh hub with a new code.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.22.0.tar.gz"
+  "file": "frogmouth-0.23.0.tar.gz",
+  "size": 740520,
+  "sha256": "14ad6e9b05413808b171bf1163519b2ceb8098e9da14b6f9393ab1b86e03d7bf",
+  "notes": "### New\n- **Admin overview, rebuilt as a security dashboard.** Instead of a table and a long country list with dead space, the hub overview is now a tiled set of panels: an **AI data flow** diagram (program \u2192 AI service \u2192 country), **AI calls over time**, **by AI company** and **by kind** donuts, **top programs** and **top people** bars, the fleet status table and a compact world map. It's rich even on a single computer, because the charts come from AI activity, not fleet size.\n- **Enterprise theme is now a dark security console** (a bit edgy, still clean): deep dark background, cyan-teal accent with a restrained glow, monospace figures, accent-barred alert tiles. Pick \"Enterprise (dark console)\" under Theme. The scenic and light themes are unchanged.\n- **New logo.** A cleaner, geometric frogmouth mark (a night watcher: brow, two eyes, beak) that uses the theme's accent, so it sits right in both the corporate dark console and the consumer themes. Placeholder for now; easy to swap.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.23.0.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "34764147f03757dfa833cd15c2aade7c35ecd592f6b2dfb5952fb651cf5e7000514ef0ca471c1d0b33a5625a372622040f5edac0a7446117367c956f8e11f00b"
+ "sig": "cd60715b86ea9d216d82b1f438db3e666e4a484f17463a8d6d56d12c19b77c0b1c26247c99b38168c66b3ed5dfc160847e4395bf7421e90c6040428e50eab600"
 }

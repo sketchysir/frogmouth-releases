@@ -741,16 +741,33 @@ table.fmt-table tr.open td.fmt-sticky,table.fmt-table tr.fmt-click:hover td.fmt-
 .charge-fold summary{cursor:pointer;color:var(--muted);font-weight:600}
 .charge-fold-inner{margin-top:12px;display:flex;flex-direction:column;gap:16px}
 
-/* ---- Enterprise chrome: flat, neutral, dense; no decorative scene (brand accent kept) ---- */
-[data-chrome="enterprise"]{--radius:8px}
+/* ---- Enterprise chrome: dark security console, a little edgy (Kodachi-ish), still clean ---- */
+[data-chrome="enterprise"]{
+  --radius:8px;
+  --bg:#0A0F14; --surface:#0F1620; --surface-2:#121C25; --border:#1E2C34; --border-strong:#2B3E48;
+  --text:#D6E0E6; --muted:#7D909A; --accent:#2DD4BF; --on-accent:#04140F;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
+}
 [data-chrome="enterprise"] .scene{display:none}
 [data-chrome="enterprise"] main.wrap{padding-top:14px}
-[data-chrome="enterprise"] .card{border-radius:10px;box-shadow:none;border:1px solid var(--border)}
-[data-chrome="enterprise"] header{border-bottom:1px solid var(--border-strong)}
+[data-chrome="enterprise"] .card{border-radius:10px;box-shadow:none;border:1px solid var(--border);background:var(--surface)}
+[data-chrome="enterprise"] header{border-bottom:1px solid var(--border-strong);background:linear-gradient(180deg,#0C131A,#0A0F14)}
 [data-chrome="enterprise"] .banner{background:var(--surface-2);border:1px solid var(--border);border-radius:8px}
-[data-chrome="enterprise"] .atile,[data-chrome="enterprise"] .fmt-scroll{border-radius:8px}
-[data-chrome="enterprise"] .brand .logo{filter:saturate(.4)}
+[data-chrome="enterprise"] .fmt-scroll,[data-chrome="enterprise"] .atile{border-radius:8px}
 [data-chrome="enterprise"] h2{font-size:17px}
+/* techy monospace numbers + a restrained cyan glow on the things that matter */
+[data-chrome="enterprise"] .atile-n,[data-chrome="enterprise"] .dv-donut-mid b,[data-chrome="enterprise"] .nn,
+[data-chrome="enterprise"] .ver-pill,[data-chrome="enterprise"] .fmt-table td.n,[data-chrome="enterprise"] .dv-bar-v{font-family:var(--mono)}
+[data-chrome="enterprise"] .atile{background:linear-gradient(180deg,var(--surface-2),var(--surface));position:relative;overflow:hidden}
+[data-chrome="enterprise"] .atile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);opacity:.5}
+[data-chrome="enterprise"] .atile.bad::before{background:var(--danger);opacity:.8}
+[data-chrome="enterprise"] .atile.warn::before{background:var(--warn);opacity:.8}
+[data-chrome="enterprise"] .atile:hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 18px -6px var(--accent)}
+[data-chrome="enterprise"] .ptab.on,[data-chrome="enterprise"] .ptab[aria-current="page"]{box-shadow:inset 2px 0 0 var(--accent)}
+[data-chrome="enterprise"] .logo-eye{filter:drop-shadow(0 0 3px var(--accent))}
+[data-chrome="enterprise"] .brand .name{letter-spacing:.02em}
+[data-chrome="enterprise"] .dv-trend-line{filter:drop-shadow(0 0 4px var(--accent))}
+[data-chrome="enterprise"] .admin-env,[data-chrome="enterprise"] .dv-pt,[data-chrome="enterprise"] .admin-h3{font-family:var(--mono);font-size:11px}
 
 /* Connectors: honest "other services" console cards */
 .con-more{margin-top:14px;border-top:1px solid var(--border);padding-top:10px}
@@ -764,3 +781,38 @@ table.fmt-table tr.open td.fmt-sticky,table.fmt-table tr.fmt-click:hover td.fmt-
 .hub-backup{margin-top:14px;border-top:1px solid var(--border);padding-top:10px}
 .hub-backup summary{cursor:pointer;color:var(--accent);font-weight:600}
 .hub-backup .cmd{margin:4px 0}
+
+/* ---- Enterprise dashboard viz (admin overview) ---- */
+.dv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:18px 0 4px;align-items:start}
+.dv-panel{border:1px solid var(--border);border-radius:10px;background:var(--surface-2);padding:12px 14px;display:flex;flex-direction:column;min-width:0}
+.dv-panel.dv-wide{grid-column:1/-1}
+@media(min-width:1100px){.dv-panel.dv-wide{grid-column:span 2}.dv-grid{grid-template-columns:repeat(2,1fr)}}
+.dv-ph{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.dv-pt{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0}
+.dv-donut-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.dv-donut-wrap{position:relative;width:132px;height:132px;flex:0 0 auto}
+.dv-donut{width:132px;height:132px}
+.dv-donut-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.dv-donut-mid b{font-size:22px;line-height:1}
+.dv-legend{display:flex;flex-direction:column;gap:1px;flex:1;min-width:150px}
+.dv-leg{all:unset;display:flex;align-items:center;gap:8px;padding:3px 4px;border-radius:6px;cursor:default}
+button.dv-leg{cursor:pointer}button.dv-leg:hover{background:var(--surface)}
+.dv-dot{width:10px;height:10px;border-radius:3px;flex:0 0 auto}
+.dv-leg-n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.dv-bars{display:flex;flex-direction:column;gap:6px}
+.dv-bar-row{all:unset;display:grid;grid-template-columns:40% 1fr auto;align-items:center;gap:8px;cursor:default}
+button.dv-bar-row{cursor:pointer}button.dv-bar-row:hover .dv-bar-l{color:var(--accent)}
+.dv-bar-l{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dv-bar-t{height:14px;background:var(--border);border-radius:4px;overflow:hidden}
+.dv-bar-f{display:block;height:100%;border-radius:4px}
+.dv-bar-v{color:var(--muted);font-variant-numeric:tabular-nums;min-width:28px;text-align:right}
+.dv-trend{width:100%;height:150px}
+.dv-trend-area{fill:var(--accent);opacity:.12}
+.dv-trend-line{fill:none;stroke:var(--accent);stroke-width:2}
+.dv-trend-x,.dv-trend-max{fill:var(--muted);font-size:10px}
+.dv-sankey{width:100%;height:auto}
+.dv-sk-label{fill:var(--text);font-size:10px}
+.dv-sk-head{fill:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.dv-ribbon{transition:stroke-opacity .12s}.dv-ribbon:hover{stroke-opacity:.6}
+.dv-mapwrap{max-height:460px;overflow:auto}
+.dv-mapwrap .clist{max-height:none}

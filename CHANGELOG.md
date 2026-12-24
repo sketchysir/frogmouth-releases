@@ -2,7 +2,14 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
-## 0.22.0 (24 Dec 2026)
+## 0.23.0 (24 Dec 2026)
+
+### New
+- **Admin overview, rebuilt as a security dashboard.** Instead of a table and a long country list with dead space, the hub overview is now a tiled set of panels: an **AI data flow** diagram (program → AI service → country), **AI calls over time**, **by AI company** and **by kind** donuts, **top programs** and **top people** bars, the fleet status table and a compact world map. It's rich even on a single computer, because the charts come from AI activity, not fleet size.
+- **Enterprise theme is now a dark security console** (a bit edgy, still clean): deep dark background, cyan-teal accent with a restrained glow, monospace figures, accent-barred alert tiles. Pick "Enterprise (dark console)" under Theme. The scenic and light themes are unchanged.
+- **New logo.** A cleaner, geometric frogmouth mark (a night watcher: brow, two eyes, beak) that uses the theme's accent, so it sits right in both the corporate dark console and the consumer themes. Placeholder for now; easy to swap.
+
+## 0.22.0 (24 Dec 2026)## 0.22.0 (24 Dec 2026)
 
 ### New
 - **Move or back up a hub.** `frogmouth hub-backup` saves the hub's identity, its TLS certificate and the member list, to an encrypted file (AES-256 via openssl, with a passphrase you choose). On a new computer, `frogmouth hub-restore <file>` rebuilds the hub with the SAME certificate fingerprint, so every member reconnects on its own with no re-joining. The backup holds the hub's private key and member tokens, so it's always encrypted; it does not include your AI history or conversations. There's a "Move or back up this hub" foldout on the Computers page with the steps. And if a hub is ever lost with no backup, members still aren't stuck: each can leave and join a fresh hub with a new code.
