@@ -325,6 +325,11 @@ async function renderHome() {
   } else {
     box.replaceChildren(...[head, wn, pc, quick, nums, who, rep, charge].filter(Boolean));
   }
+
+  // The admin dashboard carries its own "Where AI data went" map, so hide the
+  // standalone overview map on a hub to avoid showing two maps.
+  const ovSec = document.getElementById("ov");
+  if (ovSec) ovSec.style.display = admin ? "none" : "";
 }
 
 document.addEventListener("DOMContentLoaded", () => {

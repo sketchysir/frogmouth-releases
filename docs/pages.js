@@ -41,6 +41,9 @@ function showPage(id, anchor) {
   }
   const want = "#" + (anchor || id);
   if (location.hash !== want) history.replaceState(null, "", want);
+  // Re-run the Home render so hub-only adjustments (e.g. hiding the duplicate
+  // map) apply immediately instead of flashing until the next refresh tick.
+  if (id === "overview" && typeof renderHome === "function") renderHome();
 }
 
 function setTabCount(id, text, warn) {

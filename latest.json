@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.24.0",
+  "version": "0.24.1",
   "released": "2026-12-24",
-  "file": "frogmouth-0.24.0.tar.gz",
-  "size": 742585,
-  "sha256": "cb9781f631b7bf8fb6cae755038078ef57488ab244a514d04b0bd02ced7a265c",
-  "notes": "### New\n- **Sidebar redesign.** A workspace card at the top (the logo and the computer/hub name), an icon beside every item, the See / Control / Manage groups with their counts, and **Settings and Help & feedback pinned at the bottom** \u2014 the usual shape of an enterprise console.\n- **Tidier top bar.** One clean row instead of a wrapped, cluttered block: the page name on the left, and compact controls on the right (the brand moved into the sidebar on wider screens, and the scan line is shorter with the detail on hover).",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.24.0.tar.gz"
+  "file": "frogmouth-0.24.1.tar.gz",
+  "size": 1039062,
+  "sha256": "43a69daf21d1c678888726539d44d8a9974979d55272db0d85659e81f7298366",
+  "notes": "### Fixed\n- The hub Home page was showing **two world maps** (the admin dashboard's own \"Where AI data went\" map plus the older standalone one). The duplicate standalone map is now hidden on a hub, so Home shows a single map.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.24.1.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "45774bb609de2f5ee4c6db514eb99d331340181516e183927684aabc5f295492416620a42edb8a95091376e152620b21f172571e74a979d980b8ce42f9036d0b"
+ "sig": "5ee98141c90908646f8dd6650fa32c342807eb95a447517d385792170ac062858177d22453038bc4ac67f00bdcd8b0a39084f0209438ecf656206a937e18760c"
 }
