@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "released": "2026-12-24",
-  "file": "frogmouth-0.19.0.tar.gz",
-  "size": 727267,
-  "sha256": "9f5c455d625f74d5adf999a566f8a28c330cb4069a4840113f578aa718220683",
-  "notes": "### New\n- **Add your own AI.** On Policies, under Approved AI only, you can now register a self-hosted model or a third-party service Frogmouth doesn't know, by name and domain (e.g. \"Our internal LLM\" \u2192 llm.mycompany.com, *.myai.io). From then on Frogmouth detects and names it in activity, and you can approve or block it like any built-in service. Add a country and the \"Keep AI in these countries\" filter covers it too. Your own entries are listed with a Remove, and they're kept on each computer (set them on others from the hub with \"Set on other computers\").\n- **MFA: moving phones and lost codes.** From the dashboard you can now set up a new phone (the old one stops working), and generate a fresh set of recovery codes. Turning sign-in codes off now accepts a recovery code as well as a live app code, so a lost phone no longer means a terminal reset. (The terminal `frogmouth mfa reset` is still there as the last-resort break-glass.)\n\n### Changed\n- The browser add-on card now says plainly it's per-computer: install it in each browser on each machine you run Frogmouth on; it pairs with that machine only and nothing syncs between them.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.19.0.tar.gz"
+  "file": "frogmouth-0.20.0.tar.gz",
+  "size": 729977,
+  "sha256": "acc952a685d32cacb49e9ea977ea0f7168dfdb3e5c6767d9e820e50301864e9c",
+  "notes": "### New\n- **Admin overview (hub).** On a hub, Home now opens as an enterprise dashboard: alert tiles across the whole fleet (computers, how many need attention, new AI to review, AI services active today, how many are behind on updates), a compact computers status table, and the world map of where your AI data went. The personal \"you're in charge\" controls fold into a \"Personal controls for this computer\" section below, so Home reads as an admin console, not a single-PC page.\n- **Enterprise theme.** A new flat, neutral look in the Theme menu: no decorative scene, flatter cards, tighter chrome. Keeps the brand accent. Good for a corporate rollout or a shoulder-surf-proof console; the scenic themes are still there for home users.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.20.0.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "37055e724b7c93ec6590b2c2a9458ea5f0c69e7073b0d4848334b0e987f3012beda023100fbbd32a2c8443f9ddbc377077e7704b79dc5e89663cb1139352f509"
+ "sig": "b22288d131156459f178af4817a16fb7524c82b67139d7d97f116bb9edec299d3b33f1daf0c0ecf56a7ff83644e41819dff3964fe5081558ebcc6842ab56f60a"
 }

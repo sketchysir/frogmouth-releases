@@ -718,3 +718,36 @@ table.fmt-table tr.open td.fmt-sticky,table.fmt-table tr.fmt-click:hover td.fmt-
 .pol-add-form{display:flex;flex-direction:column;gap:8px;margin:10px 0 4px;align-items:stretch}
 .pol-add-form input{flex:0 0 auto;height:38px;box-sizing:border-box;padding:0 10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--text);font-size:14px}
 .pol-add-form .btn{align-self:flex-start}
+
+/* ---- Admin overview (hub front page) ---- */
+.card.admin{padding-top:16px}
+.admin-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.admin-env{color:var(--muted);font-size:13px}
+.admin-h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px}
+.atiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.atile{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);transition:border-color .12s,transform .06s}
+.atile:hover{border-color:var(--accent)}
+.atile:active{transform:translateY(1px)}
+.atile:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.atile-n{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.05}
+.atile-l{font-weight:600;font-size:14px}
+.atile-s{color:var(--muted)}
+.atile.bad{background:color-mix(in srgb,var(--danger) 12%,var(--surface-2));border-color:color-mix(in srgb,var(--danger) 40%,var(--border))}
+.atile.bad .atile-n{color:var(--danger)}
+.atile.warn{background:color-mix(in srgb,var(--warn) 12%,var(--surface-2));border-color:color-mix(in srgb,var(--warn) 35%,var(--border))}
+.atile.ok .atile-n{color:var(--ok,#2fbf5b)}
+.admin-cols{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:1100px){.admin-cols{grid-template-columns:1.1fr .9fr}}
+.charge-fold summary{cursor:pointer;color:var(--muted);font-weight:600}
+.charge-fold-inner{margin-top:12px;display:flex;flex-direction:column;gap:16px}
+
+/* ---- Enterprise chrome: flat, neutral, dense; no decorative scene (brand accent kept) ---- */
+[data-chrome="enterprise"]{--radius:8px}
+[data-chrome="enterprise"] .scene{display:none}
+[data-chrome="enterprise"] main.wrap{padding-top:14px}
+[data-chrome="enterprise"] .card{border-radius:10px;box-shadow:none;border:1px solid var(--border)}
+[data-chrome="enterprise"] header{border-bottom:1px solid var(--border-strong)}
+[data-chrome="enterprise"] .banner{background:var(--surface-2);border:1px solid var(--border);border-radius:8px}
+[data-chrome="enterprise"] .atile,[data-chrome="enterprise"] .fmt-scroll{border-radius:8px}
+[data-chrome="enterprise"] .brand .logo{filter:saturate(.4)}
+[data-chrome="enterprise"] h2{font-size:17px}

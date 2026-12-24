@@ -2,6 +2,12 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.20.0 (24 Dec 2026)
+
+### New
+- **Admin overview (hub).** On a hub, Home now opens as an enterprise dashboard: alert tiles across the whole fleet (computers, how many need attention, new AI to review, AI services active today, how many are behind on updates), a compact computers status table, and the world map of where your AI data went. The personal "you're in charge" controls fold into a "Personal controls for this computer" section below, so Home reads as an admin console, not a single-PC page.
+- **Enterprise theme.** A new flat, neutral look in the Theme menu: no decorative scene, flatter cards, tighter chrome. Keeps the brand accent. Good for a corporate rollout or a shoulder-surf-proof console; the scenic themes are still there for home users.
+
 ## 0.19.0 (24 Dec 2026)
 
 ### New

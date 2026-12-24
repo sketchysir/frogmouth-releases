@@ -295,6 +295,14 @@ async function renderHome() {
 
   let wn = null;   // What's new lives behind the button at the top now, so Home stays uncluttered
 
+  // Admin overview: on a hub, lead with the fleet dashboard
+  let admin = null;
+  if (s.is_hub && typeof adminDash === "function") {
+    let hh = {};
+    try { hh = await api("/api/household"); } catch (e) { /* show what we can */ }
+    admin = adminDash(s, hh, events);
+  }
+
   // The one-page report
   const rep = el("div", "card report-row");
   rep.append(el("div", "", ""));
@@ -304,7 +312,19 @@ async function renderHome() {
   dl.href = "/api/report.pdf" + (typeof current !== "undefined" && current !== "this" ? "?device=" + encodeURIComponent(current) : "");
   rep.appendChild(dl);
 
-  box.replaceChildren(...[head, wn, pc, quick, nums, who, rep, charge].filter(Boolean));
+  // On a hub, admin overview leads; the personal controls fold into a details so Home stays an admin view
+  let personal = charge;
+  if (admin) {
+    const det = el("details", "card charge-fold");
+    det.appendChild(el("summary", "", "Personal controls for this computer"));
+    const inner = el("div", "charge-fold-inner");
+    inner.append(pc, charge);
+    det.appendChild(inner);
+    personal = det;
+    box.replaceChildren(...[head, admin, who, nums, quick, rep, personal].filter(Boolean));
+  } else {
+    box.replaceChildren(...[head, wn, pc, quick, nums, who, rep, charge].filter(Boolean));
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {

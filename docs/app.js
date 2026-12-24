@@ -3,16 +3,19 @@
 const $ = (id) => document.getElementById(id);
 
 // ---- Theme: Auto (follows the computer), Light or Dark. Remembered in this browser and by Frogmouth.
-const THEMES = ["auto", "light", "dark", "random"];
+const THEMES = ["auto", "light", "dark", "random", "enterprise"];
 const GLYPH = { auto: "◐", light: "☀", dark: "☾", random: "✦" };
 const darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 let themePref = "auto";
 function applyTheme(pref, save) {
   themePref = THEMES.includes(pref) ? pref : "auto";
-  const dark = themePref === "dark" || (themePref === "auto" && darkQuery && darkQuery.matches) ||
+  const enterprise = themePref === "enterprise";
+  const dark = themePref === "dark" || ((themePref === "auto" || enterprise) && darkQuery && darkQuery.matches) ||
     (themePref === "random" && Math.random() < 0.5);
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  if (typeof paintScene === "function") paintScene(themePref, dark);
+  if (enterprise) document.documentElement.dataset.chrome = "enterprise";
+  else delete document.documentElement.dataset.chrome;
+  if (typeof paintScene === "function") paintScene(enterprise ? "none" : themePref, dark);
   try { localStorage.setItem("pl-theme", themePref); } catch (e) { /* private window: fine */ }
   for (const s of document.querySelectorAll("[data-theme-select]")) s.value = themePref;
   if (save) fetch("/api/settings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ theme: themePref }) });

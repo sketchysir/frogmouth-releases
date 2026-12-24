@@ -53,6 +53,7 @@ function pickScene(pref, dark) {
 function paintScene(pref, dark) {
   const box = document.getElementById("scene");
   if (!box) return;
+  if (pref === "none") { box.innerHTML = ""; box.dataset.scene = "none"; document.documentElement.style.removeProperty("--accent"); return; }
   const name = pickScene(pref, dark);
   box.innerHTML = sceneSVG(name, Math.floor(Math.random() * 1000) + 1);
   box.dataset.scene = name;
