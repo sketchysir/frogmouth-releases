@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.23.0",
+  "version": "0.24.0",
   "released": "2026-12-24",
-  "file": "frogmouth-0.23.0.tar.gz",
-  "size": 740520,
-  "sha256": "14ad6e9b05413808b171bf1163519b2ceb8098e9da14b6f9393ab1b86e03d7bf",
-  "notes": "### New\n- **Admin overview, rebuilt as a security dashboard.** Instead of a table and a long country list with dead space, the hub overview is now a tiled set of panels: an **AI data flow** diagram (program \u2192 AI service \u2192 country), **AI calls over time**, **by AI company** and **by kind** donuts, **top programs** and **top people** bars, the fleet status table and a compact world map. It's rich even on a single computer, because the charts come from AI activity, not fleet size.\n- **Enterprise theme is now a dark security console** (a bit edgy, still clean): deep dark background, cyan-teal accent with a restrained glow, monospace figures, accent-barred alert tiles. Pick \"Enterprise (dark console)\" under Theme. The scenic and light themes are unchanged.\n- **New logo.** A cleaner, geometric frogmouth mark (a night watcher: brow, two eyes, beak) that uses the theme's accent, so it sits right in both the corporate dark console and the consumer themes. Placeholder for now; easy to swap.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.23.0.tar.gz"
+  "file": "frogmouth-0.24.0.tar.gz",
+  "size": 742585,
+  "sha256": "cb9781f631b7bf8fb6cae755038078ef57488ab244a514d04b0bd02ced7a265c",
+  "notes": "### New\n- **Sidebar redesign.** A workspace card at the top (the logo and the computer/hub name), an icon beside every item, the See / Control / Manage groups with their counts, and **Settings and Help & feedback pinned at the bottom** \u2014 the usual shape of an enterprise console.\n- **Tidier top bar.** One clean row instead of a wrapped, cluttered block: the page name on the left, and compact controls on the right (the brand moved into the sidebar on wider screens, and the scan line is shorter with the detail on hover).",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.24.0.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "cd60715b86ea9d216d82b1f438db3e666e4a484f17463a8d6d56d12c19b77c0b1c26247c99b38168c66b3ed5dfc160847e4395bf7421e90c6040428e50eab600"
+ "sig": "45774bb609de2f5ee4c6db514eb99d331340181516e183927684aabc5f295492416620a42edb8a95091376e152620b21f172571e74a979d980b8ce42f9036d0b"
 }

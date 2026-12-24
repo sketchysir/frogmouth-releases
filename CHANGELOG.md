@@ -2,7 +2,13 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
-## 0.23.0 (24 Dec 2026)
+## 0.24.0 (24 Dec 2026)
+
+### New
+- **Sidebar redesign.** A workspace card at the top (the logo and the computer/hub name), an icon beside every item, the See / Control / Manage groups with their counts, and **Settings and Help & feedback pinned at the bottom** — the usual shape of an enterprise console.
+- **Tidier top bar.** One clean row instead of a wrapped, cluttered block: the page name on the left, and compact controls on the right (the brand moved into the sidebar on wider screens, and the scan line is shorter with the detail on hover).
+
+## 0.23.0 (24 Dec 2026)## 0.23.0 (24 Dec 2026)
 
 ### New
 - **Admin overview, rebuilt as a security dashboard.** Instead of a table and a long country list with dead space, the hub overview is now a tiled set of panels: an **AI data flow** diagram (program → AI service → country), **AI calls over time**, **by AI company** and **by kind** donuts, **top programs** and **top people** bars, the fleet status table and a compact world map. It's rich even on a single computer, because the charts come from AI activity, not fleet size.

@@ -31,6 +31,8 @@ function showPage(id, anchor) {
     const tab = document.getElementById("tab-" + p.id);
     if (tab) tab.setAttribute("aria-current", p.id === id ? "page" : "false");
   }
+  const title = document.getElementById("topbar-title");
+  if (title) title.textContent = (PAGES.find((p) => p.id === id) || {}).label || "";
   if (anchor && anchor !== id) {
     const t = document.getElementById(anchor);
     if (t) setTimeout(() => t.scrollIntoView({ block: "start" }), 50);
@@ -67,10 +69,48 @@ document.addEventListener("DOMContentLoaded", () => {
   if (window.ResizeObserver && document.querySelector(".topbar")) new ResizeObserver(fitMenu).observe(document.querySelector(".topbar"));
   const bar = document.getElementById("pages");
   const GROUP = { activity: ["See", "what AI is doing"], blocks: ["Control", "allow, block, lock down, update"], data: ["Manage", "your data and setup"] };
+  // Little line icons for each page, so the sidebar reads at a glance
+  const ICON = {
+    overview: "M3 11 12 3l9 8M5 9.5V21h14V9.5", activity: "M3 12h4l3 8 4-16 3 8h4",
+    full: "M4 5h16v11H8l-4 4z", apps: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+    reports: "M7 3h7l4 4v14H7zM14 3v4h4M9 13h6M9 17h6", connectors: "M14 7l3-3 3 3-3 3M10 17l-3 3-3-3 3-3M8.5 15.5l7-7",
+    blocks: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", household: "M3 5h18v11H3zM8 20h8M12 16v4",
+    data: "M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6",
+    settings: "M12 9a3 3 0 100 6 3 3 0 000-6zM4 12l-1.5-1 1-3 1.8.3a7 7 0 011.6-1l.3-1.8h3l.3 1.8a7 7 0 011.6 1L15 7l1 3-1.5 1 1.5 1-1 3-1.8-.3a7 7 0 01-1.6 1L11 21H8l-.3-1.8",
+    help: "M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9.5a2.5 2.5 0 014.5 1.5c0 1.7-2 2-2 3.5M12 17h.01",
+  };
+  const navIcon = (id) => {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("class", "ptab-i");
+    svg.setAttribute("fill", "none"); svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.8"); svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", ICON[id] || ICON.overview);
+    svg.appendChild(path);
+    return svg;
+  };
+  const makeTab = (p) => {
+    const a = document.createElement("a");
+    a.href = "#" + p.id; a.id = "tab-" + p.id; a.className = "ptab";
+    a.append(navIcon(p.id), el("span", "ptab-l", p.label));
+    const c = document.createElement("span");
+    c.id = "tabc-" + p.id; c.className = "tc";
+    a.appendChild(c);
+    a.addEventListener("click", (e) => { e.preventDefault(); showPage(p.id); });
+    return a;
+  };
+  // Workspace card at the top of the sidebar (desktop): mark, name, and a live one-line stat
+  const ws = el("div", "side-ws");
+  ws.innerHTML = '<svg class="side-logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="4" width="26" height="24" rx="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.4 Q16 7.4 24.5 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle class="logo-eye" cx="12" cy="16" r="3" fill="var(--accent)"/><circle class="logo-eye" cx="20" cy="16" r="3" fill="var(--accent)"/><path d="M12.3 21.4 L16 24.6 L19.7 21.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const wsText = el("div", "side-ws-t");
+  wsText.append(el("div", "side-ws-n", "Frogmouth"), el("div", "side-ws-s small muted", "\u00a0"));
+  ws.appendChild(wsText);
+  bar.appendChild(ws);
   let collapsed = {};
   try { collapsed = JSON.parse(localStorage.getItem("fm-nav-collapsed") || "{}") || {}; } catch (e) { /* fine */ }
   let itemsBox = bar;                     // ungrouped tabs (Home) go straight in
   for (const p of PAGES) {
+    if (p.id === "settings") continue;    // pinned at the bottom instead
     if (GROUP[p.id]) {
       const [label, cap] = GROUP[p.id];
       const grp = el("div", "pgrp");
@@ -92,18 +132,18 @@ document.addEventListener("DOMContentLoaded", () => {
       bar.appendChild(grp);
       itemsBox = items;
     }
-    const a = document.createElement("a");
-    a.href = "#" + p.id;
-    a.id = "tab-" + p.id;
-    a.className = "ptab";
-    a.append(document.createTextNode(p.label));
-    const c = document.createElement("span");
-    c.id = "tabc-" + p.id;
-    c.className = "tc";
-    a.appendChild(c);
-    a.addEventListener("click", (e) => { e.preventDefault(); showPage(p.id); });
-    itemsBox.appendChild(a);
+    itemsBox.appendChild(makeTab(p));
   }
+  // Pinned at the bottom: Settings and Help & feedback
+  const bottom = el("div", "side-bottom");
+  const settingsPage = PAGES.find((p) => p.id === "settings");
+  if (settingsPage) bottom.appendChild(makeTab(settingsPage));
+  const help = el("a", "ptab");
+  help.href = "#settings";
+  help.append(navIcon("help"), el("span", "ptab-l", "Help & feedback"));
+  help.addEventListener("click", (e) => { e.preventDefault(); showPage("settings", "feedback"); });
+  bottom.appendChild(help);
+  bar.appendChild(bottom);
   // Any in-page link to an old anchor switches page first
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("a[href^='#']");

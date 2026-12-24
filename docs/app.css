@@ -816,3 +816,42 @@ button.dv-bar-row{cursor:pointer}button.dv-bar-row:hover .dv-bar-l{color:var(--a
 .dv-ribbon{transition:stroke-opacity .12s}.dv-ribbon:hover{stroke-opacity:.6}
 .dv-mapwrap{max-height:460px;overflow:auto}
 .dv-mapwrap .clist{max-height:none}
+
+/* ---- Sidebar: workspace card, icons, pinned bottom (enterprise look) ---- */
+.ptab-i{width:18px;height:18px;flex:none;opacity:.85}
+.ptab-l{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-ws{display:none}
+.side-bottom{display:contents}
+@media(min-width:1000px){
+  .pages{width:224px;padding:0}
+  body{padding-left:224px}
+  .topbar{margin-left:-224px;padding-left:24px}
+  .side-ws{display:flex;align-items:center;gap:10px;margin:0;padding:14px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--topbar);z-index:1}
+  .side-logo{width:30px;height:30px;flex:none;color:var(--text)}
+  .side-ws-t{min-width:0}
+  .side-ws-n{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pgrp,.pgroup,.pgroup-items,#tab-overview{padding-left:12px;padding-right:12px}
+  #tab-overview{margin:8px 0 0}
+  .side-bottom{display:flex;flex-direction:column;gap:2px;margin-top:auto;padding:8px 12px 14px;border-top:1px solid var(--border)}
+  .pages{padding-bottom:0}
+}
+@media(min-width:1000px){ [data-chrome="enterprise"] .side-ws{background:linear-gradient(180deg,#0C131A,#0A0F14)} }
+
+/* Top bar: on desktop the sidebar carries the brand, so show a page title instead and let controls breathe */
+.topbar-title{display:none;font-size:18px;font-weight:700;letter-spacing:.01em}
+@media(min-width:1000px){
+  .topbar .brand{display:none}
+  .topbar-title{display:block}
+  .topbar-in{max-width:none;padding-right:24px}
+}
+[data-chrome="enterprise"] .topbar-title{font-family:var(--mono);letter-spacing:.02em}
+
+/* Top bar: one tidy row on desktop (title left, compact controls right) */
+@media(min-width:1000px){
+  .topbar-in{flex-wrap:nowrap;gap:10px;padding-top:8px;padding-bottom:8px}
+  .topbar-title{flex:1 1 auto;min-width:40px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .actions{flex:0 0 auto;flex-wrap:nowrap;gap:8px;align-items:center}
+  .actions select{max-width:150px}
+  .actions .switcher>span{display:none}
+  .actions .lastscan{white-space:nowrap;max-width:130px;overflow:hidden;text-overflow:ellipsis}
+}

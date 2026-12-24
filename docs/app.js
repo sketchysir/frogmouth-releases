@@ -1171,6 +1171,9 @@ async function refresh() {
       ". Allow, Warn and Block for that computer are changed on that computer for now.";
   }
   $("host").textContent = sum.hostname;
+  const wsN = document.querySelector(".side-ws-n"), wsS = document.querySelector(".side-ws-s");
+  if (wsN) wsN.textContent = sum.hostname || "Frogmouth";
+  if (wsS) wsS.textContent = sum.is_hub ? "Household hub" : "This computer";
   if (!viewingRemote && $("name-input")) {
     const ni = $("name-input");
     if (document.activeElement !== ni) ni.value = sum.display_name || "";
@@ -1184,7 +1187,9 @@ async function refresh() {
   const vp = $("ver-pill");
   vp.textContent = sum.remote ? "v" + sum.version + " on that computer" : "v" + sum.version + (sum.update_line ? " · " + sum.update_line : "");
   vp.className = "ver-pill" + (sum.update && !sum.remote ? " up" : "");
-  $("lastscan").textContent = "Last full scan " + ago(sum.last_discovery) + " · network checked " + ago(sum.last_connection_scan);
+  const ls = $("lastscan");
+  ls.textContent = "Scanned " + ago(sum.last_discovery);
+  ls.title = "Last full scan " + ago(sum.last_discovery) + " · network checked " + ago(sum.last_connection_scan);
   $("history").checked = sum.read_history;
   if (sum.theme && sum.theme !== themePref && THEMES.includes(sum.theme)) applyTheme(sum.theme, false);
   const sen = sum.sensor || {}, pill = $("sensor-pill"), stext = $("sensor-text");
