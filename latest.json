@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.24.2",
+  "version": "0.24.3",
   "released": "2026-12-24",
-  "file": "frogmouth-0.24.2.tar.gz",
-  "size": 1039096,
-  "sha256": "42f0d69237892badd9da0f1df5f5d0327cc03d507305f25bd21257f64011f83c",
-  "notes": "### Changed\n- **Theme menu tidied.** Removed the \"Random\" theme, and renamed \"Enterprise (dark console)\" to just **Console** so it doesn't look like a different tier \u2014 it's appearance only, no change to features. The menu is now Auto / Light / Dark / Console. (Any saved \"Random\" falls back to Auto.)",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.24.2.tar.gz"
+  "file": "frogmouth-0.24.3.tar.gz",
+  "size": 1039304,
+  "sha256": "380b501d7f1b0e9fcd49aaebe705d7b5d527c3577918347dc6604110165bb394",
+  "notes": "### Fixed\n- **Python 3.8-3.11 compatibility.** One line in the uninstall-command builder used f-string syntax that only parses on Python 3.12+ (a backslash and nested quotes inside the braces). On older Pythons that was a syntax error that broke importing core modules (blocking, verify, report). Rewritten to parse on Python 3.8 and up. The test workflow now actually runs on 3.8 (on a runner that still ships it) and runs each OS's own platform tests, so this can't slip through again.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.24.3.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "19035955c177c770e5067554ac4240804b904e95a7f107cbc7ea1c3a9285f3a85b7abc1e0967151c3660111be1c741f2f2535fa18b79e2eae96c8b78c47b7108"
+ "sig": "12aae4f6533af54f6d2b04493372a3355630cb57dd715cbf1b9d6ac2e430f4ae06f6a79e6d48a27fdd8f4b99387d523a6ed9dfcc131bf0793259c778f082a703"
 }

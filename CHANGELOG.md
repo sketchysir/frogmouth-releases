@@ -2,7 +2,12 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
-## 0.24.2 (24 Dec 2026)
+## 0.24.3 (24 Dec 2026)
+
+### Fixed
+- **Python 3.8-3.11 compatibility.** One line in the uninstall-command builder used f-string syntax that only parses on Python 3.12+ (a backslash and nested quotes inside the braces). On older Pythons that was a syntax error that broke importing core modules (blocking, verify, report). Rewritten to parse on Python 3.8 and up. The test workflow now actually runs on 3.8 (on a runner that still ships it) and runs each OS's own platform tests, so this can't slip through again.
+
+## 0.24.2## 0.24.2 (24 Dec 2026)
 
 ### Changed
 - **Theme menu tidied.** Removed the "Random" theme, and renamed "Enterprise (dark console)" to just **Console** so it doesn't look like a different tier — it's appearance only, no change to features. The menu is now Auto / Light / Dark / Console. (Any saved "Random" falls back to Auto.)
