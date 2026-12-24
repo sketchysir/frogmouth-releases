@@ -42,10 +42,6 @@ function sceneSVG(name, seed) {
 }
 
 function pickScene(pref, dark) {
-  if (pref === "random") {
-    const names = Object.keys(SCENES);
-    return names[Math.floor(Math.random() * names.length)];
-  }
   return dark ? "night" : "dawn";
 }
 
@@ -58,11 +54,5 @@ function paintScene(pref, dark) {
   box.innerHTML = sceneSVG(name, Math.floor(Math.random() * 1000) + 1);
   box.dataset.scene = name;
   box.title = { night: "Moonlit bush", dawn: "Gum-tree dawn", dusk: "Dusk", storm: "Summer storm" }[name];
-  const root = document.documentElement;
-  if (pref === "random") {
-    const acc = ACCENTS[Math.floor(Math.random() * ACCENTS.length)];
-    root.style.setProperty("--accent", root.dataset.theme === "dark" ? acc.d : acc.a);
-  } else {
-    root.style.removeProperty("--accent");
-  }
+  document.documentElement.style.removeProperty("--accent");
 }

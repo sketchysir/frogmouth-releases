@@ -2,7 +2,12 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
-## 0.24.1 (24 Dec 2026)
+## 0.24.2 (24 Dec 2026)
+
+### Changed
+- **Theme menu tidied.** Removed the "Random" theme, and renamed "Enterprise (dark console)" to just **Console** so it doesn't look like a different tier — it's appearance only, no change to features. The menu is now Auto / Light / Dark / Console. (Any saved "Random" falls back to Auto.)
+
+## 0.24.1## 0.24.1 (24 Dec 2026)
 
 ### Fixed
 - The hub Home page was showing **two world maps** (the admin dashboard's own "Where AI data went" map plus the older standalone one). The duplicate standalone map is now hidden on a hub, so Home shows a single map.

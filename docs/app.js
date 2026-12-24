@@ -3,15 +3,16 @@
 const $ = (id) => document.getElementById(id);
 
 // ---- Theme: Auto (follows the computer), Light or Dark. Remembered in this browser and by Frogmouth.
-const THEMES = ["auto", "light", "dark", "random", "enterprise"];
-const GLYPH = { auto: "◐", light: "☀", dark: "☾", random: "✦" };
+// "console" is the flat, dark, data-dense look (internally still "enterprise"
+// in stored settings for back-compat). "random" was removed as a theme.
+const THEMES = ["auto", "light", "dark", "enterprise"];
+const GLYPH = { auto: "◐", light: "☀", dark: "☾" };
 const darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 let themePref = "auto";
 function applyTheme(pref, save) {
   themePref = THEMES.includes(pref) ? pref : "auto";
   const enterprise = themePref === "enterprise";
-  const dark = themePref === "dark" || enterprise || (themePref === "auto" && darkQuery && darkQuery.matches) ||
-    (themePref === "random" && Math.random() < 0.5);
+  const dark = themePref === "dark" || enterprise || (themePref === "auto" && darkQuery && darkQuery.matches);
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   if (enterprise) document.documentElement.dataset.chrome = "enterprise";
   else delete document.documentElement.dataset.chrome;
