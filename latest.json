@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.24.3",
+  "version": "0.25.0",
   "released": "2026-12-24",
-  "file": "frogmouth-0.24.3.tar.gz",
-  "size": 1039304,
-  "sha256": "380b501d7f1b0e9fcd49aaebe705d7b5d527c3577918347dc6604110165bb394",
-  "notes": "### Fixed\n- **Python 3.8-3.11 compatibility.** One line in the uninstall-command builder used f-string syntax that only parses on Python 3.12+ (a backslash and nested quotes inside the braces). On older Pythons that was a syntax error that broke importing core modules (blocking, verify, report). Rewritten to parse on Python 3.8 and up. The test workflow now actually runs on 3.8 (on a runner that still ships it) and runs each OS's own platform tests, so this can't slip through again.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.24.3.tar.gz"
+  "file": "frogmouth-0.25.0.tar.gz",
+  "size": 1043681,
+  "sha256": "2bb048be01a47092f3ca8f47274c8beb0be9cd32a0960b5ffb0a60a46df96054",
+  "notes": "### New\n- **Change the ports from Settings.** Frogmouth uses three ports \u2014 the dashboard (8765, this computer only), the household hub (8766, on your network) and the Full-inspection proxy (8767). If one clashes with another app, or your firewall only opens certain ports, you can now change each of them under Settings \u2192 Ports. Frogmouth checks a new port is free before saving and suggests a spare one if it's taken, and won't let two services share a port. The hub and inspection ports move within a few seconds; the dashboard port moves on the next restart; and when the hub port changes, already-joined computers need a fresh join code (the old one points at the previous port).",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.25.0.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "12aae4f6533af54f6d2b04493372a3355630cb57dd715cbf1b9d6ac2e430f4ae06f6a79e6d48a27fdd8f4b99387d523a6ed9dfcc131bf0793259c778f082a703"
+ "sig": "3e2dfdeb071f65b33906fb59a494941ffe8063f0463980ff8edd11711eda48658a046cd693d6847d1fbc274f7e589e6117919e633b87c44186c07973e0f7490e"
 }

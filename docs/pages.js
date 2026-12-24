@@ -14,7 +14,7 @@ const PAGES = [
   { id: "settings", label: "Settings", parts: ["sec-names", "updates", "sec-rights", "sec-mfa", "sec-addon", "sec-uploads", "settings-two", "feedback"] },
 ];
 // Which page each old anchor lives on
-const ANCHOR_PAGE = { sharing: "data", "sec-data": "data", data: "data", updates: "settings", feedback: "settings",
+const ANCHOR_PAGE = { sharing: "data", "sec-data": "data", data: "data", settings: "settings", ports: "settings", updates: "settings", feedback: "settings",
   rights: "settings", "sec-rights": "settings", household: "household", "sec-check": "overview", "sec-svc": "apps",
   "sec-mcp": "apps", "sec-local": "apps", "sec-ext": "apps", "sec-app": "apps", blocks: "blocks", "sec-live": "activity",
   "sec-full": "full", conversations: "full", "sec-tabs": "activity", "sec-addon": "settings", "sec-uploads": "settings", "sec-mfa": "settings", "sec-reports": "reports", "sec-connectors": "connectors", "sec-policies": "blocks", "sec-effect": "blocks" };

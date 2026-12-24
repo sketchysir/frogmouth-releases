@@ -2,7 +2,12 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
-## 0.24.3 (24 Dec 2026)
+## 0.25.0 (24 Dec 2026)
+
+### New
+- **Change the ports from Settings.** Frogmouth uses three ports — the dashboard (8765, this computer only), the household hub (8766, on your network) and the Full-inspection proxy (8767). If one clashes with another app, or your firewall only opens certain ports, you can now change each of them under Settings → Ports. Frogmouth checks a new port is free before saving and suggests a spare one if it's taken, and won't let two services share a port. The hub and inspection ports move within a few seconds; the dashboard port moves on the next restart; and when the hub port changes, already-joined computers need a fresh join code (the old one points at the previous port).
+
+## 0.24.3## 0.24.3 (24 Dec 2026)
 
 ### Fixed
 - **Python 3.8-3.11 compatibility.** One line in the uninstall-command builder used f-string syntax that only parses on Python 3.12+ (a backslash and nested quotes inside the braces). On older Pythons that was a syntax error that broke importing core modules (blocking, verify, report). Rewritten to parse on Python 3.8 and up. The test workflow now actually runs on 3.8 (on a runner that still ships it) and runs each OS's own platform tests, so this can't slip through again.

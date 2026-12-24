@@ -397,6 +397,24 @@
         <div><div class="label">Count visits to AI websites</div><div class="muted small">Reads this computer's browser history for AI sites only, and keeps just the counts. Off unless you turn it on.</div></div>
         <input type="checkbox" id="history" class="switch">
       </label>
+      <details class="setting ports-adv" id="ports-adv">
+        <summary><span class="label">Ports</span><span class="muted small"> — change them if another app or your firewall needs them moved</span></summary>
+        <div class="ports-grid">
+          <label class="port-row"><span class="label">Dashboard <span class="muted small">(this computer only)</span></span>
+            <input type="number" id="port-portal" min="1024" max="65535" inputmode="numeric">
+            <span class="muted small">needs a restart to move</span></label>
+          <label class="port-row" id="port-hub-row"><span class="label">Household hub <span class="muted small">(on your network)</span></span>
+            <input type="number" id="port-hub" min="1024" max="65535" inputmode="numeric">
+            <span class="muted small">joined computers must rejoin after a change</span></label>
+          <label class="port-row"><span class="label">Full inspection proxy</span>
+            <input type="number" id="port-fullinspect" min="1024" max="65535" inputmode="numeric">
+            <span class="muted small">applies within a few seconds</span></label>
+        </div>
+        <div class="ports-actions">
+          <button type="button" class="btn primary" id="port-save">Save ports</button>
+          <span id="port-msg" class="muted small" role="status" aria-live="polite"></span>
+        </div>
+      </details>
     </section>
 
     <section aria-labelledby="h-trouble" id="sec-trouble" class="card">

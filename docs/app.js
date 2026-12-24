@@ -1192,6 +1192,13 @@ async function refresh() {
   ls.textContent = "Scanned " + ago(sum.last_discovery);
   ls.title = "Last full scan " + ago(sum.last_discovery) + " · network checked " + ago(sum.last_connection_scan);
   $("history").checked = sum.read_history;
+  const ports = sum.ports || {};
+  const setPort = (id, v) => { const e = $(id); if (e && v && document.activeElement !== e) e.value = v; };
+  setPort("port-portal", ports.portal);
+  setPort("port-hub", ports.hub);
+  setPort("port-fullinspect", ports.fullinspect);
+  const hubRow = $("port-hub-row");
+  if (hubRow) hubRow.style.display = sum.is_hub ? "" : "none";   // only the hub's own port is editable here
   if (sum.theme && sum.theme !== themePref && THEMES.includes(sum.theme)) applyTheme(sum.theme, false);
   const sen = sum.sensor || {}, pill = $("sensor-pill"), stext = $("sensor-text");
   if (sen.running) {
@@ -1280,6 +1287,31 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(async () => { await refresh(); $("scan").disabled = false; }, 4000);
   });
   $("history").addEventListener("change", (e) => api("/api/settings", { read_history: e.target.checked }));
+  const portSave = $("port-save");
+  if (portSave) portSave.addEventListener("click", async () => {
+    const msg = $("port-msg");
+    const body = {};
+    for (const [id, key] of [["port-portal", "portal_port"], ["port-hub", "hub_port"], ["port-fullinspect", "fullinspect_port"]]) {
+      const e = $(id);
+      if (!e || (id === "port-hub" && $("port-hub-row").style.display === "none")) continue;
+      const v = parseInt(e.value, 10);
+      if (v) body[key] = v;
+    }
+    portSave.disabled = true; msg.textContent = "Saving…"; msg.className = "muted small";
+    try {
+      const r = await api("/api/settings", body);
+      if (r && r.error) {
+        msg.textContent = r.error + (r.suggest ? " Try " + r.suggest + "." : ""); msg.className = "small warn-text";
+        if (r.suggest && r.field) { const f = { portal_port: "port-portal", hub_port: "port-hub", fullinspect_port: "port-fullinspect" }[r.field]; if (f) $(f).value = r.suggest; }
+      } else {
+        msg.textContent = (r && r.notes && r.notes.length) ? r.notes.join(" ") : "Saved.";
+        msg.className = "small ok-text";
+      }
+    } catch (err) {
+      msg.textContent = "Couldn't save — is Frogmouth still running?"; msg.className = "small warn-text";
+    }
+    portSave.disabled = false;
+  });
   for (const [id, kind] of [["auto-service", "service"], ["auto-tray", "tray"]]) {
     $(id).addEventListener("change", (e) => api("/api/settings", { ["autostart_" + kind]: e.target.checked }));
   }
