@@ -78,16 +78,41 @@ async function loadMfaCard() {
     const out = mEl("button", "btn", "Sign out now"); out.type = "button";
     out.addEventListener("click", async () => { await mApi({ action: "signout" }); location.reload(); });
     row.appendChild(out);
+    // Moving to a new phone: set up again with the new phone (while signed in); the old phone stops working
+    const newphone = mEl("button", "btn", "Set up a new phone…"); newphone.type = "button";
+    newphone.addEventListener("click", () => {
+      if (confirm("Set up a new phone? Scan the new code with your new authenticator. Your old phone's codes stop working, and you'll get fresh recovery codes.")) {
+        mfaSetup(box, false, loadMfaCard);
+      }
+    });
+    row.appendChild(newphone);
+    // Fresh recovery codes (lost the list, or running low)
+    const rec = mEl("button", "btn", "New recovery codes…"); rec.type = "button";
+    rec.addEventListener("click", async () => {
+      if (!confirm("Make new recovery codes? Your current ones stop working straight away.")) return;
+      const r = await mApi({ action: "recovery" });
+      if (r.error) { alert(r.error); return; }
+      const wrap = mEl("div", "mfa-recovery-wrap");
+      wrap.appendChild(mEl("p", "", "Your new recovery codes (each works once, keep them safe, they won't be shown again):"));
+      const list = mEl("ol", "mfa-recovery");
+      for (const c of r.recovery) list.appendChild(mEl("li", "", c));
+      wrap.appendChild(list);
+      const copy = mEl("button", "btn small-btn", "Copy"); copy.type = "button";
+      copy.addEventListener("click", () => { navigator.clipboard.writeText(r.recovery.join("\n")); copy.textContent = "Copied"; });
+      wrap.appendChild(copy);
+      box.replaceChildren(wrap, (() => { const d = mEl("button", "btn primary", "Done"); d.type = "button"; d.addEventListener("click", loadMfaCard); return d; })());
+    });
+    row.appendChild(rec);
     if (!s.required) {
       const off = mEl("button", "btn danger", "Turn off…"); off.type = "button";
       off.addEventListener("click", async () => {
-        const c = prompt("To turn sign-in codes off, type a current code from your app:");
+        const c = prompt("To turn sign-in codes off, type a current code from your authenticator app, or one of your recovery codes (like ABCD-1234):");
         if (!c) return;
         const r = await mApi({ action: "off", code: c });
         if (r.error) alert(r.error); else loadMfaCard();
       });
       row.appendChild(off);
-    } else parts.push(mEl("p", "small muted", "This computer is a household hub, so sign-in codes stay on."));
+    } else parts.push(mEl("p", "small muted", "This computer is a household hub, so sign-in codes stay on. You can still set up a new phone or make new recovery codes above."));
     parts.push(row);
   } else {
     parts.push(mEl("p", "muted", "Off. Anyone using this computer while you're signed in to it can open the dashboard."));

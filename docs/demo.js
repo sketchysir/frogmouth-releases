@@ -116,6 +116,15 @@
       } else if (body.action === "approve") {
         for (const s of body.services || []) if (!p.approved.includes(s)) p.approved.push(s);
         p.approved = p.approved.filter((s) => !(body.unapprove || []).includes(s));
+      } else if (body.action === "add_custom") {
+        p.custom = (p.custom || []).filter((c) => c.name !== body.name);
+        p.custom.push({ name: body.name, patterns: body.patterns || [], country: body.country || "" });
+        if (!p.seen.includes(body.name)) p.seen.push(body.name);
+        if (body.approve && !p.approved.includes(body.name)) p.approved.push(body.name);
+        change("Added your own AI service " + body.name);
+      } else if (body.action === "remove_custom") {
+        p.custom = (p.custom || []).filter((c) => c.name !== body.name);
+        p.approved = p.approved.filter((s) => s !== body.name);
       } else if (body.name === "ask_new") {
         p.ask_new = !!body.on;
         change("Ask before any new AI: " + (body.on ? "on" : "off"));

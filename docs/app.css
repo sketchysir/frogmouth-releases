@@ -708,3 +708,13 @@ table.fmt-table tr.open td.fmt-sticky,table.fmt-table tr.fmt-click:hover td.fmt-
 /* Name this computer */
 .name-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
 .name-row input{flex:1;min-width:200px;max-width:360px;min-height:38px;padding:0 12px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--text);font-size:15px}
+
+/* Add your own AI service */
+.pol-custom{margin-top:12px;border-top:1px solid var(--border);padding-top:10px}
+.pol-custom-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:3px 0}
+.pol-custom-row .linkish{margin-left:auto}
+.pol-add{margin-top:8px}
+.pol-add summary{cursor:pointer;color:var(--accent);font-size:13px}
+.pol-add-form{display:flex;flex-direction:column;gap:8px;margin:10px 0 4px;align-items:stretch}
+.pol-add-form input{flex:0 0 auto;height:38px;box-sizing:border-box;padding:0 10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--text);font-size:14px}
+.pol-add-form .btn{align-self:flex-start}

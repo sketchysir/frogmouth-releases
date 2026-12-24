@@ -116,6 +116,49 @@ async function polSet(body) {
   if (typeof loadHomePending === "function") loadHomePending();
 }
 
+// Add your own / a unique third-party AI by name + domain, so Frogmouth detects it and you can
+// approve or block it like any other. Your own entries can be removed.
+function polCustom(s) {
+  const box = el("div", "pol-custom");
+  const mine = s.custom || [];
+  if (mine.length) {
+    const list = el("div", "small");
+    list.appendChild(el("div", "small muted", "Your own AI services:"));
+    for (const c of mine) {
+      const row = el("div", "pol-custom-row");
+      row.append(el("b", "", c.name), el("span", "muted small", " " + (c.patterns || []).join(", ") + (c.country ? " · " + c.country : "")));
+      const rm = el("button", "linkish", "Remove");
+      rm.type = "button";
+      rm.addEventListener("click", () => polSet({ action: "remove_custom", name: c.name }));
+      row.appendChild(rm);
+      list.appendChild(row);
+    }
+    box.appendChild(list);
+  }
+  const details = el("details", "pol-add");
+  details.appendChild(el("summary", "", "＋ Add your own AI (self-hosted or a service Frogmouth doesn't know)"));
+  const form = el("div", "pol-add-form");
+  const name = el("input"); name.type = "text"; name.placeholder = "Name (e.g. Our internal LLM)"; name.maxLength = 60;
+  const dom = el("input"); dom.type = "text"; dom.placeholder = "Website or domain (e.g. llm.mycompany.com, *.myai.io)";
+  const country = el("input"); country.type = "text"; country.placeholder = "Country (optional, e.g. Australia)"; country.maxLength = 40;
+  const add = btn("Add", "primary", () => {
+    const pats = dom.value.split(/[\s,]+/).map((x) => x.trim()).filter(Boolean);
+    if (!name.value.trim() || !pats.length) { msgSet(box, "Give it a name and at least one domain.", true); return; }
+    polSet({ action: "add_custom", name: name.value.trim(), patterns: pats, country: country.value.trim(), approve: true });
+  });
+  form.append(name, dom, country, add);
+  details.appendChild(form);
+  details.appendChild(el("p", "small muted", "The domain is matched against the AI traffic Frogmouth sees. Added services are approved straight away; untick them above to change that."));
+  box.appendChild(details);
+  return box;
+}
+
+function msgSet(box, text, warn) {
+  let m = box.querySelector(".pol-custom-msg");
+  if (!m) { m = el("div", "pol-custom-msg small"); box.appendChild(m); }
+  m.textContent = text; m.className = "pol-custom-msg small " + (warn ? "warn-text" : "muted");
+}
+
 function polChips(all, picked, onChange) {
   const box = el("div", "pol-chips");
   for (const name of all) {
@@ -152,6 +195,7 @@ async function loadPolicies() {
     ap.appendChild(polChips(seen, s.approved, (svc, ok) =>
       polSet(ok ? { action: "approve", services: [svc] } : { action: "approve", unapprove: [svc] })));
   } else ap.appendChild(el("p", "small muted", "No AI seen yet. Use your AI apps for a bit, then tick the ones you trust."));
+  ap.appendChild(polCustom(s));
   cards.push(polCard("Approved AI only",
     "Only the AI companies you tick can be reached. Everything else is locked down, including new ones. Tick your favourites before you switch this on.",
     !!s.allowlist, (on) => {

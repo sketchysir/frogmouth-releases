@@ -2,6 +2,15 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.19.0 (24 Dec 2026)
+
+### New
+- **Add your own AI.** On Policies, under Approved AI only, you can now register a self-hosted model or a third-party service Frogmouth doesn't know, by name and domain (e.g. "Our internal LLM" → llm.mycompany.com, *.myai.io). From then on Frogmouth detects and names it in activity, and you can approve or block it like any built-in service. Add a country and the "Keep AI in these countries" filter covers it too. Your own entries are listed with a Remove, and they're kept on each computer (set them on others from the hub with "Set on other computers").
+- **MFA: moving phones and lost codes.** From the dashboard you can now set up a new phone (the old one stops working), and generate a fresh set of recovery codes. Turning sign-in codes off now accepts a recovery code as well as a live app code, so a lost phone no longer means a terminal reset. (The terminal `frogmouth mfa reset` is still there as the last-resort break-glass.)
+
+### Changed
+- The browser add-on card now says plainly it's per-computer: install it in each browser on each machine you run Frogmouth on; it pairs with that machine only and nothing syncs between them.
+
 ## 0.18.2 (23 Dec 2026)
 
 ### Fixed

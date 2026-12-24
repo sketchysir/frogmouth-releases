@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.18.2",
-  "released": "2026-12-23",
-  "file": "frogmouth-0.18.2.tar.gz",
-  "size": 723753,
-  "sha256": "11efb8cbb3adb9a2f812a8ca6039cd73d53e8a471c17cd58d6fea261678131c5",
-  "notes": "### Fixed\n- **\"What's recorded on this PC\" no longer contradicts itself when Full is on.** It used to say \"never what's typed, said or uploaded\" and then, right after, that Full records prompts and answers. Now, with Full on, it says plainly that this account's prompts and answers to AI sites are recorded on this computer (masked), and that other typing and non-AI sites are not. With Full off it still says nothing you type is recorded. The Home footer, the level descriptions and the browser add-on wording were corrected to match.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.18.2.tar.gz"
+  "version": "0.19.0",
+  "released": "2026-12-24",
+  "file": "frogmouth-0.19.0.tar.gz",
+  "size": 727267,
+  "sha256": "9f5c455d625f74d5adf999a566f8a28c330cb4069a4840113f578aa718220683",
+  "notes": "### New\n- **Add your own AI.** On Policies, under Approved AI only, you can now register a self-hosted model or a third-party service Frogmouth doesn't know, by name and domain (e.g. \"Our internal LLM\" \u2192 llm.mycompany.com, *.myai.io). From then on Frogmouth detects and names it in activity, and you can approve or block it like any built-in service. Add a country and the \"Keep AI in these countries\" filter covers it too. Your own entries are listed with a Remove, and they're kept on each computer (set them on others from the hub with \"Set on other computers\").\n- **MFA: moving phones and lost codes.** From the dashboard you can now set up a new phone (the old one stops working), and generate a fresh set of recovery codes. Turning sign-in codes off now accepts a recovery code as well as a live app code, so a lost phone no longer means a terminal reset. (The terminal `frogmouth mfa reset` is still there as the last-resort break-glass.)\n\n### Changed\n- The browser add-on card now says plainly it's per-computer: install it in each browser on each machine you run Frogmouth on; it pairs with that machine only and nothing syncs between them.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.19.0.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "e8ff80e0e8162544d74a7ef9cfef612a9bd5fe700de6982ca62b52b913b445aa8984e24c40c271411742115a456223e4ada932040b25a30950f223bc4f201e0f"
+ "sig": "37055e724b7c93ec6590b2c2a9458ea5f0c69e7073b0d4848334b0e987f3012beda023100fbbd32a2c8443f9ddbc377077e7704b79dc5e89663cb1139352f509"
 }
