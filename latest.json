@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.26.0",
+  "version": "0.27.0",
   "released": "2026-12-24",
-  "file": "frogmouth-0.26.0.tar.gz",
-  "size": 1048351,
-  "sha256": "9003049b7512e3641cebb43a94a333b818ab6030ac199b26e7da2dd25015e249",
-  "notes": "### New\n- **Read-only \"basic usage\" link \u2014 e.g. for a child.** Share a link that opens a simple, separate page showing only which AI services were used on this computer and roughly how much. It cannot see messages, commands, addresses, the admin dashboard, other computers or any settings, and cannot change anything or turn off protection. This is enforced on the server (the link can only reach one usage endpoint), so it isn't just hidden in the page. Create, replace or turn it off under Settings \u2192 Read-only link, or run `frogmouth url --viewer`.\n- **Clickable drill-downs on the admin dashboard.** \"Top people\" jumps to activity by person, and each computer in the fleet table opens that computer's own dashboard. (Services, programs and countries were already clickable.)\n- **Quick-nav at the top of Settings** to jump straight to Name, Updates, What it can see, Sign-in codes, Feedback, Preferences, Ports or the Read-only link.\n\n### Changed\n- **Settings \u2192 Ports is now always visible** (it was a collapsible row that was easy to miss).",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.26.0.tar.gz"
+  "file": "frogmouth-0.27.0.tar.gz",
+  "size": 1048818,
+  "sha256": "4cc77d16d2ab8cc928d1a867a0957ebf00747c62caebc1fd38350b4ba8b618b3",
+  "notes": "### Changed\n- **Tidier taskbar / menu-bar menu.** It had grown into one long wall of items. It's now a short top level \u2014 a glance at status, then the everyday actions (Open Frogmouth, Household, Scan now, Pause) \u2014 with everything else grouped into three submenus: **Updates**, **Manage** (start-at-login, tier, restart, troubleshooting) and **Help** (help & feedback, view log, fix). Nothing was removed; it's just far easier to read.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.27.0.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "a13be716f986237e6f7808398922e48a56804b47dc8b429685df7db6940c06299b34d7447ddd5a3ac41bf327802b5c83f2f955aa2afecd12e44be4c78b9ee208"
+ "sig": "76c6a4e417522a135bbba8c614e89357eec8e4772369c9eea68f87b945fd46df6740cbe1fccb01db2bccdc0291561fb9b11612c295d1ae29e57ba1f4118bd20b"
 }

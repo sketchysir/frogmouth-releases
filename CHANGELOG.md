@@ -2,6 +2,11 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.27.0 (24 Dec 2026)
+
+### Changed
+- **Tidier taskbar / menu-bar menu.** It had grown into one long wall of items. It's now a short top level — a glance at status, then the everyday actions (Open Frogmouth, Household, Scan now, Pause) — with everything else grouped into three submenus: **Updates**, **Manage** (start-at-login, tier, restart, troubleshooting) and **Help** (help & feedback, view log, fix). Nothing was removed; it's just far easier to read.
+
 ## 0.26.0 (24 Dec 2026)
 
 ### New
