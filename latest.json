@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "released": "2026-12-24",
-  "file": "frogmouth-0.21.0.tar.gz",
-  "size": 732245,
-  "sha256": "af39d1b9afb4a4e2f9c85f82c5a96a923b42c7243dac19be65fbe58ce7f29440",
-  "notes": "### New\n- **More connectors.** Added **OpenRouter** (reads credits bought and used, shown as cost in US dollars; needs an OpenRouter management key). For services whose usage isn't a simple key-based API, Connectors now has an honest **\"Other services\"** section: Azure OpenAI, AWS Bedrock and Google Vertex AI (cloud billing), Microsoft 365 Copilot, GitHub Copilot and Cursor (admin consoles), and Hugging Face, each with a plain note on why it's not one-click and a link straight to the right console. Where any of them exposes a usage URL through a gateway, the existing \"Other service or middleman\" connector still works. No made-up endpoints: if Frogmouth can't verify an API, it points you to the console instead of guessing.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.21.0.tar.gz"
+  "file": "frogmouth-0.22.0.tar.gz",
+  "size": 735672,
+  "sha256": "529924a7597aebc4c6f4b53a8749d4f2dde4b64ed176bca91754cd6300afb4ff",
+  "notes": "### New\n- **Move or back up a hub.** `frogmouth hub-backup` saves the hub's identity, its TLS certificate and the member list, to an encrypted file (AES-256 via openssl, with a passphrase you choose). On a new computer, `frogmouth hub-restore <file>` rebuilds the hub with the SAME certificate fingerprint, so every member reconnects on its own with no re-joining. The backup holds the hub's private key and member tokens, so it's always encrypted; it does not include your AI history or conversations. There's a \"Move or back up this hub\" foldout on the Computers page with the steps. And if a hub is ever lost with no backup, members still aren't stuck: each can leave and join a fresh hub with a new code.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.22.0.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "329de5b024dece18ee8198b44f0b376a669702a576a325e194a96347894422a8b3fba24a6f23e8ccf54e75397c95bb9cb1d17b426b5798b245fb00c55f998d0c"
+ "sig": "34764147f03757dfa833cd15c2aade7c35ecd592f6b2dfb5952fb651cf5e7000514ef0ca471c1d0b33a5625a372622040f5edac0a7446117367c956f8e11f00b"
 }

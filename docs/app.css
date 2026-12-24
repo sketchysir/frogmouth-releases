@@ -759,3 +759,8 @@ table.fmt-table tr.open td.fmt-sticky,table.fmt-table tr.fmt-click:hover td.fmt-
 .con-more-row{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;padding:4px 0}
 .con-more-link{font-weight:600;white-space:nowrap}
 .con-more-row .small{flex:1;min-width:220px}
+
+/* Hub backup foldout */
+.hub-backup{margin-top:14px;border-top:1px solid var(--border);padding-top:10px}
+.hub-backup summary{cursor:pointer;color:var(--accent);font-weight:600}
+.hub-backup .cmd{margin:4px 0}

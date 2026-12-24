@@ -2,7 +2,12 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
-## 0.21.0 (24 Dec 2026)
+## 0.22.0 (24 Dec 2026)
+
+### New
+- **Move or back up a hub.** `frogmouth hub-backup` saves the hub's identity, its TLS certificate and the member list, to an encrypted file (AES-256 via openssl, with a passphrase you choose). On a new computer, `frogmouth hub-restore <file>` rebuilds the hub with the SAME certificate fingerprint, so every member reconnects on its own with no re-joining. The backup holds the hub's private key and member tokens, so it's always encrypted; it does not include your AI history or conversations. There's a "Move or back up this hub" foldout on the Computers page with the steps. And if a hub is ever lost with no backup, members still aren't stuck: each can leave and join a fresh hub with a new code.
+
+## 0.21.0 (24 Dec 2026)## 0.21.0 (24 Dec 2026)
 
 ### New
 - **More connectors.** Added **OpenRouter** (reads credits bought and used, shown as cost in US dollars; needs an OpenRouter management key). For services whose usage isn't a simple key-based API, Connectors now has an honest **"Other services"** section: Azure OpenAI, AWS Bedrock and Google Vertex AI (cloud billing), Microsoft 365 Copilot, GitHub Copilot and Cursor (admin consoles), and Hugging Face, each with a plain note on why it's not one-click and a link straight to the right console. Where any of them exposes a usage URL through a gateway, the existing "Other service or middleman" connector still works. No made-up endpoints: if Frogmouth can't verify an API, it points you to the console instead of guessing.

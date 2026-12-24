@@ -665,6 +665,16 @@ function renderHousehold(h) {
       if (confirm("Stop being the hub?\n\n• The other computers stop sending to this one, and they disappear from this page.\n• They keep recording on their own, and catch up if you turn the hub back on.\n• Nothing is deleted.")) hhAction({ action: "disable_hub" }, msg);
     }), "The other computers keep recording on their own and catch up if you turn it back on. Nothing is deleted."));
   body.appendChild(row);
+  // Move or back up the hub: rebuild it on a new computer without every member re-joining
+  const backup = el("details", "hub-backup");
+  backup.appendChild(el("summary", "", "Move or back up this hub"));
+  backup.appendChild(el("p", "small muted", "Save the hub's identity (its certificate and the list of members) to an encrypted file, so you can rebuild the hub on a new computer and every member reconnects on its own, no re-joining. The file holds the hub's private key, so it's encrypted with a passphrase you choose; keep both safe. It does not include your AI history or conversations."));
+  backup.appendChild(el("p", "small", "On this hub, in a terminal:"));
+  backup.appendChild(el("pre", "cmd", "frogmouth hub-backup"));
+  backup.appendChild(el("p", "small", "On the new computer (after installing Frogmouth), copy the file across and run:"));
+  backup.appendChild(el("pre", "cmd", "frogmouth hub-restore frogmouth-hub-backup.fmhub"));
+  backup.appendChild(el("p", "small muted", "Lost the hub with no backup? Members aren't stuck: each can leave and join a fresh hub with a new code. A backup just saves them that step."));
+  body.appendChild(backup);
   // Adding a computer, as steps anyone can follow
   if (h.code) {
     const box = el("div", "codebox steps-box");
