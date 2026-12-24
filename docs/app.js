@@ -1199,6 +1199,10 @@ async function refresh() {
   setPort("port-fullinspect", ports.fullinspect);
   const hubRow = $("port-hub-row");
   if (hubRow) hubRow.style.display = sum.is_hub ? "" : "none";   // only the hub's own port is editable here
+  const viewer = sum.role === "viewer";
+  document.body.classList.toggle("role-viewer", viewer);
+  const vb = $("viewer-banner"); if (vb) vb.hidden = !viewer;
+  const stab = $("tab-settings"); if (stab) stab.style.display = viewer ? "none" : "";   // no settings for a read-only link
   if (sum.theme && sum.theme !== themePref && THEMES.includes(sum.theme)) applyTheme(sum.theme, false);
   const sen = sum.sensor || {}, pill = $("sensor-pill"), stext = $("sensor-text");
   if (sen.running) {
@@ -1312,8 +1316,36 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     portSave.disabled = false;
   });
+  async function renderViewerLink() {
+    const offV = $("viewer-off-view"), onV = $("viewer-on-view");
+    if (!offV || !onV) return;
+    let r = {};
+    try { r = await api("/api/viewer-link"); } catch (e) { return; }
+    offV.hidden = !!r.on; onV.hidden = !r.on;
+    if (r.on) $("viewer-url").value = r.url || "";
+  }
+  const vCreate = $("viewer-create");
+  if (vCreate) {
+    const act = async (action) => {
+      const r = await api("/api/viewer-link", { action });
+      await renderViewerLink();
+      const m = $("viewer-msg"); if (m && action === "rotate") { m.textContent = "New link made — the old one no longer works."; m.className = "small ok-text"; }
+    };
+    vCreate.addEventListener("click", () => act("create"));
+    $("viewer-rotate").addEventListener("click", () => act("rotate"));
+    $("viewer-off").addEventListener("click", () => act("off"));
+    $("viewer-copy").addEventListener("click", () => {
+      const inp = $("viewer-url"); inp.select();
+      navigator.clipboard?.writeText(inp.value);
+      const m = $("viewer-msg"); if (m) { m.textContent = "Copied."; m.className = "small ok-text"; }
+    });
+    renderViewerLink();
+  }
   for (const [id, kind] of [["auto-service", "service"], ["auto-tray", "tray"]]) {
     $(id).addEventListener("change", (e) => api("/api/settings", { ["autostart_" + kind]: e.target.checked }));
+  }
+  for (const b of document.querySelectorAll("#settings-nav [data-goto]")) {
+    b.addEventListener("click", () => { const t = $(b.dataset.goto); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); });
   }
   $("live-toggle").addEventListener("click", () => setLive(!liveOn));
   $("live-filter").addEventListener("input", renderLive);

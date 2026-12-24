@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.25.0",
+  "version": "0.26.0",
   "released": "2026-12-24",
-  "file": "frogmouth-0.25.0.tar.gz",
-  "size": 1043681,
-  "sha256": "2bb048be01a47092f3ca8f47274c8beb0be9cd32a0960b5ffb0a60a46df96054",
-  "notes": "### New\n- **Change the ports from Settings.** Frogmouth uses three ports \u2014 the dashboard (8765, this computer only), the household hub (8766, on your network) and the Full-inspection proxy (8767). If one clashes with another app, or your firewall only opens certain ports, you can now change each of them under Settings \u2192 Ports. Frogmouth checks a new port is free before saving and suggests a spare one if it's taken, and won't let two services share a port. The hub and inspection ports move within a few seconds; the dashboard port moves on the next restart; and when the hub port changes, already-joined computers need a fresh join code (the old one points at the previous port).",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.25.0.tar.gz"
+  "file": "frogmouth-0.26.0.tar.gz",
+  "size": 1048351,
+  "sha256": "9003049b7512e3641cebb43a94a333b818ab6030ac199b26e7da2dd25015e249",
+  "notes": "### New\n- **Read-only \"basic usage\" link \u2014 e.g. for a child.** Share a link that opens a simple, separate page showing only which AI services were used on this computer and roughly how much. It cannot see messages, commands, addresses, the admin dashboard, other computers or any settings, and cannot change anything or turn off protection. This is enforced on the server (the link can only reach one usage endpoint), so it isn't just hidden in the page. Create, replace or turn it off under Settings \u2192 Read-only link, or run `frogmouth url --viewer`.\n- **Clickable drill-downs on the admin dashboard.** \"Top people\" jumps to activity by person, and each computer in the fleet table opens that computer's own dashboard. (Services, programs and countries were already clickable.)\n- **Quick-nav at the top of Settings** to jump straight to Name, Updates, What it can see, Sign-in codes, Feedback, Preferences, Ports or the Read-only link.\n\n### Changed\n- **Settings \u2192 Ports is now always visible** (it was a collapsible row that was easy to miss).",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.26.0.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "3e2dfdeb071f65b33906fb59a494941ffe8063f0463980ff8edd11711eda48658a046cd693d6847d1fbc274f7e589e6117919e633b87c44186c07973e0f7490e"
+ "sig": "a13be716f986237e6f7808398922e48a56804b47dc8b429685df7db6940c06299b34d7447ddd5a3ac41bf327802b5c83f2f955aa2afecd12e44be4c78b9ee208"
 }

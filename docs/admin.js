@@ -65,7 +65,8 @@ function adminDash(s, hh, events) {
       dvBars(dvTally(day, (c) => typeof whoOf === "function" ? whoOf(c) : c.process), { onPick: (w) => openExplore("program", w) })));
     const peopleEntries = dvTally(day, (c) => typeof personKey === "function" ? personKey(c) : c.user);
     if (peopleEntries.length) grid.appendChild(dvPanel("Top people", "by login account",
-      dvBars(peopleEntries.map(([k, v]) => [typeof personLabel === "function" ? personLabel(k) : k, v]), { })));
+      dvBars(peopleEntries.map(([k, v]) => [typeof personLabel === "function" ? personLabel(k) : k, v]),
+        { onPick: () => { showPage("activity"); const vb = document.querySelector('[data-live-view="person"]'); if (vb) vb.click(); } })));
     wrap.appendChild(grid);
   }
 
@@ -82,7 +83,7 @@ function adminDash(s, hh, events) {
       { key: "services_today", label: "AI services today", num: true },
       { key: "high", label: "To review", num: true, render: (c) => el("span", c.high ? "warn-text" : "", String(c.high || 0)) },
       { key: "seen", label: "Last seen", sort: (c) => c.id === "this" ? Infinity : c.last_seen, get: (c) => c.id === "this" ? "here" : (typeof ago === "function" ? ago(c.last_seen) : "") },
-      { key: "do", label: "", fixed: true, render: (c) => { const b = el("button", "small-btn", "Open"); b.type = "button"; b.addEventListener("click", () => { if (typeof current !== "undefined") { current = c.id; } showPage("household"); }); return b; } },
+      { key: "do", label: "", fixed: true, render: (c) => { const b = el("button", "small-btn", "Open"); b.type = "button"; b.addEventListener("click", () => { if (typeof current !== "undefined") { current = c.id; } showPage("overview"); if (typeof refresh === "function") refresh(); }); return b; } },
     ],
   });
   gridLow.appendChild(dvPanel("Computers", comps.length + (comps.length === 1 ? " computer" : " computers"), fleet, "dv-wide"));

@@ -164,7 +164,18 @@ svg.flow .colh{font-size:12px;font-weight:600;fill:var(--muted)}
 .vtag.ok{color:#2fbf5b}.vtag.behind{color:#fff;background:#e5484d}
 .vhow{color:#e5484d;margin-top:2px}.warn-text{color:#e5484d;font-weight:600}
 .ok-text{color:var(--accent,#1f9d55);font-weight:600}
-.ports-adv{display:block}.ports-adv summary{cursor:pointer}
+.settings-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.settings-nav button{padding:6px 12px;border:1px solid var(--border,#d4d9de);border-radius:999px;background:var(--surface,#fff);color:var(--text,#1a2421);font-size:13px;cursor:pointer}
+.settings-nav button:hover{border-color:var(--accent,#1f9d55)}
+.ports-block{display:block}
+.viewer-wrap{max-width:620px;margin:0 auto;padding:28px 18px}
+.viewer-head{margin-bottom:16px}
+.viewer-title{font-size:26px;font-weight:700;color:var(--text,#1a2421)}
+.viewer-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--border,#e6e9ec)}
+.viewer-row:first-of-type{border-top:0}
+.viewer-foot{margin-top:16px;text-align:center}
+.viewer-banner{background:#8a5a00;color:#fff;padding:10px 16px;border-radius:10px;margin:0 0 14px;font-weight:600;font-size:14px}
+.viewer-url{width:100%;max-width:520px;padding:8px 10px;border:1px solid var(--border,#d4d9de);border-radius:8px;background:var(--surface,#fff);color:var(--text,#1a2421);font-family:var(--mono,monospace);font-size:13px;margin:8px 0}
 .ports-grid{display:flex;flex-direction:column;gap:14px;margin:12px 0}
 .port-row{display:block}
 .port-row>.label{display:block}

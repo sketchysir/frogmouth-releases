@@ -2,6 +2,16 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.26.0 (24 Dec 2026)
+
+### New
+- **Read-only "basic usage" link — e.g. for a child.** Share a link that opens a simple, separate page showing only which AI services were used on this computer and roughly how much. It cannot see messages, commands, addresses, the admin dashboard, other computers or any settings, and cannot change anything or turn off protection. This is enforced on the server (the link can only reach one usage endpoint), so it isn't just hidden in the page. Create, replace or turn it off under Settings → Read-only link, or run `frogmouth url --viewer`.
+- **Clickable drill-downs on the admin dashboard.** "Top people" jumps to activity by person, and each computer in the fleet table opens that computer's own dashboard. (Services, programs and countries were already clickable.)
+- **Quick-nav at the top of Settings** to jump straight to Name, Updates, What it can see, Sign-in codes, Feedback, Preferences, Ports or the Read-only link.
+
+### Changed
+- **Settings → Ports is now always visible** (it was a collapsible row that was easy to miss).
+
 ## 0.25.0 (24 Dec 2026)
 
 ### New

@@ -11,7 +11,7 @@ const PAGES = [
   { id: "blocks", label: "Policies and blocks", parts: ["sec-effect", "sec-policies", "sec-locks", "sec-changes", "blocks", "blocks-empty", "legend"] },
   { id: "household", label: "Computers", parts: ["household"] },
   { id: "data", label: "Your data", parts: ["privacy-banner", "sharing", "sec-data"] },
-  { id: "settings", label: "Settings", parts: ["sec-names", "updates", "sec-rights", "sec-mfa", "sec-addon", "sec-uploads", "settings-two", "feedback"] },
+  { id: "settings", label: "Settings", parts: ["settings-nav", "sec-names", "updates", "sec-rights", "sec-mfa", "sec-addon", "sec-uploads", "settings-two", "feedback"] },
 ];
 // Which page each old anchor lives on
 const ANCHOR_PAGE = { sharing: "data", "sec-data": "data", data: "data", settings: "settings", ports: "settings", updates: "settings", feedback: "settings",

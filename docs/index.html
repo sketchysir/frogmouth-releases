@@ -75,6 +75,7 @@
 <nav class="pages" id="pages" aria-label="Pages"></nav>
 <main class="wrap" id="main">
   <div class="scene" id="scene" aria-hidden="true"></div>
+  <div class="viewer-banner" id="viewer-banner" hidden>Read-only view — you can see activity, but changing settings and turning off protection are disabled.</div>
   <section class="banner" aria-label="Privacy" id="privacy-banner">
     <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>
     <div id="privacy"><strong>Everything stays on this computer.</strong> Frogmouth never sends your data anywhere; see What's shared.</div>
@@ -205,6 +206,16 @@
   </section>
   <p class="empty" id="blocks-empty">Nothing is set to Block yet. On any AI service, app or tool, choose <b>Block</b> to get the steps, then come back here to check it worked.</p>
 
+  <nav class="settings-nav" id="settings-nav" aria-label="Settings sections">
+    <button type="button" data-goto="sec-names">Name</button>
+    <button type="button" data-goto="updates">Updates</button>
+    <button type="button" data-goto="sec-rights">What it can see</button>
+    <button type="button" data-goto="sec-mfa">Sign-in codes</button>
+    <button type="button" data-goto="feedback">Feedback</button>
+    <button type="button" data-goto="sec-settings">Preferences</button>
+    <button type="button" data-goto="ports">Ports</button>
+    <button type="button" data-goto="viewer-block">Read-only link</button>
+  </nav>
   <section aria-labelledby="h-names" id="sec-names" class="card">
     <h2 id="h-names">This computer's name</h2>
     <p class="muted small lead" id="names-lead">Give this computer a friendly name instead of its system one. It shows here, in reports, and to the other computers in your household.</p>
@@ -397,8 +408,8 @@
         <div><div class="label">Count visits to AI websites</div><div class="muted small">Reads this computer's browser history for AI sites only, and keeps just the counts. Off unless you turn it on.</div></div>
         <input type="checkbox" id="history" class="switch">
       </label>
-      <details class="setting ports-adv" id="ports-adv">
-        <summary><span class="label">Ports</span><span class="muted small"> — change them if another app or your firewall needs them moved</span></summary>
+      <div class="setting ports-block" id="ports">
+        <div><div class="label">Ports</div><div class="muted small">Change these if another app or your firewall needs them moved. Frogmouth checks a port is free before saving.</div></div>
         <div class="ports-grid">
           <label class="port-row"><span class="label">Dashboard <span class="muted small">(this computer only)</span></span>
             <input type="number" id="port-portal" min="1024" max="65535" inputmode="numeric">
@@ -414,7 +425,22 @@
           <button type="button" class="btn primary" id="port-save">Save ports</button>
           <span id="port-msg" class="muted small" role="status" aria-live="polite"></span>
         </div>
-      </details>
+      </div>
+      <div class="setting" id="viewer-block">
+        <div><div class="label">Basic usage link <span class="muted small">(e.g. for a child)</span></div><div class="muted small">Share a link that opens a simple, read-only page showing only which AI services were used on this computer — no messages, commands, settings or controls, and no other computers. Works on this computer. Anyone with the link gets in, so share it carefully; make a new one to cut off the old.</div></div>
+        <div class="ports-actions" id="viewer-off-view" hidden>
+          <button type="button" class="btn primary" id="viewer-create">Create read-only link</button>
+        </div>
+        <div id="viewer-on-view" hidden>
+          <input type="text" id="viewer-url" class="viewer-url" readonly>
+          <div class="ports-actions">
+            <button type="button" class="btn" id="viewer-copy">Copy link</button>
+            <button type="button" class="btn" id="viewer-rotate">Make a new link</button>
+            <button type="button" class="btn" id="viewer-off">Turn off</button>
+            <span id="viewer-msg" class="muted small" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section aria-labelledby="h-trouble" id="sec-trouble" class="card">

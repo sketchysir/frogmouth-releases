@@ -188,6 +188,15 @@
     let body = {};
     try { body = opts && opts.body ? JSON.parse(opts.body) : {}; } catch (e) { /* fine */ }
     const path = new URL(url, location.href).pathname.replace(/^.*?(\/api\/)/, "/api/");
+    if (path === "/api/viewer-link") {
+      let r = { on: false, url: "" };
+      if (method !== "GET") {
+        if (body.action === "off") { toast("DEMO: the read-only link would be turned off."); }
+        else { r = { ok: true, on: true, url: location.origin + "/demo-read-only-link" }; toast("DEMO: a read-only, usage-only link would be created for a child or basic user."); }
+      }
+      await new Promise((rr) => setTimeout(rr, 60));
+      return new Response(JSON.stringify(r), { status: 200, headers: { "Content-Type": "application/json" } });
+    }
     const data = method === "GET" ? clone(find(url)) : post(path, body);
     await new Promise((r) => setTimeout(r, 60));
     return new Response(JSON.stringify(data), { status: 200, headers: { "Content-Type": "application/json" } });
