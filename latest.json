@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "released": "2026-12-24",
-  "file": "frogmouth-0.20.0.tar.gz",
-  "size": 729977,
-  "sha256": "acc952a685d32cacb49e9ea977ea0f7168dfdb3e5c6767d9e820e50301864e9c",
-  "notes": "### New\n- **Admin overview (hub).** On a hub, Home now opens as an enterprise dashboard: alert tiles across the whole fleet (computers, how many need attention, new AI to review, AI services active today, how many are behind on updates), a compact computers status table, and the world map of where your AI data went. The personal \"you're in charge\" controls fold into a \"Personal controls for this computer\" section below, so Home reads as an admin console, not a single-PC page.\n- **Enterprise theme.** A new flat, neutral look in the Theme menu: no decorative scene, flatter cards, tighter chrome. Keeps the brand accent. Good for a corporate rollout or a shoulder-surf-proof console; the scenic themes are still there for home users.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.20.0.tar.gz"
+  "file": "frogmouth-0.21.0.tar.gz",
+  "size": 732245,
+  "sha256": "af39d1b9afb4a4e2f9c85f82c5a96a923b42c7243dac19be65fbe58ce7f29440",
+  "notes": "### New\n- **More connectors.** Added **OpenRouter** (reads credits bought and used, shown as cost in US dollars; needs an OpenRouter management key). For services whose usage isn't a simple key-based API, Connectors now has an honest **\"Other services\"** section: Azure OpenAI, AWS Bedrock and Google Vertex AI (cloud billing), Microsoft 365 Copilot, GitHub Copilot and Cursor (admin consoles), and Hugging Face, each with a plain note on why it's not one-click and a link straight to the right console. Where any of them exposes a usage URL through a gateway, the existing \"Other service or middleman\" connector still works. No made-up endpoints: if Frogmouth can't verify an API, it points you to the console instead of guessing.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.21.0.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "b22288d131156459f178af4817a16fb7524c82b67139d7d97f116bb9edec299d3b33f1daf0c0ecf56a7ff83644e41819dff3964fe5081558ebcc6842ab56f60a"
+ "sig": "329de5b024dece18ee8198b44f0b376a669702a576a325e194a96347894422a8b3fba24a6f23e8ccf54e75397c95bb9cb1d17b426b5798b245fb00c55f998d0c"
 }

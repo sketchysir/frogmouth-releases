@@ -331,6 +331,28 @@ async function loadConnectors() {
     if (conState.open === id) card.appendChild(conAddForm(id, p));
     return card;
   }));
+  // Honest cards for services without a simple key-based usage API: what to use instead, with a console link
+  const more = document.getElementById("con-console");
+  if (more) {
+    const svcs = s.console_services || [];
+    if (!svcs.length) { more.replaceChildren(); return; }
+    const det = el("details", "con-more");
+    det.appendChild(el("summary", "", "Other services (cloud and workplace suites)"));
+    det.appendChild(el("p", "small muted", "These keep their usage in a cloud or admin console, not behind a single API key, so Frogmouth can't one-click them. Open the console, or if the service gives you a usage URL use \u201cOther service or middleman\u201d above."));
+    const groups = {};
+    for (const x of svcs) (groups[x.group] ||= []).push(x);
+    for (const [g, items] of Object.entries(groups)) {
+      det.appendChild(el("div", "con-more-g small muted", g));
+      for (const x of items) {
+        const row = el("div", "con-more-row");
+        const a = el("a", "con-more-link"); a.href = x.console; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = x.name + " ↗";
+        row.append(a, el("span", "small muted", x.why));
+        det.appendChild(row);
+      }
+    }
+    more.replaceChildren(det);
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {

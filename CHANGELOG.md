@@ -2,7 +2,12 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
-## 0.20.0 (24 Dec 2026)
+## 0.21.0 (24 Dec 2026)
+
+### New
+- **More connectors.** Added **OpenRouter** (reads credits bought and used, shown as cost in US dollars; needs an OpenRouter management key). For services whose usage isn't a simple key-based API, Connectors now has an honest **"Other services"** section: Azure OpenAI, AWS Bedrock and Google Vertex AI (cloud billing), Microsoft 365 Copilot, GitHub Copilot and Cursor (admin consoles), and Hugging Face, each with a plain note on why it's not one-click and a link straight to the right console. Where any of them exposes a usage URL through a gateway, the existing "Other service or middleman" connector still works. No made-up endpoints: if Frogmouth can't verify an API, it points you to the console instead of guessing.
+
+## 0.20.0 (24 Dec 2026)## 0.20.0 (24 Dec 2026)
 
 ### New
 - **Admin overview (hub).** On a hub, Home now opens as an enterprise dashboard: alert tiles across the whole fleet (computers, how many need attention, new AI to review, AI services active today, how many are behind on updates), a compact computers status table, and the world map of where your AI data went. The personal "you're in charge" controls fold into a "Personal controls for this computer" section below, so Home reads as an admin console, not a single-PC page.

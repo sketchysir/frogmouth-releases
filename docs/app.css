@@ -751,3 +751,11 @@ table.fmt-table tr.open td.fmt-sticky,table.fmt-table tr.fmt-click:hover td.fmt-
 [data-chrome="enterprise"] .atile,[data-chrome="enterprise"] .fmt-scroll{border-radius:8px}
 [data-chrome="enterprise"] .brand .logo{filter:saturate(.4)}
 [data-chrome="enterprise"] h2{font-size:17px}
+
+/* Connectors: honest "other services" console cards */
+.con-more{margin-top:14px;border-top:1px solid var(--border);padding-top:10px}
+.con-more summary{cursor:pointer;color:var(--accent);font-size:14px}
+.con-more-g{text-transform:uppercase;letter-spacing:.05em;margin:12px 0 4px}
+.con-more-row{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;padding:4px 0}
+.con-more-link{font-weight:600;white-space:nowrap}
+.con-more-row .small{flex:1;min-width:220px}
