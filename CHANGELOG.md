@@ -2,6 +2,11 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.27.1 (25 Dec 2026)
+
+### Fixed
+- **"Where AI data went" map no longer has its own inner scrollbar.** The map panel was capped at a short height, so the map, the per-country breakdown and the footnote were crammed into a little scrolling box. The panel now sizes to its contents and shows as one pane.
+
 ## 0.27.0 (24 Dec 2026)
 
 ### Changed

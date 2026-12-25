@@ -833,7 +833,7 @@ button.dv-bar-row{cursor:pointer}button.dv-bar-row:hover .dv-bar-l{color:var(--a
 .dv-sk-label{fill:var(--text);font-size:10px}
 .dv-sk-head{fill:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.05em}
 .dv-ribbon{transition:stroke-opacity .12s}.dv-ribbon:hover{stroke-opacity:.6}
-.dv-mapwrap{max-height:460px;overflow:auto}
+.dv-mapwrap{overflow:visible}
 .dv-mapwrap .clist{max-height:none}
 
 /* ---- Sidebar: workspace card, icons, pinned bottom (enterprise look) ---- */
