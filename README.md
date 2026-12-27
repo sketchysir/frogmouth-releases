@@ -10,6 +10,13 @@ which program. Free, from Antlia Technologies.
 data. Frogmouth keeps everything on your computer, asks for no name or email, shows exactly what (if
 anything) leaves it, and lets you delete it all with a signed receipt.
 
+## ▶ Try the live demo — no install
+
+See the full dashboard working, with sample data, right in your browser:
+**[sketchysir.github.io/frogmouth-releases](https://sketchysir.github.io/frogmouth-releases/)**
+
+It's a safe demo with made-up data, so you can look around before installing anything.
+
 ## Download
 
 Get the newest `frogmouth-X.Y.Z.tar.gz` from **[Releases](../../releases/latest)**, with its `.sha256`.
