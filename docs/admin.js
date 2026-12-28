@@ -27,14 +27,14 @@ function adminDash(s, hh, events) {
   const tiles = el("div", "atiles");
   tiles.append(
     adminTile({ n: comps.length, label: comps.length === 1 ? "Computer" : "Computers",
-      sub: offline ? offline + " offline" : "all online", onClick: () => showPage("household") }),
+      sub: offline ? offline + " offline" : "all online", onClick: () => openDash("household") }),
     adminTile({ n: attention.length, label: "Need attention", tone: reds ? "bad" : attention.length ? "warn" : "ok",
-      sub: reds ? reds + " urgent" : attention.length ? "review soon" : "all clear", onClick: () => showPage("household") }),
+      sub: reds ? reds + " urgent" : attention.length ? "review soon" : "all clear", onClick: () => openDash("household") }),
     adminTile({ n: toReview, label: "New AI to review", tone: toReview ? "warn" : "ok",
       sub: "across the fleet", onClick: () => showPage("blocks") }),
-    adminTile({ n: svcActive, label: "AI services active", sub: "today, all computers", onClick: () => showPage("activity") }),
+    adminTile({ n: svcActive, label: "AI services active", sub: "today, all computers", onClick: () => openDash("activity") }),
     adminTile({ n: behind, label: "Behind on updates", tone: behind ? "warn" : "ok",
-      sub: behind ? "push an update" : "all current", onClick: () => showPage("household") }),
+      sub: behind ? "push an update" : "all current", onClick: () => openDash("household") }),
   );
   wrap.appendChild(tiles);
 
@@ -42,7 +42,7 @@ function adminDash(s, hh, events) {
   const day = (events || []).filter((c) => Date.now() / 1000 - c.ts < 86400);
   const about = (typeof liveData !== "undefined" && liveData.context && liveData.context.about) || {};
   const ctryOf = (c) => (typeof countryOf === "function" ? countryOf(c) : ((about[c.service] || {}).country || "Not sure"));
-  const goActivity = (view) => () => { showPage("activity"); const vb = document.querySelector('[data-live-view="' + view + '"]'); if (vb) vb.click(); };
+  const goActivity = (view) => () => openDash("activity", () => { const vb = document.querySelector('[data-live-view="' + view + '"]'); if (vb) vb.click(); });
   if (typeof dvSankey === "function" && day.length) {
     const grid = el("div", "dv-grid");
     // Flow: program -> AI service -> country (the hero panel)
@@ -57,7 +57,7 @@ function adminDash(s, hh, events) {
     grid.appendChild(dvPanel("AI calls over time", "last 24 hours", dvTrend(pts), "dv-wide"));
     // Donuts: by AI company, by kind
     grid.appendChild(dvPanel("By AI company", day.length + " calls",
-      dvDonut(dvTally(day, (c) => c.service), { onPick: (s) => { showPage("activity"); if ($("live-filter")) { $("live-filter").value = s; renderLive(); } } })));
+      dvDonut(dvTally(day, (c) => c.service), { onPick: (s) => openDash("activity", () => { if ($("live-filter")) { $("live-filter").value = s; renderLive(); } }) })));
     grid.appendChild(dvPanel("By kind", "",
       dvDonut(dvTally(day, (c) => (typeof CAT_LABEL !== "undefined" && CAT_LABEL[catOf(c)]) || catOf(c)), {})));
     // Top programs, top people
@@ -66,7 +66,7 @@ function adminDash(s, hh, events) {
     const peopleEntries = dvTally(day, (c) => typeof personKey === "function" ? personKey(c) : c.user);
     if (peopleEntries.length) grid.appendChild(dvPanel("Top people", "by login account",
       dvBars(peopleEntries.map(([k, v]) => [typeof personLabel === "function" ? personLabel(k) : k, v]),
-        { onPick: () => { showPage("activity"); const vb = document.querySelector('[data-live-view="person"]'); if (vb) vb.click(); } })));
+        { onPick: () => openDash("activity", () => { const vb = document.querySelector('[data-live-view="person"]'); if (vb) vb.click(); }) })));
     wrap.appendChild(grid);
   }
 

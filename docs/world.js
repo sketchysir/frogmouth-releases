@@ -135,7 +135,7 @@ function worldView(rows) {
 function filterCountry(k) {
   if (typeof openExplore === "function" && k && !/home|cloud|stay/i.test(k)) { openExplore("country", k); return; }
   fmCountry = k;
-  if (typeof showPage === "function") showPage("activity");
+  if (typeof openDash === "function") openDash("activity");
   liveView = "timeline";
   for (const x of document.querySelectorAll("[data-live-view]")) x.setAttribute("aria-pressed", String(x.dataset.liveView === "timeline"));
   renderLive();

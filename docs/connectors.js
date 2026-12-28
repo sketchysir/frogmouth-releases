@@ -356,6 +356,8 @@ async function loadConnectors() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  setInterval(() => { if (typeof currentPage !== "undefined" && currentPage === "connectors" && !conState.loaded) loadConnectors(); }, 500);
-  setInterval(() => { if (typeof currentPage !== "undefined" && currentPage === "connectors") loadConnectors(); }, 30000);
+  // Connectors now live in a dashboard panel: load/refresh while that panel is open.
+  const conOpen = () => document.getElementById("panel-connectors") && document.getElementById("panel-connectors").classList.contains("open");
+  setInterval(() => { if (conOpen() && !conState.loaded) loadConnectors(); }, 500);
+  setInterval(() => { if (conOpen()) loadConnectors(); }, 30000);
 });

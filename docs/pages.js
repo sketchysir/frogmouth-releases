@@ -1,24 +1,76 @@
 // Frogmouth pages: one screen at a time instead of one long scroll. A tab bar under the header
 // says what's on each page, with a count, and every old link (#sharing, #updates, #household…)
 // still lands on the right page.
+// The dashboard is the one place you look: a summary up top, then the detail folded into
+// collapsible panels you expand in place. The other top-level pages are where you *do*
+// things (policies, reports, your data, settings), styled to match.
+const DASH_PANELS = [
+  { id: "activity", title: "AI activity", secs: ["sec-live", "sec-tabs"], open: false },
+  { id: "full", title: "Conversations", secs: ["sec-full"], open: false, needs: "full" },
+  { id: "apps", title: "Apps and tools", secs: ["tiles", "sec-svc", "sec-mcp", "sec-local", "sec-ext", "sec-app", "sec-gone"], open: false },
+  { id: "connectors", title: "Connectors", secs: ["sec-connectors"], open: false },
+  { id: "household", title: "Computers", secs: ["household"], open: false, needs: "hub" },
+];
 const PAGES = [
-  { id: "overview", label: "Home", parts: ["scene", "home-pending", "home", "sec-check", "ov"] },
-  { id: "activity", label: "AI activity", parts: ["sec-live", "sec-tabs"] },
-  { id: "full", label: "Conversations", parts: ["sec-full"] },
-  { id: "apps", label: "Apps and tools", parts: ["tiles", "sec-svc", "sec-mcp", "sec-local", "sec-ext", "sec-app", "sec-gone"] },
-  { id: "reports", label: "Reports", parts: ["sec-reports"] },
-  { id: "connectors", label: "Connectors", parts: ["sec-connectors"] },
+  { id: "overview", label: "Dashboard", parts: ["scene", "home-pending", "home", "sec-check", "ov",
+      "panel-activity", "panel-full", "panel-apps", "panel-connectors", "panel-household"] },
   { id: "blocks", label: "Policies and blocks", parts: ["sec-effect", "sec-policies", "sec-locks", "sec-changes", "blocks", "blocks-empty", "legend"] },
-  { id: "household", label: "Computers", parts: ["household"] },
+  { id: "reports", label: "Reports", parts: ["sec-reports"] },
   { id: "data", label: "Your data", parts: ["privacy-banner", "sharing", "sec-data"] },
   { id: "settings", label: "Settings", parts: ["settings-nav", "sec-names", "updates", "sec-rights", "sec-mfa", "sec-addon", "sec-uploads", "settings-two", "feedback"] },
 ];
-// Which page each old anchor lives on
+// Old anchors/page-ids for the folded views now all land on the dashboard (and open their panel).
 const ANCHOR_PAGE = { sharing: "data", "sec-data": "data", data: "data", settings: "settings", ports: "settings", updates: "settings", feedback: "settings",
-  rights: "settings", "sec-rights": "settings", household: "household", "sec-check": "overview", "sec-svc": "apps",
-  "sec-mcp": "apps", "sec-local": "apps", "sec-ext": "apps", "sec-app": "apps", blocks: "blocks", "sec-live": "activity",
-  "sec-full": "full", conversations: "full", "sec-tabs": "activity", "sec-addon": "settings", "sec-uploads": "settings", "sec-mfa": "settings", "sec-reports": "reports", "sec-connectors": "connectors", "sec-policies": "blocks", "sec-effect": "blocks" };
+  rights: "settings", "sec-rights": "settings", "sec-check": "overview", blocks: "blocks", "sec-addon": "settings",
+  "sec-uploads": "settings", "sec-mfa": "settings", "sec-reports": "reports", "sec-policies": "blocks", "sec-effect": "blocks",
+  // folded views → dashboard
+  activity: "overview", "sec-live": "overview", "sec-tabs": "overview", full: "overview", conversations: "overview",
+  "sec-full": "overview", apps: "overview", "sec-svc": "overview", "sec-mcp": "overview", "sec-local": "overview",
+  "sec-ext": "overview", "sec-app": "overview", connectors: "overview", "sec-connectors": "overview", household: "overview" };
+// An old anchor that lives inside a dashboard panel → which panel to open when we jump to it
+const ANCHOR_PANEL = { activity: "activity", "sec-live": "activity", "sec-tabs": "activity", full: "full",
+  conversations: "full", "sec-full": "full", apps: "apps", "sec-svc": "apps", "sec-mcp": "apps", "sec-local": "apps",
+  "sec-ext": "apps", "sec-app": "apps", connectors: "connectors", "sec-connectors": "connectors", household: "household" };
 let currentPage = "overview";
+
+// Build the collapsible dashboard panels, moving each view's existing sections into them.
+// Moving the DOM by id doesn't affect the render functions (they look up by id).
+function buildDashPanels() {
+  let after = document.getElementById("ov");
+  for (const s of DASH_PANELS) {
+    const panel = el("section", "card dashpanel" + (s.open ? " open" : ""));
+    panel.id = "panel-" + s.id;
+    const h = el("button", "dashpanel-h"); h.type = "button"; h.setAttribute("aria-expanded", String(!!s.open));
+    h.append(el("span", "dashpanel-chev", "\u25B8"), el("span", "dashpanel-t", s.title), (() => { const c = el("span", "dashpanel-c"); c.id = "panelc-" + s.id; return c; })());
+    const body = el("div", "dashpanel-b"); body.id = "panelb-" + s.id;
+    for (const secId of s.secs) { const e = document.getElementById(secId); if (e) { e.style.display = ""; body.appendChild(e); } }
+    h.addEventListener("click", () => { const open = panel.classList.toggle("open"); h.setAttribute("aria-expanded", String(open)); if (open) onPanelOpen(s.id); });
+    panel.append(h, body);
+    if (after && after.parentNode) { after.parentNode.insertBefore(panel, after.nextSibling); after = panel; }
+    else document.getElementById("main").appendChild(panel);
+  }
+}
+
+// Some folded views load their data lazily; kick their loader when their panel opens.
+function onPanelOpen(id) {
+  if (id === "connectors" && typeof loadConnectors === "function") loadConnectors();
+  if (id === "full" && typeof loadFull === "function") loadFull();
+}
+
+// Expand a dashboard panel (and jump the dashboard into view), optionally running a follow-up
+// (e.g. set a filter) once it's open. Replaces the old "navigate to that page" behaviour.
+function openDash(panelId, after) {
+  showPage("overview");
+  const panel = document.getElementById("panel-" + panelId);
+  if (panel) {
+    const wasOpen = panel.classList.contains("open");
+    panel.classList.add("open");
+    const h = panel.querySelector(".dashpanel-h"); if (h) h.setAttribute("aria-expanded", "true");
+    if (!wasOpen) onPanelOpen(panelId);
+    setTimeout(() => panel.scrollIntoView({ block: "start" }), 60);
+  }
+  if (typeof after === "function") setTimeout(after, 90);
+}
 
 function showPage(id, anchor) {
   if (!PAGES.some((p) => p.id === id)) id = "overview";
@@ -34,7 +86,10 @@ function showPage(id, anchor) {
   const title = document.getElementById("topbar-title");
   if (title) title.textContent = (PAGES.find((p) => p.id === id) || {}).label || "";
   if (anchor && anchor !== id) {
-    const t = document.getElementById(anchor);
+    // If the anchor lives inside a folded dashboard panel, open that panel first.
+    const panelId = ANCHOR_PANEL[anchor];
+    if (panelId) { const pn = document.getElementById("panel-" + panelId); if (pn) { pn.classList.add("open"); const ph = pn.querySelector(".dashpanel-h"); if (ph) ph.setAttribute("aria-expanded", "true"); } }
+    const t = document.getElementById(anchor) || document.getElementById("panel-" + (panelId || anchor));
     if (t) setTimeout(() => t.scrollIntoView({ block: "start" }), 50);
   } else {
     window.scrollTo(0, 0);
@@ -47,10 +102,12 @@ function showPage(id, anchor) {
 }
 
 function setTabCount(id, text, warn) {
+  const val = text == null || text === "" ? "" : String(text);
   const c = document.getElementById("tabc-" + id);
-  if (!c) return;
-  c.textContent = text == null || text === "" ? "" : String(text);
-  c.className = "tc" + (warn ? " warn" : "");
+  if (c) { c.textContent = val; c.className = "tc" + (warn ? " warn" : ""); }
+  // The folded views feed their count straight to the dashboard panel header.
+  const pc = document.getElementById("panelc-" + id);
+  if (pc) { pc.textContent = val; pc.className = "dashpanel-c" + (warn ? " warn" : ""); }
 }
 
 function pageFromHash() {
@@ -67,11 +124,13 @@ function fitMenu() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  buildDashPanels();                 // fold the view sections into dashboard panels first
   fitMenu();
   window.addEventListener("resize", fitMenu);
   if (window.ResizeObserver && document.querySelector(".topbar")) new ResizeObserver(fitMenu).observe(document.querySelector(".topbar"));
   const bar = document.getElementById("pages");
-  const GROUP = { activity: ["See", "what AI is doing"], blocks: ["Control", "allow, block, lock down, update"], data: ["Manage", "your data and setup"] };
+  // Flat nav now that the views are folded into the dashboard: Dashboard + the action pages.
+  const GROUP = {};
   // Little line icons for each page, so the sidebar reads at a glance
   const ICON = {
     overview: "M3 11 12 3l9 8M5 9.5V21h14V9.5", activity: "M3 12h4l3 8 4-16 3 8h4",

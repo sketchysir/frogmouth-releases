@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.27.1",
-  "released": "2026-12-25",
-  "file": "frogmouth-0.27.1.tar.gz",
-  "size": 1048924,
-  "sha256": "fab87995e4337f6902dbe42a28fb7a197a7df74b1c6bcdbb881f37fe8c4c3ddd",
-  "notes": "### Fixed\n- **\"Where AI data went\" map no longer has its own inner scrollbar.** The map panel was capped at a short height, so the map, the per-country breakdown and the footnote were crammed into a little scrolling box. The panel now sizes to its contents and shows as one pane.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.27.1.tar.gz"
+  "version": "0.28.0",
+  "released": "2026-12-28",
+  "file": "frogmouth-0.28.0.tar.gz",
+  "size": 1050653,
+  "sha256": "966028fc3e0a18fa4f199e459ccf291d8f9cb6cf93ef739675b704603e9604ac",
+  "notes": "### Changed\n- **One dashboard instead of a page per view.** The dashboard is now the single place you look: the overview up top, then **AI activity, Apps and tools, Connectors and Computers folded in as collapsible panels** you expand in place. Click a service, person, country or computer on the dashboard and the right panel opens, filtered to it. The separate AI activity / Apps / Connectors / Computers / Conversations pages are gone \u2014 same features, one consistent view. **Settings, Policies & blocks, Reports and Your data** stay as their own pages, so the sidebar is now a short, flat list. On a single computer the Computers panel is hidden; the Conversations panel appears only when Full inspection is on.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.28.0.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "8dd9b45acfd08acac47ee5c92f4a90e19e2c234755c35c02e3a79b11f93a95f92798af4025997293c1b4d7b5c6ebae772141d3d2fe2173d5bdcb6397fbc09e0f"
+ "sig": "95a420feada19434620675687825126a007a02ec5aa2530f57f56f8ba0b4c56b63401ef4885fc57f939ab127d118abe6a8758b36abd339ac705e1fbeddc21f07"
 }

@@ -51,7 +51,7 @@ function featureCard(f) {
     for (const x of evs) { const w = typeof whoOf === "function" ? whoOf(x) : x.process; by[w] = (by[w] || 0) + 1; }
     const top = Object.entries(by).sort((a, b) => b[1] - a[1])[0];
     if (top && typeof openExplore === "function") openExplore("program", top[0]);
-    else showPage("activity");
+    else openDash("activity");
   });
   if (f.where === "menu:") c.addEventListener("click", (e) => {
     e.preventDefault();
@@ -194,13 +194,12 @@ async function renderHome() {
     b.addEventListener("click", onClick);
     nums.appendChild(b);
   };
-  const toActivity = (view, filter) => () => {
-    showPage("activity");
+  const toActivity = (view, filter) => () => openDash("activity", () => {
     const vb = document.querySelector('[data-live-view="' + view + '"]');
     if (vb) vb.click();
     $("live-filter").value = filter || "";
     renderLive();
-  };
+  });
   num(events.length, "AI calls today", toActivity("timeline"));
   num(top.length, top.length === 1 ? "program used AI" : "programs used AI", toActivity("source"));
   num(services.size, services.size === 1 ? "AI company" : "AI companies", toActivity("provider"));
@@ -330,6 +329,12 @@ async function renderHome() {
   // standalone overview map on a hub to avoid showing two maps.
   const ovSec = document.getElementById("ov");
   if (ovSec) ovSec.style.display = admin ? "none" : "";
+  // Density: the Computers panel is only meaningful on a hub; the Conversations
+  // panel only when Full inspection is on.
+  const hh = document.getElementById("panel-household");
+  if (hh) hh.style.display = admin ? "" : "none";
+  const fp = document.getElementById("panel-full");
+  if (fp) fp.style.display = (s.full && s.full.on) ? "" : "none";
 }
 
 document.addEventListener("DOMContentLoaded", () => {

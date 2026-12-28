@@ -167,6 +167,17 @@ svg.flow .colh{font-size:12px;font-weight:600;fill:var(--muted)}
 .settings-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .settings-nav button{padding:6px 12px;border:1px solid var(--border,#d4d9de);border-radius:999px;background:var(--surface,#fff);color:var(--text,#1a2421);font-size:13px;cursor:pointer}
 .settings-nav button:hover{border-color:var(--accent,#1f9d55)}
+.dashpanel{padding:0;overflow:hidden}
+.dashpanel-h{display:flex;align-items:center;gap:10px;width:100%;padding:16px 18px;background:none;border:0;cursor:pointer;text-align:left;color:var(--text,#1a2421);font:inherit}
+.dashpanel-h:hover{background:var(--surface-2,rgba(0,0,0,0.03))}
+.dashpanel-chev{display:inline-block;transition:transform .15s;color:var(--muted,#8a97a0);font-size:13px}
+.dashpanel.open .dashpanel-chev{transform:rotate(90deg)}
+.dashpanel-t{font-size:17px;font-weight:650}
+.dashpanel-c{margin-left:auto;color:var(--muted,#8a97a0);font-variant-numeric:tabular-nums;font-size:14px}
+.dashpanel-c.warn{color:#e5484d;font-weight:600}
+.dashpanel-b{display:none;padding:0 18px 18px}
+.dashpanel.open .dashpanel-b{display:block}
+.dashpanel-b>section,.dashpanel-b>.card{box-shadow:none;border:0;padding-left:0;padding-right:0;margin:0}
 .ports-block{display:block}
 .viewer-wrap{max-width:620px;margin:0 auto;padding:28px 18px}
 .viewer-head{margin-bottom:16px}

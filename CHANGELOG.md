@@ -2,6 +2,11 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.28.0 (28 Dec 2026)
+
+### Changed
+- **One dashboard instead of a page per view.** The dashboard is now the single place you look: the overview up top, then **AI activity, Apps and tools, Connectors and Computers folded in as collapsible panels** you expand in place. Click a service, person, country or computer on the dashboard and the right panel opens, filtered to it. The separate AI activity / Apps / Connectors / Computers / Conversations pages are gone — same features, one consistent view. **Settings, Policies & blocks, Reports and Your data** stay as their own pages, so the sidebar is now a short, flat list. On a single computer the Computers panel is hidden; the Conversations panel appears only when Full inspection is on.
+
 ## 0.27.1 (25 Dec 2026)
 
 ### Fixed
