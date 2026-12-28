@@ -1,14 +1,14 @@
 {
  "manifest": {
   "product": "frogmouth",
-  "version": "0.28.0",
+  "version": "0.28.1",
   "released": "2026-12-28",
-  "file": "frogmouth-0.28.0.tar.gz",
-  "size": 1050653,
-  "sha256": "966028fc3e0a18fa4f199e459ccf291d8f9cb6cf93ef739675b704603e9604ac",
-  "notes": "### Changed\n- **One dashboard instead of a page per view.** The dashboard is now the single place you look: the overview up top, then **AI activity, Apps and tools, Connectors and Computers folded in as collapsible panels** you expand in place. Click a service, person, country or computer on the dashboard and the right panel opens, filtered to it. The separate AI activity / Apps / Connectors / Computers / Conversations pages are gone \u2014 same features, one consistent view. **Settings, Policies & blocks, Reports and Your data** stay as their own pages, so the sidebar is now a short, flat list. On a single computer the Computers panel is hidden; the Conversations panel appears only when Full inspection is on.",
-  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.28.0.tar.gz"
+  "file": "frogmouth-0.28.1.tar.gz",
+  "size": 1050772,
+  "sha256": "d22062617df6a505d546add68d959ad563924d20093448dc6303d2f84fb977ef",
+  "notes": "### Changed\n- **Theme menu is now just Auto / Light / Dark.** The separate \"Console\" theme is gone \u2014 **Dark now *is* the flat, data-dense console look**, so there's no confusing fourth option (especially now that the whole app is one dashboard). Anyone who had \"Console\" selected is switched to Dark and sees the same look.",
+  "url": "https://raw.githubusercontent.com/sketchysir/frogmouth-releases/main/frogmouth-0.28.1.tar.gz"
  },
  "key": "antlia-2026-12",
- "sig": "95a420feada19434620675687825126a007a02ec5aa2530f57f56f8ba0b4c56b63401ef4885fc57f939ab127d118abe6a8758b36abd339ac705e1fbeddc21f07"
+ "sig": "96ab0d0e7a45f3a1dc69f4fe7e45dd1a079f7f25269a6cf48e4e58e7792e3eb6f9d3833dd296e166201cb946c77c8fba6ac42f605b2c349ed4abe45c3715c905"
 }

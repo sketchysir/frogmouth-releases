@@ -2,6 +2,11 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.28.1 (28 Dec 2026)
+
+### Changed
+- **Theme menu is now just Auto / Light / Dark.** The separate "Console" theme is gone — **Dark now *is* the flat, data-dense console look**, so there's no confusing fourth option (especially now that the whole app is one dashboard). Anyone who had "Console" selected is switched to Dark and sees the same look.
+
 ## 0.28.0 (28 Dec 2026)
 
 ### Changed

@@ -3,20 +3,21 @@
 const $ = (id) => document.getElementById(id);
 
 // ---- Theme: Auto (follows the computer), Light or Dark. Remembered in this browser and by Frogmouth.
-// "console" is the flat, dark, data-dense look (internally still "enterprise"
-// in stored settings for back-compat). "random" was removed as a theme.
-const THEMES = ["auto", "light", "dark", "enterprise"];
+// Three themes only: Auto, Light, Dark. Dark IS the flat, data-dense "console" look
+// (the old separate "Console"/"enterprise" option was folded into Dark). A saved
+// "enterprise" from before maps to Dark.
+const THEMES = ["auto", "light", "dark"];
 const GLYPH = { auto: "◐", light: "☀", dark: "☾" };
 const darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 let themePref = "auto";
 function applyTheme(pref, save) {
+  if (pref === "enterprise") pref = "dark";       // old saved value → Dark
   themePref = THEMES.includes(pref) ? pref : "auto";
-  const enterprise = themePref === "enterprise";
-  const dark = themePref === "dark" || enterprise || (themePref === "auto" && darkQuery && darkQuery.matches);
+  const dark = themePref === "dark" || (themePref === "auto" && darkQuery && darkQuery.matches);
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  if (enterprise) document.documentElement.dataset.chrome = "enterprise";
+  if (dark) document.documentElement.dataset.chrome = "enterprise";   // dark == the console look
   else delete document.documentElement.dataset.chrome;
-  if (typeof paintScene === "function") paintScene(enterprise ? "none" : themePref, dark);
+  if (typeof paintScene === "function") paintScene(dark ? "none" : themePref, dark);
   try { localStorage.setItem("pl-theme", themePref); } catch (e) { /* private window: fine */ }
   for (const s of document.querySelectorAll("[data-theme-select]")) s.value = themePref;
   if (save) fetch("/api/settings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ theme: themePref }) });
