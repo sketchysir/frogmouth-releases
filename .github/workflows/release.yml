@@ -1,0 +1,34 @@
+name: Publish GitHub Release
+
+# Drop this in frogmouth-releases at .github/workflows/release.yml
+# When a new tarball/latest.json lands (or you click "Run workflow"), it creates a
+# GitHub Release for the current version so the Releases tab + releases/latest populate.
+# Runs on GitHub with the built-in token (which CAN create releases). Public repo = free Actions.
+on:
+  push:
+    branches: [main]
+    paths: ["latest.json", "frogmouth-*.tar.gz"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create or update the release for the current version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(python3 -c "import json; d=json.load(open('latest.json')); print(d.get('manifest',{}).get('version') or d['version'])")
+          echo "Current version: $VER"
+          if [ ! -f "frogmouth-$VER.tar.gz" ]; then echo "tarball for $VER not found; nothing to do"; exit 0; fi
+          if gh release view "v$VER" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "v$VER" "frogmouth-$VER.tar.gz" "frogmouth-$VER.tar.gz.sha256" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "v$VER" "frogmouth-$VER.tar.gz" "frogmouth-$VER.tar.gz.sha256" \
+              --repo "$GITHUB_REPOSITORY" --title "Frogmouth $VER" \
+              --notes "Signed release. Verify the .sha256, or use the one-command install in the README. See CHANGELOG.md for what changed."
+          fi
