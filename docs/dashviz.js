@@ -99,14 +99,16 @@ function dvTrend(points, opts) {
   area += "L" + x(points.length - 1) + "," + (H - padB) + "Z";
   svg.appendChild(dvEl("path", { d: area, class: "dv-trend-area" }));
   svg.appendChild(dvEl("path", { d: line, class: "dv-trend-line" }));
-  // a few x labels
-  const ticks = points.length > 6 ? [0, Math.floor(points.length / 2), points.length - 1] : points.map((_, i) => i);
-  for (const i of ticks) {
-    const t = dvEl("text", { x: x(i), y: H - 5, class: "dv-trend-x", "text-anchor": i === 0 ? "start" : i === points.length - 1 ? "end" : "middle" }, points[i].label || "");
-    svg.appendChild(t);
-  }
-  svg.appendChild(dvEl("text", { x: padL, y: padT + 2, class: "dv-trend-max" }, "peak " + max));
-  return svg;
+  // Labels are HTML, not SVG text: the SVG is stretched to fill the panel width
+  // (preserveAspectRatio none), which would squash SVG text sideways. HTML stays crisp.
+  const wrap = el("div", "dv-trend-wrap");
+  wrap.appendChild(svg);
+  wrap.appendChild(el("div", "dv-trend-max", "peak " + max));
+  const xrow = el("div", "dv-trend-xrow");
+  const first = points[0].label || "", mid = points[Math.floor(points.length / 2)].label || "", last = points[points.length - 1].label || "";
+  xrow.append(el("span", null, first), el("span", "dv-trend-xmid", mid), el("span", null, last));
+  wrap.appendChild(xrow);
+  return wrap;
 }
 
 // Sankey: paths = array of [colA, colB, colC?] names. Shows how AI use flows across up to 3 stages.

@@ -2,6 +2,12 @@
 
 What changed in each version of Frogmouth, newest first. Frogmouth was called Porchlight up to v0.5.0.
 
+## 0.28.2 (28 Dec 2026)
+
+### Fixed
+- **Chart labels no longer look stretched.** The "AI calls over time" chart is scaled to fill the panel width, which was squashing its text labels sideways. The labels are now drawn as normal text, so they stay crisp at any width.
+- **No more sideways shift when scrolling.** Expanding or collapsing a panel changed the page height and made a scrollbar appear/disappear, nudging everything sideways. The scrollbar space is now always reserved, and wide tables scroll inside their own panel.
+
 ## 0.28.1 (28 Dec 2026)
 
 ### Changed

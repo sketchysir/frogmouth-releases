@@ -36,7 +36,9 @@ html[data-theme="dark"]{
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-padding-top:84px}
+html{scroll-padding-top:84px;scrollbar-gutter:stable}
+/* wide content (tables, flow diagram) scrolls inside its panel, never shifting the page */
+.dashpanel-b{overflow-x:auto}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Ubuntu,Cantarell,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
 h2{margin:0 0 10px;font-size:18px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -836,10 +838,13 @@ button.dv-bar-row{cursor:pointer}button.dv-bar-row:hover .dv-bar-l{color:var(--a
 .dv-bar-t{height:14px;background:var(--border);border-radius:4px;overflow:hidden}
 .dv-bar-f{display:block;height:100%;border-radius:4px}
 .dv-bar-v{color:var(--muted);font-variant-numeric:tabular-nums;min-width:28px;text-align:right}
-.dv-trend{width:100%;height:150px}
+.dv-trend-wrap{position:relative}
+.dv-trend{width:100%;height:150px;display:block}
 .dv-trend-area{fill:var(--accent);opacity:.12}
 .dv-trend-line{fill:none;stroke:var(--accent);stroke-width:2}
-.dv-trend-x,.dv-trend-max{fill:var(--muted);font-size:10px}
+.dv-trend-max{position:absolute;top:6px;left:6px;font-size:11px;color:var(--muted)}
+.dv-trend-xrow{display:flex;justify-content:space-between;margin-top:3px;font-size:11px;color:var(--muted)}
+.dv-trend-xrow .dv-trend-xmid{text-align:center}
 .dv-sankey{width:100%;height:auto}
 .dv-sk-label{fill:var(--text);font-size:10px}
 .dv-sk-head{fill:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.05em}
