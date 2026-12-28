@@ -19,9 +19,9 @@ It's a safe demo with made-up data, so you can look around before installing any
 
 ## Download
 
-Get the newest `frogmouth-X.Y.Z.tar.gz` from **[Releases](../../releases/latest)**, with its `.sha256`.
+Newest build, straight from this repo: **[frogmouth-0.28.2.tar.gz](frogmouth-0.28.2.tar.gz)** and its checksum **[frogmouth-0.28.2.tar.gz.sha256](frogmouth-0.28.2.tar.gz.sha256)** — or just use the one-command install below.
 
-Check the download (optional): `sha256sum frogmouth-X.Y.Z.tar.gz` (Linux), `shasum -a 256 …` (Mac),
+Check the download (optional): `sha256sum frogmouth-0.28.2.tar.gz` (Linux), `shasum -a 256 …` (Mac),
 `Get-FileHash … -Algorithm SHA256` (Windows) should match the `.sha256` file.
 
 ## Install with one command
