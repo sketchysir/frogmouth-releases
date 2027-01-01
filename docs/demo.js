@@ -7,6 +7,23 @@
   const now = () => Date.now() / 1000;
   document.documentElement.classList.add("fm-demo");
 
+  // The sample data is baked with build-time timestamps. Shift every timestamp forward by
+  // (now - build time) so the demo always looks live "today", however long ago it was built.
+  // Only numbers that look like a Unix time in seconds (2017-2033) are touched; counts, bytes
+  // and ports fall outside that range. Applied to a fresh clone, so REC is never mutated.
+  const BUILT = window.FM_DEMO_BUILT || 0;
+  function rebase(o) {
+    const off = Math.floor(Date.now() / 1000) - BUILT;
+    if (!BUILT || off <= 0) return o;
+    const walk = (v) => {
+      if (Array.isArray(v)) { for (let i = 0; i < v.length; i++) v[i] = walk(v[i]); return v; }
+      if (v && typeof v === "object") { for (const k in v) v[k] = walk(v[k]); return v; }
+      if (typeof v === "number" && v > 1500000000 && v < 2000000000) return v + off;
+      return v;
+    };
+    return walk(o);
+  }
+
   function find(url) {
     const u = new URL(url, location.href);
     const path = u.pathname.replace(/^.*?(\/api\/)/, "/api/");
@@ -197,7 +214,7 @@
       await new Promise((rr) => setTimeout(rr, 60));
       return new Response(JSON.stringify(r), { status: 200, headers: { "Content-Type": "application/json" } });
     }
-    const data = method === "GET" ? clone(find(url)) : post(path, body);
+    const data = method === "GET" ? rebase(clone(find(url))) : post(path, body);
     await new Promise((r) => setTimeout(r, 60));
     return new Response(JSON.stringify(data), { status: 200, headers: { "Content-Type": "application/json" } });
   };
